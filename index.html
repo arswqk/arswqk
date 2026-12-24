@@ -7,6 +7,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=Saira+Stencil+One&family=Playfair+Display:wght@700;900&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap">
 <link rel="stylesheet" href="css/oyun.css">
+<meta name="description" content="Tarayıcıda oynanan 3 boyutlu askerlik ve korku oyunu. Yedi gün, bir hudut taburu ve yüz çalan yaratıklar.">
+<meta name="theme-color" content="#0a0c06">
+<meta property="og:title" content="Doğu Cephesi: Sahte Yüzler">
+<meta property="og:description" content="Tarayıcıda oynanan 3 boyutlu askerlik ve korku oyunu.">
+<meta property="og:type" content="website">
+<link rel="icon" href="simge/simge.svg" type="image/svg+xml">
+<link rel="manifest" href="site.webmanifest">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -99,6 +106,7 @@
   <div class="sol">
     <h1><span>Doğu Cephesi</span> Sahte Yüzler</h1>
     <p>Füzeler sustu, savaş tüfekle sürüyor. Hatay'da, 47. Hudut Taburu'nda yedi gün geçireceksin ve yanındaki herkes insan olmayacak.</p>
+    <p class="kurmaca">Olaylar, sınırlar ve ordular kurmacadır.</p>
     <div class="adSatir"><label for="adAlani">Soyadın</label><input id="adAlani" maxlength="14" autocomplete="off" spellcheck="false" placeholder="Kaya"></div>
     <nav class="liste">
       <button id="bDevam" class="ana gizli"><span>Devam et</span><small></small></button>
@@ -107,6 +115,7 @@
       <button id="bCoklu"><span>Çok oyunculu</span><small>Ortak nöbet, 4 kişi</small></button>
     </nav>
     <div class="alt"><button id="bAyar">Ayarlar</button><button id="bNasil">Nasıl oynanır</button><button id="bTam" class="gizli">Tam ekran</button></div>
+    <div id="diller" role="group" aria-label="Dil"></div>
   </div>
 </section>
 
@@ -160,6 +169,7 @@
 
 <script src="js/vendor/three.min.js"></script>
 <script src="js/cekirdek.js"></script>
+<script src="js/dil.js"></script>
 <script src="js/ses.js"></script>
 <script src="js/dokular.js"></script>
 <script src="js/esyalar.js"></script>
@@ -175,6 +185,7 @@
 <script src="js/savas.js"></script>
 <script src="js/arayuz.js"></script>
 <script src="js/harita-veri.js"></script>
+<script>if (O.dil !== 'tr') document.write(`<script src="js/dil/${O.dil}-harita.js"><\/script>`);</script>
 <script src="js/harita.js"></script>
 <script src="js/hikaye.js"></script>
 <script src="js/sorular.js"></script>

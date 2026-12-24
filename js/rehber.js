@@ -26,7 +26,7 @@
     }
     /* ekrandaki ok: hedef görünüyorsa üstünde durur, değilse dönülecek yönü gösterir */
     const e = $('yolOk'), W = innerWidth, H = innerHeight; V.set(hdf[0], hdf[1], hdf[2]).project(O.kamera); const gor = V.z < 1 && abs(V.x) < .92 && abs(V.y) < .8; let x, yy, d; if (gor) { x = (V.x * .5 + .5) * W; yy = (-V.y * .5 + .5) * H - 62 - (O.azHareket ? 0 : abs(sin(O.zaman * 4)) * 9); d = PI; } else { const a = O.aciFark(oy.yon, atan2(-(on[0] - oy.p.x), -(on[1] - oy.p.z))); x = W / 2 - sin(a) * min(W * .33, 190); yy = H * .46 - cos(a) * min(H * .3, 150); d = -a; }
-    e.style.transform = `translate(calc(${x.toFixed(1)}px - 50%),calc(${yy.toFixed(1)}px - 50%))`; e.firstElementChild.style.transform = `rotate(${d.toFixed(3)}rad)`; const m = gor ? '' : Math.round(u) + ' m'; if (e.lastElementChild.textContent !== m) e.lastElementChild.textContent = m; goster(!!ac);
+    e.style.transform = `translate(calc(${x.toFixed(1)}px - 50%),calc(${yy.toFixed(1)}px - 50%))`; e.firstElementChild.style.transform = `rotate(${d.toFixed(3)}rad)`; const m = gor ? '' : Math.round(u) + ' m'; if (e.lastElementChild.textContent !== O.cev(m)) e.lastElementChild.textContent = m; goster(!!ac);
   };
   O.rehberDurum = () => ({ sure, guc, hdf, ok: ag && ag.visible ? ag.count : 0 });
 }

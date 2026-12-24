@@ -20,11 +20,6 @@
   /* döşenebilir hücre (voronoi) */
   const hucre = (u, v, n, s) => { const x = u * n, y = v * n, xi = floor(x), yi = floor(y); let d1 = 9, d2 = 9, id = 0; for (let j = -1; j < 2; j++) for (let i = -1; i < 2; i++) { const a = ((xi + i) % n + n) % n, b = ((yi + j) % n + n) % n, px = xi + i + .15 + .7 * gur(a, b, 0, s), py = yi + j + .15 + .7 * gur(a, b, 0, s + 5), d = hypot(x - px, y - py); if (d < d1) { d2 = d1; d1 = d; id = a * 57 + b * 131; } else if (d < d2) d2 = d; } return [d1, d2, id]; };
 
-  O.bayrakCiz = (g, x, y, w, h) => { /* resmî oranlar: G=h, hilal dış çap 1/2G, iç çap 0.4G, yıldız çapı 1/4G */
-    g.fillStyle = '#e30a17'; g.fillRect(x, y, w, h); const G = h, cy = y + h / 2; g.fillStyle = '#fff'; g.beginPath(); g.arc(x + G * .5, cy, G * .25, 0, 7); g.fill(); g.fillStyle = '#e30a17'; g.beginPath(); g.arc(x + G * .5625, cy, G * .2, 0, 7); g.fill();
-    const r = G * .125, cx = x + G * .5625 - G * .2 + G / 3 + r; g.fillStyle = '#fff'; g.beginPath(); for (let i = 0; i < 10; i++) { const a = PI + i * PI / 5, q = i % 2 ? r * .382 : r; g[i ? 'lineTo' : 'moveTo'](cx + cos(a) * q, cy + sin(a) * q); } g.fill();
-  };
-
   O.dokularKur = () => {
     const D = O.D = {}, N = O.ayar.kalite ? 512 : 256;
     D.cim = uret(N, (u, v) => { const a = fbm(u * 6, v * 6, 4, 6, 1), b = fbm(u * 60, v * 22, 3, 0, 2) * .5 + fbm(u * 64, v * 64, 2, 64, 3) * .5, t = a * .6 + b * .5; const c = kar([92, 84, 48], [150, 132, 82], t); return [...kar(c, [74, 80, 44], O.yumusak(.5, .75, fbm(u * 4, v * 4, 3, 4, 9)) * .6), b]; }, 3);

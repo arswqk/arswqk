@@ -31,7 +31,7 @@ O.SORULAR = {
   },
   cem: {
     aile: ['Bu mesleği kimden aldın?', 'Seni kim büyüttü?', 'Sözlüymüşsün, o nerede şimdi?', 'Baban nerede?', 'Ece\'den haber var mı?'],
-    ev: ['Vapura binmeyi özledin mi?', 'İzmir\'in akşamları nasıl olur?', 'Evde kahvaltıda ne yerdin?'],
+    ev: ['İzmir\'den haber var mı?', 'İzmir\'in akşamları nasıl olur?', 'Evde kahvaltıda ne yerdin?'],
     savas: ['Hiç füze yarası gördün mü?', 'Karşı tarafın yaralısına da baktın mı?', 'Bugüne kadar kaç sargı yaptın?'],
     korku: ['Seni ürküten bir hastan oldu mu?', 'Ellerin mi titriyor?', 'Geceleri niye uyumuyorsun?'],
     hayal: ['Dönünce nerede çalışacaksın?', 'Ece\'yle ilk ne yapacaksınız?', 'Ninen için ne yapacaksın?'],
@@ -94,7 +94,7 @@ O.SORULAR = {
   },
   sukru: {
     aile: ['Kaç çocuğun var usta?', 'Aşçılığı kimden öğrendin usta?', 'Eşin yemeklerini beğenir mi?', 'Defterindeki çiçekleri kim çizdi?', 'Çocuklar ne yazmış usta?'],
-    ev: ['Mengenliler niye hep aşçı oluyor?', 'Köyde festival olur muydu?'],
+    ev: ['Belenliler niye hep aşçı oluyor?', 'Köyde festival olur muydu?'],
     savas: ['Bu savaşı kim bitirir usta?', 'Barışın tarifi var mı usta?', 'Yemek dağıtırken niye yüzümüze bakıyorsun?'],
     korku: ['Yemeğine dokunmayan oldu mu hiç?', 'Kilerde ne sayıyorsun usta?', 'Tencereye niye öyle dalıp gittin?'],
     hayal: ['Dönünce lokanta açar mısın?', 'Çınar\'a ilk ne yapacaksın?'],

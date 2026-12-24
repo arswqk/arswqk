@@ -4,7 +4,7 @@ Tarayıcıda çalışan, birinci şahıs 3D askerlik ve gerilim oyunu.
 
 Üçüncü Dünya Savaşı bir gecede patladı. Bütün nükleer bombalar ve füzeler imha edildi, savaş tüfekle sürüyor. Türkiye'nin doğu cephesinin Akdeniz ucunda, Hatay'da, İskenderun ile Antakya arasındaki 47. Hudut Taburu'nda yedi gün geçiriyorsun. Karşıda Demir Pakt, yollarda teröristler, bataklığın altında ise insan yüzü giyen yaratıklar var. Yanındaki asker de komutanın da onlardan biri olabilir.
 
-Taburlar, kişiler ve düşman birlikleri kurgudur.
+Olaylar, sınırlar, ordular ve kişiler kurmacadır.
 
 ## Çalıştırma
 
@@ -13,6 +13,14 @@ Kurulum ve derleme yok. `index.html` dosyasını güncel bir tarayıcıda aç (W
 ```
 python3 -m http.server 8000
 ```
+
+## Web sitesi
+
+Depo olduğu gibi GitHub Pages'te çalışır: Settings, Pages, "Deploy from a branch", dal olarak bu dal, klasör olarak `/ (root)`, Save. Birkaç dakika sonra oyun `https://arswqk.github.io/arswqk/` adresinde açılır. Kendi alan adın varsa aynı sayfadaki "Custom domain" kutusuna yazılır.
+
+## Diller
+
+Menüden Türkçe, İngilizce ya da Almanca seçilir. Bayrak, kışlanın bölgesi, haritalar, tabelalar ve memleketler dille birlikte değişir: Türkçede Hatay, İngilizcede Kent, Almancada Vorpommern. Kayıt ortaktır. Kod Türkçe yazılıdır, `js/dil.js` ekrana giden metni `js/dil/<dil>.js` sözlüğünden çevirir. Türkçe bir cümle değişirse sözlükteki karşılığı da değişmelidir.
 
 ## Yedi gün
 
@@ -34,7 +42,7 @@ Kahvaltılık bitince 3. Bölük'le iki kamyon tarlaya gidiliyor: birinci akşam
 
 ## Haritalar
 
-M tuşu dört haritayı açar: bölge, Hatay, Türkiye ve dünya. Hepsinde bulunduğun yer işaretlidir. Köşedeki küçük harita Ayarlar'dan açılıp kapanır. Karargâhın duvarında da bir harita asılıdır.
+M tuşu beş haritayı açar: bölge, Hatay, Türkiye, savaş ve dünya. Hepsinde bulunduğun yer işaretlidir. İzmir ve çevresi Yunan toprağıdır, Bulgaristan Dedeağaç bölgesine girmiştir, İsrail Suriye ile Lübnan'ı almış, Türkiye'nin doğusuna ve Hatay sınırına dayanmıştır. Hatay cephesi günler geçtikçe kışlaya yaklaşır. Köşedeki küçük harita Ayarlar'dan açılıp kapanır. Karargâhın duvarında da bir harita asılıdır.
 
 ## Hayvanlar
 
@@ -77,6 +85,7 @@ Kan varsayılan olarak kapalıdır, Ayarlar'daki "Kan göster" ile açılır.
 ## Dosyalar
 
 - `js/cekirdek.js`: zaman, girdi, ayarlar, kayıt
+- `js/dil.js`, `js/dil/`: dil seçimi, bayrak, bölge, sözlükler ve ülke haritaları
 - `js/dokular.js`, `js/esyalar.js`: kodla üretilen dokular, eşyalar, silahlar ve yemekler
 - `js/govde.js`, `js/karakter.js`: insan ve yaratık gövdeleri, animasyon
 - `js/dunya.js`, `js/cevre.js`, `js/tunel.js`: arazi, üs, köy, bataklık, hava durumu, çevre eşyaları, yer altı
