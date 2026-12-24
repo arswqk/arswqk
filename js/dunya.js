@@ -5,18 +5,22 @@
   O.SINIR = { x0: -92, x1: 232, z0: -92, z1: 212 };
   const YOLLAR = O.YOLLAR = [
     { g: 3.4, p: [[72, 0], [102, 2], [135, -9], [175, -4], [230, 10]] }, { g: 3.2, p: [[72, 0], [8, 2]] }, { g: 2.6, p: [[8, 2], [8, -17], [-46, -17]] }, { g: 2.2, p: [[8, -17], [46, -17]] }, { g: 2.4, p: [[8, 2], [8, 34]] }, { g: 2.2, p: [[8, 14], [-53, 14]] },
-    { g: 1.9, p: [[104, 2], [98, 38], [74, 78], [46, 104]] }];
+    { g: 1.9, p: [[104, 2], [98, 38], [74, 78], [46, 104]] }, { g: 2.5, p: [[181, -2.6], [181.6, 20.5], [180, 45], [176, 70], [177.5, 86], [180, 94], [190, 98]] }];
   const segU = (x, z, a, b) => { const dx = b[0] - a[0], dz = b[1] - a[1], t = O.sik(((x - a[0]) * dx + (z - a[1]) * dz) / (dx * dx + dz * dz), 0, 1); return hypot(x - a[0] - dx * t, z - a[1] - dz * t); };
   const yolU = O.yolU = (x, z) => { let d = 99; for (const y of YOLLAR) for (let i = 1; i < y.p.length; i++) d = min(d, segU(x, z, y.p[i - 1], y.p[i]) - y.g); return d; };
   const BAT = O.BATAKLIK = { x: 28, z: 142, rx: 96, rz: 58, su: -1.05 };
+  /* tarla: köyün güneyinde düzlük, sıra sıra mahsul. tarK: 1 içeride, 0 dışarıda */
+  const TAR = O.TARLA = { x0: 150, x1: 214, z0: 86, z1: 142, y: .4 }, tarU = (x, z) => hypot(max(TAR.x0 - x, x - TAR.x1, 0), max(TAR.z0 - z, z - TAR.z1, 0)), tarK = O.tarK = (x, z) => 1 - O.yumusak(0, 16, tarU(x, z));
   const YUVA = O.YUVALAR = [[2, 122], [34, 150], [66, 128]];
   O.yukseklik = (x, z) => {
     const dx = max(abs(x) - 76, 0), dz = max(abs(z) - 60, 0), db = hypot(dx, dz), m = O.yumusak(0, 42, db);
     let h = (O.fbm(x * .011 + 9, z * .011 + 4, 4, 0, 3) - .5) * 15 + (O.fbm(x * .05, z * .05, 3, 0, 6) - .5) * 1.7;
     if (x > 80) h *= O.ara(1, .5, O.yumusak(80, 130, x));
-    const kx = max(x - 236, -96 - x, 0), kz = max(z - 216, -96 - z, 0), k = hypot(kx, kz); h += O.yumusak(0, 170, k) * (6 + 26 * O.fbm(x * .013, z * .013, 4, 0, 12));
+    const bati = O.yumusak(-96, -330, x), kx = max(x - 236, (-96 - x) * (1 - bati), 0), kz = max(z - 216, -96 - z, 0), k = hypot(kx, kz); h += O.yumusak(0, 170, k) * (6 + 26 * O.fbm(x * .013, z * .013, 4, 0, 12));
     const y = yolU(x, z); if (y < 14) h = O.ara(h, (O.fbm(x * .011 + 9, z * .011 + 4, 2, 0, 3) - .5) * 7 * (x > 80 ? .5 : 1), (1 - O.yumusak(0, 14, y)) * .9);
     h *= m; const b = hypot((x - BAT.x) / BAT.rx, (z - BAT.z) / BAT.rz), s = 1 - O.yumusak(.55, 1.02, b); if (s > 0) h = O.ara(h, -1.55 + O.yumusak(.42, .72, O.fbm(x * .06, z * .06, 3, 0, 31)) * 1.5, s);
+    if (bati > 0) h = O.ara(h, -76 + O.fbm(x * .012, z * .012, 3, 0, 14) * 14, bati); /* batıda Amanos yamacı körfeze iner */
+    const tk = tarK(x, z); if (tk > 0) h = O.ara(h, TAR.y + (O.fbm(x * .05, z * .05, 2, 0, 8) - .5) * .5, tk);
     for (const q of YUVA) { const d = hypot(x - q[0], z - q[1]); if (d < 9) { const t = 1 - O.yumusak(2.2, 9, d); h = O.ara(h, -.35, 1 - O.yumusak(5, 9, d)); h += t * .9; if (d < 2.6) h -= (1 - O.yumusak(.9, 2.6, d)) * 2.4; } }
     if (x > 82 && x < 90 && abs(z) > 5 && abs(z) < 32) h -= .55 * O.yumusak(82, 83.6, x) * (1 - O.yumusak(88.4, 90, x)) * O.yumusak(32, 30, abs(z)) * O.yumusak(5, 7, abs(z));
     return h;
@@ -76,7 +80,7 @@
     for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) {
       const n = j * nx + i, x = X[i], z = Z[j], h = H[n]; P.set([x, h, z], n * 3); const e = 1.2; let a = O.yerH(x + e, z) - O.yerH(x - e, z), b = O.yerH(x, z + e) - O.yerH(x, z - e); const l = 1 / hypot(a, 2 * e, b); N.set([-a * l, 2 * e * l, -b * l], n * 3);
       const y = yolU(x, z), us = 1 - O.yumusak(-2, 10, max(abs(x) - 68, abs(z) - 53)), bt = 1 - O.yumusak(.6, 1.05, hypot((x - BAT.x) / BAT.rx, (z - BAT.z) / BAT.rz)), eg = z > 16 && z < 54 && abs(x) < 68 ? 1 : 0;
-      let ck = 1 - O.yumusak(-.9, 1.3, y), tp = us * (.55 + eg * .35), cm = max(bt, eg * .28 * O.fbm(x * .09, z * .09, 2, 0, 9)); ck = max(ck, (hypot((x + 12) / 21, (z + 5) / 14) < 1 ? .85 : 0)); if (x > 82 && x < 90 && abs(z) < 33) tp = 1; for (const q of YUVA) if (hypot(x - q[0], z - q[1]) < 6) { cm = 1; } W.set([ck, tp, cm, 1 - O.yumusak(18, 42, h) * 0], n * 4);
+      let ck = 1 - O.yumusak(-.9, 1.3, y), tp = us * (.55 + eg * .35), cm = max(bt, eg * .28 * O.fbm(x * .09, z * .09, 2, 0, 9)); ck = max(ck, (hypot((x + 12) / 21, (z + 5) / 14) < 1 ? .85 : 0)); if (x > 82 && x < 90 && abs(z) < 33) tp = 1; for (const q of YUVA) if (hypot(x - q[0], z - q[1]) < 6) { cm = 1; } if (tarU(x, z) < 2) { tp = 1; if (z < 103 && x > 160 && x < 200) ck = max(ck, .38); } W.set([ck, tp, cm, 1 - O.yumusak(18, 42, h) * 0], n * 4);
     }
     const D = O.D, m = O.araziMal = new THREE.MeshStandardMaterial({ roughness: .97 }), u = m.userData.u = { t0: { value: D.cim[0] }, t1: { value: D.toprak[0] }, t2: { value: D.cakil[0] }, t3: { value: D.camur[0] }, n1: { value: D.toprak[1] }, n2: { value: D.cakil[1] }, uIslak: { value: 0 }, uKar: { value: 0 }, uKul: { value: 0 } };
     m.onBeforeCompile = s => {
@@ -102,7 +106,7 @@ diffuseColor.rgb*=r; vec3 a1=texture2D(n1,p*.23).xyz*2.-1., a2=texture2D(n2,p*.6
   /* ---------- ot: kameranın çevresinde dönen döşeme, yükseklik dokudan ---------- */
   function otlar() {
     const S = O.SINIR, n = 256, d = new Uint16Array(n * n * 4), F = THREE.DataUtils.toHalfFloat, W = S.x1 - S.x0 + 40, X0 = S.x0 - 20, Z0 = S.z0 - 20;
-    for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const x = X0 + (i + .5) / n * W, z = Z0 + (j + .5) / n * W, k = (j * n + i) * 4, y = yolU(x, z), us = max(abs(x) - 71, abs(z) - 56), b = hypot((x - BAT.x) / BAT.rx, (z - BAT.z) / BAT.rz); let g = O.yumusak(.3, 2.5, y) * O.yumusak(0, 5, us) * O.yumusak(.75, 1.05, b) * (.35 + .9 * O.yumusak(.35, .65, O.fbm(x * .04, z * .04, 3, 0, 21))); if (x > 81 && x < 91 && abs(z) < 33) g = 0; if (us < 0) g = abs(us) < 6 && R() < .5 ? .3 : 0; d[k] = F(O.yerH(x, z)); d[k + 1] = F(min(1, g)); d[k + 2] = 0; d[k + 3] = F(1); }
+    for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const x = X0 + (i + .5) / n * W, z = Z0 + (j + .5) / n * W, k = (j * n + i) * 4, y = yolU(x, z), us = max(abs(x) - 71, abs(z) - 56), b = hypot((x - BAT.x) / BAT.rx, (z - BAT.z) / BAT.rz); let g = O.yumusak(.3, 2.5, y) * O.yumusak(0, 5, us) * O.yumusak(.75, 1.05, b) * (.35 + .9 * O.yumusak(.35, .65, O.fbm(x * .04, z * .04, 3, 0, 21))); if (x > 81 && x < 91 && abs(z) < 33) g = 0; if (tarU(x, z) < 1) g *= z > 121 && x < 193 ? .8 : z > 103 && x < 193 ? .1 : .25; if (us < 0) g = abs(us) < 6 && R() < .5 ? .3 : 0; d[k] = F(O.yerH(x, z)); d[k + 1] = F(min(1, g)); d[k + 2] = 0; d[k + 3] = F(1); }
     const t = new THREE.DataTexture(d, n, n, THREE.RGBAFormat, THREE.HalfFloatType); t.minFilter = t.magFilter = THREE.LinearFilter; t.needsUpdate = true;
     const adet = [2600, 6500, 13000][O.ayar.kalite], al = [26, 34, 44][O.ayar.kalite], g = new THREE.InstancedBufferGeometry(), pr = []; const pl = new THREE.PlaneGeometry(.95, .62).translate(0, .29, 0), p2 = pl.clone().rotateY(PI / 2); const b = O.birlestir([pl, p2]); g.index = b.index; g.setAttribute('position', b.attributes.position); g.setAttribute('uv', b.attributes.uv); const nn = b.attributes.normal.clone(); for (let i = 0; i < nn.count; i++) nn.setXYZ(i, 0, 1, 0); g.setAttribute('normal', nn); const o = new Float32Array(adet * 4); for (let i = 0; i < adet; i++) o.set([R() * al, R() * al, R(), R() * 6.28], i * 4); g.setAttribute('aO', new THREE.InstancedBufferAttribute(o, 4)); g.instanceCount = adet;
     const m = new THREE.MeshStandardMaterial({ map: O.D.ot, alphaTest: .42, side: THREE.DoubleSide, roughness: 1 }), u = O.otU = { tH: { value: t }, uK: { value: new V3() }, uT: { value: 0 }, uR: { value: .5 }, uRenk: { value: new THREE.Color(1, 1, 1) } };
@@ -115,7 +119,7 @@ diffuseColor.rgb*=r; vec3 a1=texture2D(n1,p*.23).xyz*2.-1., a2=texture2D(n2,p*.6
   /* ---------- örnekli bitki / taş ---------- */
   function bitki() {
     const ork = (geo, mal, l, golge = true) => { const parca = new Map(); l.forEach(a => { const k = floor(a.x / 100) + ',' + floor(a.z / 100); if (!parca.has(k)) parca.set(k, []); parca.get(k).push(a); }); for (const [, b] of parca) { const g = new THREE.InstancedMesh(geo, mal, b.length), m = new THREE.Matrix4(), c = new THREE.Color(); b.forEach((a, i) => { m.copy(mat4(a.x, a.y, a.z, a.rx || 0, a.r || 0, a.rz || 0, a.s)); g.setMatrixAt(i, m); g.setColorAt(i, c.setScalar(a.c || 1)); }); g.castShadow = golge; g.receiveShadow = true; g.computeBoundingSphere(); O.sahne.add(g); } };
-    const yer = (n, f, mn) => { const l = []; let t = 0; while (l.length < n && t++ < n * 40) { const x = rr(-190, 330), z = rr(-190, 310); if (max(abs(x) - 74, abs(z) - 59) < 3 || yolU(x, z) < mn) continue; const q = f(x, z); if (q) l.push({ x, z, y: O.yerH(x, z), r: rr(0, 6.28), s: q, c: rr(.75, 1.15) }); } return l; };
+    const yer = (n, f, mn) => { const l = []; let t = 0; while (l.length < n && t++ < n * 40) { const x = rr(-190, 330), z = rr(-190, 310); if (max(abs(x) - 74, abs(z) - 59) < 3 || yolU(x, z) < mn || tarU(x, z) < 5 || x < -230) continue; const q = f(x, z); if (q) l.push({ x, z, y: O.yerH(x, z), r: rr(0, 6.28), s: q, c: rr(.75, 1.15) }); } return l; };
     const bk = (x, z) => hypot((x - BAT.x) / BAT.rx, (z - BAT.z) / BAT.rz);
     /* kayalar */
     const kg = new THREE.IcosahedronGeometry(1, O.ayar.kalite ? 2 : 1), kp = kg.attributes.position; for (let i = 0; i < kp.count; i++) { const x = kp.getX(i), y = kp.getY(i), z = kp.getZ(i), n = .72 + O.gur2(x * 2.2 + 5, y * 2.2 + z * 1.7 + 9) * .55; kp.setXYZ(i, x * n * 1.2, y * n * .72, z * n); } const ku = kg.attributes.uv; for (let i = 0; i < kp.count; i++) ku.setXY(i, kp.getX(i) * .6 + kp.getY(i) * .3, kp.getZ(i) * .6 + kp.getY(i) * .4); kg.computeVertexNormals(); const kg2 = O.birlestir([kg]);
@@ -271,7 +275,7 @@ if(d.y>.005){vec2 p=d.xz/(d.y+.12)*1.15; float b=f5(p+uT*.006), b2=f5(p*2.1-uT*.
   /* ---------- dünya kurulumu ---------- */
   O.dunyaKur = async (ilerle) => {
     const M = O.M; M.camurM = new THREE.MeshStandardMaterial({ map: O.D.camur[0], normalMap: O.D.camur[1], roughness: .35, vertexColors: true });
-    await ilerle('Arazi ve çakıllı yollar'); arazi(); await ilerle('Bozkır otları'); otlar(); suVeGok(); await ilerle('Koğuş, yemekhane, karargâh'); us(); await ilerle('Eğitim alanları'); egitim(); await ilerle('Kapılar takılıyor, çamaşırlar asılıyor'); O.cevreEsya(); await ilerle('Bataklık ve ağaçlar'); bitki(); if (O.tunelKur) O.tunelKur();
+    await ilerle('Arazi ve çakıllı yollar'); arazi(); await ilerle('Bozkır otları'); otlar(); suVeGok(); await ilerle('Koğuş, yemekhane, karargâh'); us(); await ilerle('Eğitim alanları'); egitim(); await ilerle('Kapılar takılıyor, çamaşırlar asılıyor'); O.cevreEsya(); await ilerle('Bataklık ve ağaçlar'); bitki(); await ilerle('Tarla sürülüyor, televizyonlar diziliyor'); O.tarlaKur(); if (O.tunelKur) O.tunelKur();
     O.sahne.traverse(o => { if (o.isMesh && !o.isSkinnedMesh) { o.matrixAutoUpdate = o === O.bariyer || o === O.gok; o.updateMatrix(); } }); O.bariyer.traverse(o => { o.matrixAutoUpdate = true; });
   };
 

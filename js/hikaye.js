@@ -14,13 +14,17 @@
     hasan: { ad: 'Hasan Dağlı', rutbe: 'Er', isim: 'DAĞLI', tip: 'er', kafa: 'hasan', sapka: 'kep', perde: 104, memleket: 'Kars', meslek: 'çoban', yemek: 'kaz eti', ten: 0xf6e2d2, sakal: .6, yas: .3 },
     sukru: { ad: 'Şükrü Bal', rutbe: 'Onbaşı', isim: 'BAL', tip: 'er', kafa: 'hasan', sapka: 'kep', perde: 112, memleket: 'Bolu', meslek: 'aşçı', yemek: 'keşkek', sakal: .3, boy: .97, ten: 0xffeadc },
     tolga: { ad: 'Tolga Ersoy', rutbe: 'Er', isim: 'ERSOY', tip: 'er', kafa: 'memo', sapka: 'kep', perde: 122, memleket: 'Ankara', meslek: 'taksi şoförü', yemek: 'aspava dürümü', ten: 0xffe6d4, sac: 0x0f0c0a, sakal: .1, boy: 1.02 },
+    /* 3. Bölük: tarla seferlerindeki öteki birlik */
+    halil: { ad: 'Halil Durmaz', rutbe: 'Çavuş', isim: 'DURMAZ', tip: 'er', kafa: 'hasan', sapka: 'migfer', perde: 94, memleket: 'Antakya', meslek: 'narenciye çiftçisi', yemek: 'künefe', ten: 0xf2dcc8, sakal: .75, yas: .35, sac: 0x1c1612, boy: 1.02 },
+    okkes: { ad: 'Ökkeş Tan', rutbe: 'Er', isim: 'TAN', tip: 'er', kafa: 'memo', sapka: 'migfer', perde: 136, memleket: 'Maraş', meslek: 'dondurmacı', yemek: 'tarhana', ten: 0xf6e4d4, sakal: .35, boy: 1.0 },
+    ilyas: { ad: 'İlyas Kar', rutbe: 'Er', isim: 'KAR', tip: 'er', kafa: 'baris', sapka: 'migfer', perde: 146, memleket: 'Dörtyol', meslek: 'lise öğretmeni', yemek: 'mumbar', ten: 0xffeadb, sakal: .1, boy: .98 },
     deniz: { ad: 'Deniz Acar', rutbe: 'Er', isim: 'ACAR', tip: 'er', kafa: 'baris', sapka: 'kep', perde: 138, memleket: 'Antalya', meslek: 'cankurtaran', yemek: 'piyaz', ten: 0xf6e2d0, sac: 0x5a4028, sakal: .3, boy: 1.01 },
   };
   O.BOLUK = ['kemal', 'elif', 'riza', 'memo', 'yusuf', 'baris', 'cem', 'hasan', 'sukru', 'tolga', 'deniz'];
   O.PAROLA = { 0: 'Kılıç, Kalkan', 1: 'Bozkır, Ayaz', 2: 'Çınar, Gölge', 3: 'Demir, Örs', 4: 'Kartal, Yuva', 5: 'Fener, Liman', 6: 'Şafak, Türkü', 7: 'Vatan, Sabah' };
 
   /* ---------- durum ---------- */
-  O.yeniDurum = soyad => ({ gun: 1, asama: 0, soyad, kayip: {}, bilgi: {}, isaretler: [], notlar: [], sayilar: [], guven: 60, dogru: 0, yanlis: 0, kahve: 0, mektup: [], sec: {} });
+  O.yeniDurum = soyad => ({ gun: 1, asama: 0, soyad, kayip: {}, bilgi: {}, isaretler: [], notlar: [], sayilar: [], guven: 60, dogru: 0, yanlis: 0, kahve: 0, mektup: [], sec: {}, v: 2 });
   O.not = y => { const n = O.durum.notlar, m = `Gün ${O.durum.gun}: ${y}`; if (!n.includes(m)) n.push(m); };
   O.isaretYaz = y => { const l = O.durum.isaretler; if (!l.includes(y)) { l.push(y); O.ui.bildir('Deftere yazıldı: ' + y, 'iyi'); } };
   O.bilgi = (id, ...a) => { const b = O.durum.bilgi[id] ||= {}; let y = 0; a.forEach(k => { if (!b[k]) { b[k] = 1; y = 1; } }); if (y) O.ui.bildir(`Deftere yazıldı: ${K[id].ad.split(' ')[0]}, ${a.map(k => K[id][k]).join(', ')}`); };
@@ -49,7 +53,7 @@
   O.kalabalik = n => { const Y = [['d0', 66.5, 3.6, PI / 2, 'nobet'], ['d1', 66.5, -3.4, PI / 2, 'nobet'], ['d2', 20, 1, 0, 'bos', [[20, 1], [-20, 6], [-28, -16], [20, -18]]], ['d3', -53, 11, 0, 'bos', [[-53, 11], [-53, -20], [-30, 11], [2, 12]]], ['d4', 21.8, -27, 0, 'rahat'], ['d5', 45, -26, 0, 'nobet']]; Y.slice(0, n).forEach(y => { const k = O.koy(y[0], y[1], y[2], y[3], y[4], { silah: 'tufek', dur: y[4] === 'nobet' ? 'capraz' : 'sirt' }); if (y[5]) O.devriye(k, y[5]); }); };
   O.sahneKur = async (q = {}) => {
     await O.karart(1, q.hizliGec ? .01 : .55); O.temizle(); O.kadroTopla(); for (const e of [...O.etkiler]) if (!e.kalici) O.etkiler.delete(e); O.sahneTopla(); O.ui.altyazi(); O.ui.sayac(''); O.ui.ilerleme(null); O.ui.kahve(null); O.isaretYer = null; O.oy.kilit = 0; O.oy.bakKilit = false; O.oy.bak = null; O.oy.sars = 0; O.oy.ekY = 0; O.oySinir = null; O.serbestMi = false; O.titrek = false; O.motor = 0; O.fenerAcik = false; O.elBosalt(); O.fovEk = 0; if (O.tunelde !== !!q.tunel) O.tunele(!!q.tunel);
-    O.elektrik = O.durum.gun < 6 || O.sonsuzda; O.bariyerAc(!!q.bariyer); O.kamyonAg.position.set(38, 0, -10.5); O.kamyonAg.rotation.set(0, PI / 2, 0); O.kamyonAg.updateMatrix(); O.kamyonAg.updateMatrixWorld(true); O.kamyonE.yok = false; O.saat = q.saat ?? O.saat; O.saatHedef = null; O.saatAkis = q.akis || 0; O.havaKoy(q.hava || O.GUNLER[O.durum.gun].hava, true); O.havaGuncelle(5); O.muzik = q.muzik || 'sessiz';
+    O.elektrik = O.durum.gun < 6 || O.sonsuzda; O.bariyerAc(!!q.bariyer); O.kamyonAg.position.set(38, 0, -10.5); O.kamyonAg.rotation.set(0, PI / 2, 0); O.kamyonAg.updateMatrix(); O.kamyonAg.updateMatrixWorld(true); O.kamyonE.yok = false; O.kamyonBGizle(); O.saat = q.saat ?? O.saat; O.saatHedef = null; O.saatAkis = q.akis || 0; O.havaKoy(q.hava || O.GUNLER[O.durum.gun].hava, true); O.havaGuncelle(5); O.muzik = q.muzik || 'sessiz';
     const oy = O.oy; oy.can = max(oy.can, 70); oy.nefes = 100; oy.sag = true; oy.fenerVar = q.fener !== 0; oy.silahKilit = false; oy.sinirsiz = !!q.sinirsiz; oy.yuk = false; oy.durus = 'ayakta'; O.silahAl(q.silah || null); if (q.silah && q.mermi) oy.mermi[q.silah] = q.mermi.slice(); O.ui.mermi(); if (q.yer) O.isinla(q.yer[0], q.yer[1], q.yer[2], q.yer[3] || 0, q.yer[4]);
     O.kalabalik(q.kalabalik ?? max(0, 7 - O.durum.gun)); const S = {}; for (const id in q.npc || {}) { const a = q.npc[id]; S[id] = O.koy(id, ...a); } if (q.kur) await q.kur(S); O.frustumGuncelle(); if (!q.karanlik) O.karart(0, q.ac || .8).catch(() => { }); return S;
   };

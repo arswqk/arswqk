@@ -115,6 +115,8 @@
         }
         case 'ayaktaic': { const c = (t * .16) % 1, k = O.yumusak(.3, .42, c) - O.yumusak(.6, .75, c); s3(RH, O.ara(-.2, -.115, k), O.ara(1.2, 1.475, k), O.ara(.28, .225, k)); s3(RP, -.8, -.6, -.2); T[KR] = -k * .2; this.elQR = ELQ.bardakR; this.tutE = k; break; }
         case 'comel': case 'comelnisan': s3(H, 0, ky - .4, -.02); s3(LF, .14, .1, .24); s3(RF, -.12, .12, -.26); T[RF + 3] = .7; T[SR] = .18; s3(LH, .2, .8, .35); s3(RH, -.2, .75, .3); break;
+        case 'topla': { const c = sin(t * 2.1), a = sin(t * .7); s3(H, 0, ky - .36, -.1); s3(LF, .15, .1, .2); s3(RF, -.14, .12, -.2); T[RF + 3] = .6; T[SR] = .5; T[CR] = .16; s3(LH, .17, .5 + c * .13, .5); s3(RH, -.17, .5 - c * .13, .5); s3(LP, .8, .1, -.5); s3(RP, -.8, .1, -.5); T[KR] = -.1; T[KR + 1] = a * .22; break; }
+        case 'uzan': { const c = sin(t * 1.9), a = max(0, c); s3(RH, -.14, 1.72 + a * .16, .34); s3(LH, .2, 1.22 - a * .1, .3); s3(RP, -.9, -.4, 0); s3(LP, .8, -.6, -.2); T[KR] = -.34; T[NR] = -.12; T[H + 1] = ky - .012 + a * .02; break; }
         case 'nobet': s3(LF, .15, .1, .04); s3(RF, -.15, .1, -.04); break;
         case 'korku': s3(LH, .1, 1.5, .14); s3(RH, -.1, 1.5, .14); s3(LP, .8, -.6, .2); s3(RP, -.8, -.6, .2); T[SR] = .35; T[H + 1] = ky - .12; T[KR + 1] = sin(t * 3) * .3; T[KR] = .1 + sin(t * 23) * .02; break;
         case 'yarali': s3(H, 0, .22, 0); s3(LF, .15, .1, .6); s3(RF, -.14, .1, .42); s3(RH, .03, .45, .16); s3(LH, .3, .12, .05); T[SR] = -.2 + nf * .03; T[HR] = -.15; T[KR] = .25; T[KR + 1] = sin(t * .7) * .3; break;
@@ -130,7 +132,7 @@
       }
       /* silah duruşu */
       if (this.silahG) {
-        const d = e === 'nisan' || e === 'comelnisan' ? 'nisan' : ['otur', 'ye', 'ic', 'oku', 'konus', 'bagir', 'selam', 'rahat', 'hazirol', 'ayaktaic', 'sinav', 'jimnastik', 'surun', 'yarali', 'korku', 'otkonus', 'tasi', 'kolbagli', 'isaret', 'donusum'].includes(e) ? 'sirt' : e === 'ol' || e === 'yat' ? 'yer' : this.silahDur;
+        const d = e === 'nisan' || e === 'comelnisan' ? 'nisan' : ['otur', 'ye', 'ic', 'oku', 'konus', 'bagir', 'selam', 'rahat', 'hazirol', 'ayaktaic', 'sinav', 'jimnastik', 'surun', 'yarali', 'korku', 'otkonus', 'tasi', 'kolbagli', 'isaret', 'donusum', 'topla', 'uzan'].includes(e) ? 'sirt' : e === 'ol' || e === 'yat' ? 'yer' : this.silahDur;
         const cy = T[H + 1] - ky;
         if (d === 'sirt') { s3(SP, .1, 1.22 + cy, -.2); s3(SRo, PI / 2 - .5, PI / 2, 0); this.sirtta = 1; T[SRo] = -1.0; T[SRo + 1] = 1.55; T[SRo + 2] = 0; }
         else if (d === 'nisan') { const p = this.nisanP; T[HR + 1] = -.35; T[CR + 1] = -.2; T[SR] = .1 - p * .3; T[CR] = -p * .4; T[NR + 1] = .3; T[KR + 1] = .22; T[KR + 2] = -.12; T[KR] = -p * .3 + .06; s3(SP, -.075, 1.375 + cy + p * .06, .3); s3(SRo, -p, 0, 0); if (e === 'nisan' && !yur) { s3(LF, .15, .1, .2); s3(RF, -.16, .1, -.2); T[H + 1] -= .05; T[SP + 1] -= .05; } if (this.geri > 0) { T[SP + 2] -= this.geri * .05; this.geri -= dt * 9; } this.sirtta = 0; }
