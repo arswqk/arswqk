@@ -148,6 +148,12 @@
     const bos = o => { [...o.children].forEach(bos); if (o !== kok && o.type === 'Group' && !o.children.length) o.parent.remove(o); }; bos(kok);
   };
 
+  /* uzaktaki ince eşyalar (cam, kumaş, tabela, plastik) zaten seçilmez: arada bir bakılıp gizlenir */
+  let inceE = null, inceT = 0; O.inceGuncelle = dt => {
+    if ((inceT -= dt) > 0) return; inceT = .35; if (!inceE) { const S = new Set(['polimer', 'parlak', 'cam', 'bardak', 'kumas', 'kumasCift', 'tabela2', 'harita', 'golet', 'yesil', 'ahsap', 'pas', 'cuval', 'dikenli'].map(k => O.M[k]).filter(Boolean)); inceE = []; O.usG.children.forEach(o => { if (o.isMesh && !o.isInstancedMesh && S.has(o.material) && o.geometry.boundingSphere) inceE.push(o); }); }
+    const k = O.kamera.position, D = [75, 105, 140][O.ayar.kalite] ?? 140; for (const o of inceE) { const b = o.geometry.boundingSphere, kaba = o.material === O.M.ahsap || o.material === O.M.cuval || o.material === O.M.pas ? 1.5 : 1, g = hypot(b.center.x - k.x, b.center.z - k.z) - b.radius < D * kaba; if (o.visible !== g) o.visible = g; }
+  };
+
   /* ---------- canlılar: kargalar, köpek, kedi ---------- */
   let kar, kgov, kkan, kop, kedi; const TUNEK = [[-60, 2.95, -55], [-30, 2.95, -55], [12, 2.95, -55], [44, 2.95, -55], [70, 2.95, -30], [70, 3.25, -4.7], [70, 3.25, 4.7], [-10, 5.5, -31], [-45, 5.1, -28], [26, 5.2, -33], [-70, 2.95, 12], [-40, 2.95, 55], [20, 2.95, 55], [22, 5.12, 4.9], [48, 5.12, 4.9], [35.4, 13.6, -35.5], [-3, .1, 9], [16, .1, 10], [-26, .1, 12], [40, .1, 2.6], [-14, .1, -19.5]];
   const canlilar = () => {

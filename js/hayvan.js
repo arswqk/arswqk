@@ -68,7 +68,7 @@ varying vec3 vT; float hH(vec3 p){p=fract(p*.3183+vec3(.71,.113,.419));p*=17.;re
     if (gun === 5) ekle('koyun', null, { p: [175.4, 122.6], donuk: 2, yon: 0 }); /* geriye kalan tek koyun gözünü senden ayırmaz */
     bitir();
   };
-  const C = new THREE.Color(); const bitir = () => { for (const ad in TUR) { const T = TUR[ad], l = T.l = L.filter(h => h.tur === ad); T.ag.forEach(a => { a.count = 0; a.visible = false; }); l.forEach((h, i) => { C.set(h.renk); if (T.govdeAg.instanceColor || h.renk !== 0xffffff) T.govdeAg.setColorAt(i, C); if (T.kafaAg) T.kafaAg.setColorAt(i, C); if (T.bacakAg) for (let j = 0; j < T.bk.length; j++) T.bacakAg.setColorAt(i * T.bk.length + j, C); }); for (const a of T.ag) if (a.instanceColor) a.instanceColor.needsUpdate = true; } };
+  const C = new THREE.Color(); const bitir = () => { for (const ad in TUR) { const T = TUR[ad]; T.l = L.filter(h => h.tur === ad); T.sira = []; T.ag.forEach(a => { a.count = 0; a.visible = false; }); } };
 
   /* ---------- davranış ---------- */
   const urk = (h, x, z, sn = 3) => { if (h.T.sabit || h.donuk || h.bagli) return; if (h.T.ucar === 2) { if (!h.kalk) { h.kalk = .001; h.yon = atan2(h.x - x, h.z - z) + ar(-.5, .5); O.ses.kanat && O.ses.kanat(h); } return; } if (h.T.ucar) return; if (h.hal !== 'kac' && h.T.ses && O.r() < .5) O.ses[h.T.ses](h); h.hal = 'kac'; h.yat = false; h.t = ar(sn * .6, sn * 1.3); h.yh = atan2(h.x - x, h.z - z) + ar(-.6, .6); };
@@ -95,13 +95,15 @@ varying vec3 vT; float hH(vec3 p){p=fract(p*.3183+vec3(.71,.113,.419));p*=17.;re
     q4.setFromEuler(eu.set(0, h.yon, eg)); m4.compose(v1.set(h.x, h.y, h.z), q4, olc); T.govdeAg.setMatrixAt(i, m4); const A = T.kanatAg, Y = T.kanatY; if (T.ucar === 2 && !h.kalk) { A.setMatrixAt(i * 2, SIFIR); A.setMatrixAt(i * 2 + 1, SIFIR); return; }
     for (const s of [0, 1]) { q5.setFromEuler(eu.set(0, s ? PI : 0, s ? -cirp : cirp)); m5.compose(v1.set((s ? -1 : 1) * Y[0], Y[1], Y[2]), q5, v2.set(1, 1, s ? -1 : 1)).premultiply(m4); A.setMatrixAt(i * 2 + s, m5); }
   };
+  /* yalnız yakındaki ve bakılan yöndeki hayvanlar çizilir; dizinin başına sıkıştırılırlar */
+  const boya = (T, h, j) => { C.set(h.renk); const nb = T.bk ? T.bk.length : 0; if (T.govdeAg.instanceColor || h.renk !== 0xffffff) { T.govdeAg.setColorAt(j, C); T.govdeAg.instanceColor.needsUpdate = true; } if (T.kafaAg) { T.kafaAg.setColorAt(j, C); T.kafaAg.instanceColor.needsUpdate = true; } if (T.bacakAg) { for (let q = 0; q < nb; q++) T.bacakAg.setColorAt(j * nb + q, C); T.bacakAg.instanceColor.needsUpdate = true; } };
   let can = 4, tik = 0; O.hayvanGuncelle = dt => {
-    if (!TUR.koyun) return; const g = !O.tunelde, k = O.kamera.position, oy = O.oyunda ? O.oy.p : k, gece = O.gece > .6; tik++;
+    if (!TUR.koyun) return; const g = !O.tunelde, k = O.kamera.position, oy = O.oyunda ? O.oy.p : k, gece = O.gece > .6, E2 = O.kamera.matrixWorld.elements, fu = hypot(E2[8], E2[10]) || 1, fx = -E2[8] / fu, fz = -E2[10] / fu, kis = [.6, .8, 1][O.ayar.kalite] ?? 1; tik++;
     for (const ad in TUR) {
-      const T = TUR[ad], l = T.l || [], uzak = T.ucar === 1 ? 420 : T.boy > 1 ? 150 : T.boy > .5 ? 120 : 55; let n = 0, x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9, y = 0; for (const h of l) { const u = hypot(h.x - k.x, h.z - k.z); h.yakin = u < uzak; if (g && h.yakin) { n++; x0 = min(x0, h.x); x1 = max(x1, h.x); z0 = min(z0, h.z); z1 = max(z1, h.z); y = h.y; } }
-      const gor = n > 0 && !(T.ucar === 1 && gece); for (const a of T.ag) if (a.visible !== gor) a.visible = gor; if (!gor) continue; const nb = T.bk ? T.bk.length : 0;
-      l.forEach((h, i) => { if (!h.yakin) { T.govdeAg.setMatrixAt(i, SIFIR); if (T.kafaAg) T.kafaAg.setMatrixAt(i, SIFIR); for (let j = 0; j < nb; j++) T.bacakAg.setMatrixAt(i * nb + j, SIFIR); if (T.kanatAg) { T.kanatAg.setMatrixAt(i * 2, SIFIR); T.kanatAg.setMatrixAt(i * 2 + 1, SIFIR); } return; } dusun(h, dt, oy, gece); ciz(h, i, dt); });
-      for (const a of T.ag) { a.count = l.length * (a === T.bacakAg ? nb : a === T.kanatAg ? 2 : 1); a.instanceMatrix.needsUpdate = true; if (!a.boundingSphere) a.boundingSphere = new THREE.Sphere(); a.boundingSphere.center.set((x0 + x1) / 2, y + 1, (z0 + z1) / 2); a.boundingSphere.radius = hypot(x1 - x0, z1 - z0) / 2 + (T.ucar ? 40 : 4); }
+      const T = TUR[ad], l = T.l || [], uzak = T.ucar === 1 ? 420 : (T.boy > 1 ? 150 : T.boy > .5 ? 120 : 55) * kis, S = T.sira ||= []; let n = 0, eny = 1e9, x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9, y = 0; for (const h of l) { const u = hypot(h.x - k.x, h.z - k.z); h.yakin = u < uzak; h.gor = h.yakin && (T.ucar === 1 || u < 12 || (h.x - k.x) * fx + (h.z - k.z) * fz > u * .3); if (h.yakin && u < eny) eny = u; if (g && h.gor) { n++; x0 = min(x0, h.x); x1 = max(x1, h.x); z0 = min(z0, h.z); z1 = max(z1, h.z); y = h.y; } }
+      const gor = n > 0 && !(T.ucar === 1 && gece), glg = eny < 40; for (const a of T.ag) { if (a.visible !== gor) a.visible = gor; if (a !== T.kanatAg) a.castShadow = glg; } if (!gor) { if (g) for (const h of l) if (h.yakin) dusun(h, dt, oy, gece); continue; } const nb = T.bk ? T.bk.length : 0;
+      let j = 0; for (const h of l) { if (!h.yakin) continue; dusun(h, dt, oy, gece); if (!h.gor) continue; if (S[j] !== h) { S[j] = h; boya(T, h, j); } ciz(h, j++, dt); }
+      for (const a of T.ag) { a.count = j * (a === T.bacakAg ? nb : a === T.kanatAg ? 2 : 1); a.instanceMatrix.needsUpdate = true; if (!a.boundingSphere) a.boundingSphere = new THREE.Sphere(); a.boundingSphere.center.set((x0 + x1) / 2, y + 1, (z0 + z1) / 2); a.boundingSphere.radius = hypot(x1 - x0, z1 - z0) / 2 + (T.ucar ? 40 : 4); }
     }
     if ((can -= dt) < 0 && O.oyunda) { can = ar(2.5, 8); const s = L.find(h => h.tur === 'koyun' && !h.donuk && hypot(h.x - oy.x, h.z - oy.z) < 42); if (s) O.ses.cingirak(s); const m = !gece && L.find(h => h.tur === 'marti' && O.r() < .06); if (m && oy.x < 10) O.ses.marti(m); }
   };

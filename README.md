@@ -2,7 +2,7 @@
 
 Tarayıcıda çalışan, birinci şahıs 3D askerlik ve gerilim oyunu.
 
-Üçüncü Dünya Savaşı bir gecede patladı. Bütün nükleer bombalar ve füzeler imha edildi, savaş tüfekle sürüyor. Türkiye'nin doğu cephesinde, 47. Hudut Taburu'nda yedi gün geçiriyorsun. Karşıda Demir Pakt, yollarda teröristler, bataklığın altında ise insan yüzü giyen yaratıklar var. Yanındaki asker de komutanın da onlardan biri olabilir.
+Üçüncü Dünya Savaşı bir gecede patladı. Bütün nükleer bombalar ve füzeler imha edildi, savaş tüfekle sürüyor. Türkiye'nin doğu cephesinin Akdeniz ucunda, Hatay'da, İskenderun ile Antakya arasındaki 47. Hudut Taburu'nda yedi gün geçiriyorsun. Karşıda Demir Pakt, yollarda teröristler, bataklığın altında ise insan yüzü giyen yaratıklar var. Yanındaki asker de komutanın da onlardan biri olabilir.
 
 Taburlar, kişiler ve düşman birlikleri kurgudur.
 
@@ -18,15 +18,27 @@ python3 -m http.server 8000
 
 | Gün | Olanlar |
 | --- | --- |
-| 1. Kalk Borusu | Kalk, içtima, kahvaltı, engelli parkur, çay ocağı, gece kule nöbeti |
+| 1. Kalk Borusu | Kalk, içtima, kahvaltı, engelli parkur, çay ocağı, 3. Bölük'le akşam erzağı, gece kule nöbeti |
 | 2. Eksik Var | Sabah sporu, boş yatak, atış poligonu, nizamiyede parola nöbeti |
-| 3. Pusu | El bombası eğitimi, kamyonla devriye, köyde terörist pususu, koğuşta sorgu |
+| 3. Pusu | Şafakta tarla, el bombası eğitimi, kamyonla devriye, köyde terörist pususu, koğuşta sorgu |
 | 4. Albay | Baskın evi, yemek yemeyen albay, siper savunması, delil toplama |
-| 5. Yerin Altı | Bozuk karavana, üç yuvaya patlayıcı, birbirini suçlayan iki komutan |
+| 5. Yerin Altı | Bozuk karavana, üç yuvaya patlayıcı, tarlada kaybolan 3. Bölük, birbirini suçlayan iki komutan |
 | 6. Kuşatma | Tel ve mevzi onarımı, son kahve, dört dalgalık gece saldırısı |
 | 7. Son İçtima | Tünel, iki Memo, İlk Yüz ve üç farklı son |
 
 Sahte yüzün kim olduğu bazı günlerde her oyunda değişir. Yanlış kişiyi suçlamanın bedeli vardır. Hikâyeden ayrı olarak dalga dalga süren Sonsuz Nöbet modu da var.
+
+## Tarla
+
+Kahvaltılık bitince 3. Bölük'le iki kamyon tarlaya gidiliyor: birinci akşam, üçüncü sabah ve beşinci akşam. Domates, patates, portakal ve yumurta toplarken sıraların arasına dizilmiş televizyonlar ve radyolar konuşmaya başlıyor. Sesleri Ayarlar'dan kapatılabilir.
+
+## Haritalar
+
+M tuşu dört haritayı açar: bölge, Hatay, Türkiye ve dünya. Hepsinde bulunduğun yer işaretlidir. Köşedeki küçük harita Ayarlar'dan açılıp kapanır. Karargâhın duvarında da bir harita asılıdır.
+
+## Hayvanlar
+
+Otlakta koyunlar, keçiler ve inekler, tarlada eşek ve tavuklar, bataklıkta balıkçıllar, körfezin üstünde martılar var. Kışlada kediler ve kaplumbağa dolaşır. Silah sesinden kaçarlar, kötü günlerde azalırlar.
 
 ## Ortak nöbet (çok oyunculu)
 
@@ -51,10 +63,12 @@ Görevin yerini 15 saniye içinde bulamazsan yerde ve ekranda sarı oklar çıka
 | Sol tık, sağ tık | Ateş et veya yudumla, nişan al |
 | E | Etkileşim, konuşmayı geç |
 | R, G, Q | Şarjör, el bombası, silahı indir |
-| F, H, J | Fener, ilk yardım, defter |
+| F, H, J, M | Fener, ilk yardım, defter, harita |
 | P veya Escape | Mola |
 
 Ortak nöbette J kısa mesajları açar. Telefonda ekrandaki çubuk ve düğmeler kullanılır, düğmeler yalnızca işe yarayacakları anda görünür. Boyutları Ayarlar'dan değişir. Yatay tutmak daha rahattır.
+
+Kan varsayılan olarak kapalıdır, Ayarlar'daki "Kan göster" ile açılır.
 
 ## Dosyalar
 
@@ -67,9 +81,13 @@ Ortak nöbette J kısa mesajları açar. Telefonda ekrandaki çubuk ve düğmele
 - `js/hikaye.js`, `js/etkinlik.js`, `js/gunler.js`: kişiler, gazeteler, eğitimler, yedi günün senaryosu
 - `js/aile.js`: aileler, kişilikler, sohbetler
 - `js/rehber.js`: yol gösteren ok
+- `js/kayit.js`: kaldığın yerden devam
+- `js/tarla.js`: tarla, konuşan televizyonlar, konvoy ve üç erzak seferi
+- `js/manzara.js`, `js/hayvan.js`: su kulesi, dolmuş, minare gibi büyük parçalar, hayvanlar
+- `js/harita.js`, `js/harita-veri.js`: haritalar ve kıyı verisi
 - `js/coklu.js`: ortak nöbet, odalar, oyuncu ve düşman eşlemesi
 - `js/arayuz.js`, `js/oyun.js`: ekranlar, ana döngü, gün akışı
 
-Model, doku ve ses dosyası yoktur, hepsi kodla üretilir. Tek bağımlılık [three.js](https://threejs.org) (MIT, `js/vendor`).
+Model, doku ve ses dosyası yoktur, hepsi kodla üretilir. Tek bağımlılık [three.js](https://threejs.org) (MIT, `js/vendor`). Harita kıyıları [Natural Earth](https://www.naturalearthdata.com) verisinden (kamu malı, world-atlas paketi) üretildi.
 
-İlerleme tarayıcıda saklanır. Her bölümün başında kendiliğinden kaydedilir.
+İlerleme tarayıcıda saklanır. Oyundan çıkınca aynı andan, aynı yerden devam edilir.

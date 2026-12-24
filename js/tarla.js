@@ -36,7 +36,7 @@
   /* televizyonlar: x, z, yön, altlık, tür */
   const TV = [[162.4, 107.2, 2.6, 'kasa', 'ahsap'], [168.6, 113.4, -2.2, 'tabure', 'plastik'], [181.4, 108.6, -2.8, 'varil', 'ahsap'], [188.2, 114.8, -1.4, 'kasa', 'plastik'], [195.6, 112.6, -1.6, 'tabure', 'ahsap'], [172.4, 128.2, 3, 'kasa', 'ahsap'], [184.6, 134.2, -2.7, 'tabure', 'plastik'], [159.4, 130.6, 2.2, 'kasa', 'plastik']];
   const RAD = [[160.2, 97.4, 1.9, 'kasa', 'radyo'], [177.4, 120.4, 3.1, 'tabure', 'radyo'], [199.4, 100.4, -2.2, 'pencere', 'radyo'], [205.6, 122.4, -1.6, 'tabure', 'radyo']];
-  const TVS = O.tvler = [], N = TV.length; let ekU, tarlaG, mahsul = {}, yakinG;
+  const TVS = O.tvler = [], N = TV.length; let ekU, tarlaG, mahsul = {}, yakinG, inceL = [];
   const KUYU = [168.4, 95.6], KUMES = [156.4, 94], EVI = [203.4, 95];
 
   O.tarlaKur = () => {
@@ -94,7 +94,7 @@ float f=1.-exp(-uD*uD*d*d); gl_FragColor=vec4(mix(c,uF,f),1.);
 #include <tonemapping_fragment>
 #include <colorspace_fragment>
 }` }); const ea = new THREE.Mesh(eg, em); yakinG.add(ea); O.tvEkran = ea;
-    const kok = t.bitir(new THREE.Group()); tarlaG.add(kok); O.statikBirlestir(kok, 34); O.kamyonB = O.kamyonAg.clone(); O.kamyonB.visible = false; O.sahne.add(O.kamyonB);
+    const kok = t.bitir(new THREE.Group()); tarlaG.add(kok); O.statikBirlestir(kok, 70); { const ince = new Set(['polimer', 'cuval', 'parlak', 'boya', 'metal', 'kumas', 'pas', 'cam', 'bardak'].map(a => O.M[a])); inceL = []; kok.traverse(o => { if (o.isMesh && ince.has(o.material)) inceL.push(o); }); } O.kamyonB = O.kamyonAg.clone(); O.kamyonB.visible = false; O.sahne.add(O.kamyonB);
   };
 
   /* ---------- televizyon davranışı ---------- */
@@ -107,7 +107,8 @@ float f=1.-exp(-uD*uD*d*d); gl_FragColor=vec4(mix(c,uF,f),1.);
   /* yayın: ses konumlu, altyazı diyaloğun üstüne yazmaz */
   tv.soyle = async (i, metin, q = {}) => { const v = TVS[i]; if (!v || O.sarma) return; const no = ++sozN, sn = q.sure || max(2.4, metin.length * .085); v.soz = O.zaman + sn; O.ses.yayin(metin, v, { perde: q.perde || (v.tip === 'tv' ? 92 : 76), radyo: v.tip === 'radyo', net: q.net }); const bos = !altY.classList.contains('acik') || tv.yazi; if (bos && hypot(v.x - oy.p.x, v.z - oy.p.z) < 34) { tv.yazi = metin; U.altyazi(q.ad || (v.tip === 'tv' ? 'Televizyon' : 'Radyo'), metin, true); } await B(sn); if (no === sozN && tv.yazi === metin) { tv.yazi = null; if (altY.textContent.includes(metin.slice(0, 20))) U.altyazi(); } };
   O.tarlaGuncelle = dt => {
-    if (!ekU) return; const k = O.kamera.position, u = hypot(max(150 - k.x, k.x - 214, 0), max(86 - k.z, k.z - 142, 0)), g = u < [70, 95, 125][O.ayar.kalite] && !O.tunelde; if (yakinG.visible !== g) yakinG.visible = g; const g2 = u < 190 && !O.tunelde; if (tarlaG.visible !== g2) tarlaG.visible = g2; let par = 0;
+    O.inceGuncelle(dt);
+    if (!ekU) return; const k = O.kamera.position, u = hypot(max(150 - k.x, k.x - 214, 0), max(86 - k.z, k.z - 142, 0)), g = u < [70, 95, 125][O.ayar.kalite] && !O.tunelde; if (yakinG.visible !== g) { yakinG.visible = g; for (const o of inceL) o.visible = g; } const g2 = u < [130, 165, 200][O.ayar.kalite] && !O.tunelde; if (tarlaG.visible !== g2) tarlaG.visible = g2; let par = 0;
     if (g) { ekU.uT.value = O.zaman % 997; ekU.uF.value.copy(O.sahne.fog.color); ekU.uD.value = O.sahne.fog.density; for (const v of TVS) { if (v.acik) { const uz = hypot(v.x - k.x, v.z - k.z); par = max(par, 1 / (1 + (uz / 2.6) ** 2)); } if (v.tip !== 'tv') continue; const s = ekU.uS.value[v.i], kon = v.soz > O.zaman; if (v.kirik) { s.set(0, 15, .22, 0); continue; } s.x = O.sonum(s.x, v.par ?? .4, 4, dt); s.y = v.hucre || 0; s.z = O.sonum(s.z, v.acik ? (kon ? 1.15 : .85) : 0, v.acik ? 5 : 12, dt); s.w = v.i * 3.7; v.lamba.m = 7 * s.z; } } O.parazit = par;
   };
 

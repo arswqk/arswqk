@@ -4,7 +4,7 @@
    sonra anlık hâl geri yüklenir. gunler.js'ten önce yüklenir, çünkü senaryo bu sarılmış işlevleri kullanır. */
 {
   const U = O.ui, oy = O.oy, E = O.E, $ = i => document.getElementById(i), { max } = Math; const SURUM = 3;
-  let gunluk = [], n = 0, hedef = null, evre = '', yan = 0, kapali = 0, kosu = 0, tikN = 0, eskiler = null, sonYaz = 0, asamada = false, durgun = 0;
+  let gunluk = [], n = 0, hedef = null, evre = '', yan = 0, kapali = 0, kosu = 0, tikN = 0, eskiler = null, sonYaz = 0, asamada = false, durgun = 0, atlanan = 0;
   O.sarma = false;
   /* hikâye dışında (sonsuz nöbet, ortak nöbet, menü) günlük tutulmaz; yan işlerin içi de yazılmaz */
   const acik = () => asamada && O.oyunda && !O.sonsuzda && !O.cokluda && !kapali, ana = () => acik() && yan === 0;
@@ -15,24 +15,31 @@
   const bitirSar = () => { if (evre !== 'sar') return; evre = 'yerles'; tikN = 0; O.testte = eskiler.testte; O.otoSecim = eskiler.otoSecim; };
   const tuket = () => { if (++n >= gunluk.length) bitirSar(); };
   /* sıradaki kayıt beklenen adım değilse sarma orada biter: oyuncu en kötü birkaç söz geriden başlar */
-  const uyar = ad => { if (!oynat()) return false; /* artık yapılamayan yan işleri atla */ while (gunluk[n] && gunluk[n][0][0] === 'y') gunluk.splice(n, 1); if (gunluk[n] && gunluk[n][0] === ad) return true; gunluk.length = n; bitirSar(); return false; };
+  const uyar = ad => { if (!oynat()) return false; /* artık yapılamayan yan işleri atla */ while (gunluk[n] && gunluk[n][0][0] === 'y') { if ('e' + gunluk[n][0].slice(1) === ad) return true; gunluk.splice(n, 1); } if (gunluk[n] && gunluk[n][0] === ad) { atlanan = 0; return true; }
+    /* oyuncu bir yan işin ortasındayken söylenen ana söz günlüğe girmemiş olabilir: ilerideki kayda atla ya da sözü geç */
+    if ('kceb'.includes(ad[0]) && ad !== 'git') for (let j = n + 1; j < gunluk.length && j < n + 9; j++) if (gunluk[j][0] === ad) { gunluk.splice(n, j - n); atlanan = 0; return true; }
+    if (ad[0] === 'k' && n < gunluk.length && atlanan++ < 8) return 'gec'; gunluk.length = n; bitirSar(); return false; };
   /* oyuncu ana söz sürerken yan iş yapmış olabilir: sıra yan işteyse önce o yapılsın diye biraz bekle */
   const yanlar = () => oynat() && gunluk[n] && gunluk[n][0][0] === 'y' ? O.kosul(() => !oynat() || !gunluk[n] || gunluk[n][0][0] !== 'y' || durgun > 70) : null;
+  /* ana akış bir yan iş sürerken sıradaki kayda vardıysa yan işin bitmesini bekler */
+  const bekleYan = ad => evre === 'sar' && yan && !kapali && gunluk.slice(n, n + 8).some(x => x[0] === ad) ? O.kosul(() => !yan || !oynat() || durgun > 90) : null;
   const ekle = (ad, d) => { gunluk.push(d === undefined ? [ad] : [ad, d]); O.anlikYaz(); };
   const kisa = s => String(s || '').slice(0, 14);
 
   /* ---------- sarılan işlevler ---------- */
   const konus = O.konus; O.konus = async (kim, metin, q = {}) => {
-    if (evre === 'sar' && (yan || kapali || q.serbest)) return; if (q.serbest && evre) yerlestir(); if (q.serbest || !ana()) return konus(kim, metin, q); const w = yanlar(); if (w) await w; const ad = 'k' + kisa(metin); if (oynat() && uyar(ad)) return tuket(); yerlestir(); const no = kosu; await konus(kim, metin, q); if (no === kosu) ekle(ad);
+    const w0 = q.serbest ? null : bekleYan('k' + kisa(metin)); if (w0) await w0;
+    if (evre === 'sar' && (yan || kapali || q.serbest)) return; if (q.serbest && evre) yerlestir(); if (q.serbest || !ana()) return konus(kim, metin, q); const w = yanlar(); if (w) await w; const ad = 'k' + kisa(metin); if (oynat()) { const u = uyar(ad); if (u) return u === 'gec' ? undefined : tuket(); } yerlestir(); const no = kosu; await konus(kim, metin, q); if (no === kosu) ekle(ad);
   };
   const secenek = U.secenek; U.secenek = async (l, q) => {
+    const w0 = bekleYan('s' + l.length); if (w0) await w0;
     if (evre === 'sar' && (yan || kapali)) return l.length - 1; if (!ana()) return secenek(l, q); const w = yanlar(); if (w) await w; const ad = 's' + l.length; if (oynat() && uyar(ad)) { const v = gunluk[n][1]; tuket(); return v; } yerlestir(); const no = kosu, v = await secenek(l, q); if (no === kosu) ekle(ad, v); return v;
   };
   const gazeteAc = U.gazeteAc; U.gazeteAc = async no2 => { if (!ana()) return gazeteAc(no2); if (oynat() && uyar('gazete')) return tuket(); yerlestir(); const no = kosu; await gazeteAc(no2); if (no === kosu) ekle('gazete'); };
   const calis = O.calis; O.calis = async (ad, sn, ses) => { if (evre === 'sar' && (yan || kapali)) return; if (!ana()) return calis(ad, sn, ses); const w = yanlar(); if (w) await w; const a = 'c' + kisa(ad); if (oynat() && uyar(a)) return tuket(); yerlestir(); const no = kosu; await calis(ad, sn, ses); if (no === kosu) ekle(a); };
-  const git = O.git; O.git = async (x, z, r, metin, alt) => { if (!ana()) return git(x, z, r, metin, alt); const w = yanlar(); if (w) await w; if (oynat() && uyar('git')) { if (!oy.oturuyor) O.isinla(x, z); return tuket(); } yerlestir(); const no = kosu; await git(x, z, r, metin, alt); if (no === kosu) ekle('git'); };
+  const git = O.git; O.git = async (x, z, r, metin, alt) => { const w0 = bekleYan('git'); if (w0) await w0; if (!ana()) return git(x, z, r, metin, alt); const w = yanlar(); if (w) await w; if (oynat() && uyar('git')) { if (!oy.oturuyor) O.isinla(x, z); return tuket(); } yerlestir(); const no = kosu; await git(x, z, r, metin, alt); if (no === kosu) ekle('git'); };
   const adYaz = q => kisa(typeof q.ad === 'function' ? q.k || q.ad() : q.ad);
-  const etkiBekle = O.etkiBekle; O.etkiBekle = async q => { if (!ana()) return etkiBekle(q); const w = yanlar(); if (w) await w; const a = 'e' + adYaz(q); if (oynat() && uyar(a)) return tuket(); yerlestir(); const no = kosu; await etkiBekle({ ...q, ana: true }); if (no === kosu) ekle(a); };
+  const etkiBekle = O.etkiBekle; O.etkiBekle = async q => { const w0 = bekleYan('e' + adYaz(q)) || bekleYan('y' + adYaz(q)); if (w0) await w0; if (!ana()) return etkiBekle(q); const w = yanlar(); if (w) await w; const a = 'e' + adYaz(q); if (oynat() && uyar(a)) return tuket(); yerlestir(); const no = kosu; await etkiBekle({ ...q, ana: true }); if (no === kosu) ekle(a); };
   const yuru = O.yuru; O.yuru = (k, x, z, q) => { if (evre && k && k.sag) { k.yol = null; k.koy(x, z, q && q.yon != null ? q.yon : k.yon); return Promise.resolve(); } return yuru(k, x, z, q); };
   /* yan işler: sırası oyuncuya bağlı ipuçları, sohbetler, görev listeleri */
   const etki = O.etki; O.etki = q => {
