@@ -11,6 +11,8 @@ O.aciFark = (a, b) => { let d = (b - a) % (Math.PI * 2); if (d > Math.PI) d -= M
 O.rastgele = tohum => { let s = tohum >>> 0; return () => { s = (s + 0x6D2B79F5) >>> 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
 O.r = Math.random;
 O.sec = a => a[(Math.random() * a.length) | 0];
+/* olasılıklara göre sıra numarası */
+O.agirlikli = w => { let t = 0; for (const x of w) t += x; t *= Math.random(); for (let i = 0; i < w.length; i++) if ((t -= w[i]) < 0) return i; return w.length - 1; };
 O.aralik = (a, b) => a + Math.random() * (b - a);
 O.karistir = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0;[a[i], a[j]] = [a[j], a[i]]; } return a; };
 
@@ -56,7 +58,9 @@ addEventListener('keydown', e => {
   G.tus[e.code] = 1;
 });
 addEventListener('keyup', e => { G.tus[e.code] = 0; });
-addEventListener('blur', () => { G.tus = {}; G.ates = G.nisan = false; });
+addEventListener('blur', () => { G.tus = {}; G.ates = G.nisan = G.el = false; });
+/* basılı tutulan el: klavyede E, dokunmatikte el düğmesi ya da yazının kendisi */
+O.elBasili = () => !!(G.el || G.tus.KeyE || G.tus.Enter); for (const o of ['pointerup', 'pointercancel']) addEventListener(o, e => { if (e.pointerId === G.elNo) G.el = false; }, true);
 
 O.girisKur = tuval => {
   document.addEventListener('pointerlockchange', () => {
@@ -108,14 +112,14 @@ O.girisKur = tuval => {
     if (e.pointerId === lid) lid = null;
   };
   tuval.addEventListener('pointerup', birak); tuval.addEventListener('pointercancel', birak);
-  document.getElementById('etki').addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') return; e.preventDefault(); O.bas('kullan'); });
+  const el = document.getElementById('etki'); el.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') return; e.preventDefault(); O.bas('kullan'); G.el = true; G.elNo = e.pointerId; }); for (const e of [el, document.getElementById('dokunma')]) e.addEventListener('contextmenu', h => h.preventDefault());
   document.querySelectorAll('#dokunma [data-t]').forEach(b => {
     const t = b.dataset.t;
     b.addEventListener('pointerdown', e => {
       e.preventDefault(); e.stopPropagation(); b.classList.add('bas');
       if (t === 'ates') { G.ates = true; O.bas('tik'); lid = null; b.setPointerCapture(e.pointerId); b._x = e.clientX; b._y = e.clientY; }
       else if (t === 'nisan') { G.nisan = !G.nisan; b.classList.toggle('secili', G.nisan); }
-      else O.bas(t);
+      else { O.bas(t); if (t === 'kullan') { G.el = true; G.elNo = e.pointerId; } }
     });
     b.addEventListener('pointermove', e => { if (t === 'ates' && G.ates && b._x != null) { G.bx += (e.clientX - b._x) * 2; G.by += (e.clientY - b._y) * 2; b._x = e.clientX; b._y = e.clientY; } });
     const son = () => { b.classList.remove('bas'); if (t === 'ates') { G.ates = false; b._x = null; } };

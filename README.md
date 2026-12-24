@@ -48,7 +48,11 @@ Canlı bağlantı yalnızca oyunun claude.ai sayfasında çalışır. Dosyayı k
 
 ## Bölük
 
-On iki kişinin ayrı ailesi, memleketi, mizacı ve sırrı var. Konuşma konuları kişiye, güne ve aranızdaki yakınlığa göre değişir, söylenmiş sözler tükenmeden yinelenmez. Öğrendiklerin ve aile fotoğrafları defterin Bölük sayfasında toplanır.
+On iki kişinin ayrı ailesi, memleketi, mizacı ve sırrı var. Konuşma konuları kişiye, güne ve aranızdaki yakınlığa göre değişir, söylenmiş sözler tükenmeden yinelenmez. Söz seçilmez: askerin sorusunu oyun seçer, gelen cevap hep o sorunun cevabıdır. Konuşanın yanından yürüyüp gidersen susar, dönünce kaldığı yerden sürer. Öğrendiklerin ve aile fotoğrafları defterin Bölük sayfasında toplanır.
+
+## Kararlar
+
+Hikâyeyi değiştiren kararlar yazıdan seçilmez, elle verilir. Şüphelendiğin birine E ile kısa basınca soru sorarsın, basılı tutunca suçlarsın. Nizamiyede geleni geçirmek için bariyeri kaldırırsın, durdurmak için basılı tutup silahını doğrultursun.
 
 ## Yol gösteren ok
 
@@ -61,7 +65,7 @@ Görevin yerini 15 saniye içinde bulamazsan yerde ve ekranda sarı oklar çıka
 | W A S D, Shift | Yürü, koş |
 | Boşluk, C, Z | Zıpla veya tırman, çömel, yere yat |
 | Sol tık, sağ tık | Ateş et veya yudumla, nişan al |
-| E | Etkileşim, konuşmayı geç |
+| E | Etkileşim, konuşmayı geç; basılı tut: karar ver |
 | R, G, Q | Şarjör, el bombası, silahı indir |
 | F, H, J, M | Fener, ilk yardım, defter, harita |
 | P veya Escape | Mola |
@@ -79,7 +83,7 @@ Kan varsayılan olarak kapalıdır, Ayarlar'daki "Kan göster" ile açılır.
 - `js/gorsel.js`, `js/ses.js`: ışık, parçacık, ekran efektleri, sentezlenen sesler
 - `js/oyuncu.js`, `js/savas.js`: oyuncu, silahlar, düşman davranışı
 - `js/hikaye.js`, `js/etkinlik.js`, `js/gunler.js`: kişiler, gazeteler, eğitimler, yedi günün senaryosu
-- `js/aile.js`: aileler, kişilikler, sohbetler
+- `js/aile.js`, `js/sorular.js`: aileler, kişilikler, sohbetler ve her cevabın sorusu
 - `js/rehber.js`: yol gösteren ok
 - `js/kayit.js`: kaldığın yerden devam
 - `js/tarla.js`: tarla, konuşan televizyonlar, konvoy ve üç erzak seferi

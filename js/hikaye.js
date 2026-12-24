@@ -54,17 +54,26 @@
   O.sahneKur = async (q = {}) => {
     await O.karart(1, q.hizliGec ? .01 : .55); O.temizle(); O.kadroTopla(); for (const e of [...O.etkiler]) if (!e.kalici) O.etkiler.delete(e); O.sahneTopla(); O.ui.altyazi(); O.ui.sayac(''); O.ui.ilerleme(null); O.ui.kahve(null); O.isaretYer = null; O.oy.kilit = 0; O.oy.bakKilit = false; O.oy.bak = null; O.oy.sars = 0; O.oy.ekY = 0; O.oySinir = null; O.serbestMi = false; O.titrek = false; O.motor = 0; O.fenerAcik = false; O.elBosalt(); O.fovEk = 0; if (O.tunelde !== !!q.tunel) O.tunele(!!q.tunel);
     O.elektrik = O.durum.gun < 6 || O.sonsuzda; O.bariyerAc(!!q.bariyer); O.kamyonAg.position.set(38, 0, -10.5); O.kamyonAg.rotation.set(0, PI / 2, 0); O.kamyonAg.updateMatrix(); O.kamyonAg.updateMatrixWorld(true); O.kamyonE.yok = false; O.kamyonBGizle(); O.hayvanDiz(); O.saat = q.saat ?? O.saat; O.saatHedef = null; O.saatAkis = q.akis || 0; O.havaKoy(q.hava || O.GUNLER[O.durum.gun].hava, true); O.havaGuncelle(5); O.muzik = q.muzik || 'sessiz';
-    const oy = O.oy; oy.can = max(oy.can, 70); oy.nefes = 100; oy.sag = true; oy.fenerVar = q.fener !== 0; oy.silahKilit = false; oy.sinirsiz = !!q.sinirsiz; oy.yuk = false; oy.durus = 'ayakta'; O.silahAl(q.silah || null); if (q.silah && q.mermi) oy.mermi[q.silah] = q.mermi.slice(); O.ui.mermi(); if (q.yer) O.isinla(q.yer[0], q.yer[1], q.yer[2], q.yer[3] || 0, q.yer[4]);
+    const oy = O.oy; oy.can = max(oy.can, 70); oy.nefes = 100; oy.sag = true; oy.fenerVar = q.fener !== 0; oy.silahKilit = false; oy.sinirsiz = !!q.sinirsiz; oy.yuk = false; oy.durus = 'ayakta'; oy.bombaT = 0; oy.bombaElde = false; O.silahAl(q.silah || null); if (q.silah && q.mermi) oy.mermi[q.silah] = q.mermi.slice(); O.ui.mermi(); if (q.yer) O.isinla(q.yer[0], q.yer[1], q.yer[2], q.yer[3] || 0, q.yer[4]);
     O.kalabalik(q.kalabalik ?? max(0, 7 - O.durum.gun)); const S = {}; for (const id in q.npc || {}) { const a = q.npc[id]; S[id] = O.koy(id, ...a); } if (q.kur) await q.kur(S); O.frustumGuncelle(); if (!q.karanlik) O.karart(0, q.ac || .8).catch(() => { }); return S;
   };
   const gecici = [], gecLamba = []; O.sahneEkle = m => { O.sahne.add(m); gecici.push(m); m.traverse(o => { o.castShadow = true; }); return m; }; O.sahneTopla = () => { gecici.splice(0).forEach(m => O.sahne.remove(m)); O.hedefler.clear(); gecLamba.splice(0).forEach(l => { l.bitti = 1; l.u = 1e9; const i = O.lambalar.indexOf(l); if (i >= 0) O.lambalar.splice(i, 1); }); O.gecEngel && O.gecEngel.splice(0).forEach(O.engelSil); };
 
   /* ---------- konuşma kısayolu: kaybolanlar susar ---------- */
   O.de = async (id, metin, q) => { if (id === '') return O.konus(null, metin, q); if (K[id]) { if (!O.var(id)) return; const k = O.kisi(id); if (k.gizli) return O.konus((K[id].rutbe + ' ' + K[id].ad), metin, q); return O.konus(k, metin, q); } return O.konus(id, metin, q); };
+  /* sırayla söyler. Oyuncu yürüyüp giderse kaldığı sözün sırasını, sonuna kadar dinlediyse -1 döndürür */
+  O.konusSira = async (l, i = 0) => { for (; i < l.length; i++) { const s = l[i]; if (typeof s === 'function') await s(); else if (await O.de(...s)) return i; } return -1; };
   O.konusma = async (...l) => {
     /* konuşma kamerayı konuşana çevirir; bitince oyuncunun baktığı yöne geri döner */
-    const oy = O.oy, y = oy.yon, e = oy.egim, x = oy.p.x, z = oy.p.z, otur = oy.oturuyor; for (const s of l) { if (typeof s === 'function') await s(); else await O.de(...s); }
+    const oy = O.oy, y = oy.yon, e = oy.egim, x = oy.p.x, z = oy.p.z, otur = oy.oturuyor; let i = await O.konusSira(l);
+    /* kesilen konuşmanın kalanı söylenmez; yalnız telsiz, iç ses ve hikâyenin işleri sürer */
+    if (i >= 0) { while (++i < l.length) { const s = l[i]; if (typeof s === 'function') await s(); else if (!s[0] || s[0] === 'Telsiz') await O.de(...s); } return true; }
     if (!O.testte && oy.oturuyor === otur && !otur && !oy.bakKilit && l.length > 1 && hypot(oy.p.x - x, oy.p.z - z) < .6 && abs(O.aciFark(oy.yon, y)) > .7) O.bakYum(oy.p.x - sin(y) * 10, oy.p.y + 1.62 + e * 10, oy.p.z - cos(y) * 10, .6);
+  };
+  /* gerçek kararlar yazıdan seçilmez, elle yapılır: kısa basış sorar, basılı tutmak (uzun) hükmü verir. Yapılan işin sırasını döndürür */
+  O.karar = async (l, q = {}) => {
+    if (O.otoSecim) return O.otoSecim(l.map(x => x.ad), q); let r = -1; const es = l.map((x, i) => { if (x.uzun) return null; const j = l.findIndex(y => y.uzun && x.npc && y.npc === x.npc); return O.etki({ r: 2.7, ...x, ana: true, kayitsiz: true, uzun: j < 0 ? null : { ad: l[j].ad, f: () => { r = j; } }, f: () => { r = i; } }); }).filter(Boolean);
+    try { await O.kosul(() => r >= 0); } finally { es.forEach(O.etkiSil); } return r;
   };
   O.yuru = (k, x, z, q) => { if (!k || !k.sag) return Promise.resolve(); k.git(x, z, q); return O.kosul(() => !k.yol || !k.sag); };
   O.git = async (x, z, r, metin, alt) => { if (metin) O.ui.gorev(metin, alt); O.ui.isaret([x, O.zemin(x, z, 3) + 1.9, z]); await O.kosul(() => hypot(O.oy.p.x - x, O.oy.p.z - z) < r); O.ui.isaret(null); };

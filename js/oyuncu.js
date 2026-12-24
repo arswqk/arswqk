@@ -23,22 +23,29 @@
 
   const EL_T = { R: bul([.08, -.3, 1], [1, .1, 0]), L: bul([-.62, .2, .75], [0, -1, .1]) }, BAR = { R: bul([.55, .05, 1], [1, 0, -.5]) }, GAZ = { R: bul([.25, .5, .9], [.8, 0, -.35]), L: bul([-.25, .5, .9], [-.8, 0, -.35]) };
   function ellerGuncelle(dt) {
-    const G = O.giris, w = oy.silah && SIL[oy.silah], var_ = oy.silahta && w && !oy.oturuyor; ns = O.sonum(ns, var_ && G.nisan && !oy.sarj && oy.hiz < 4.6 ? 1 : 0, 13, dt); O.nisanK = ns; ge = O.sonum(ge, 0, 11, dt); kaldir = O.sonum(kaldir, 0, 6, dt);
+    const G = O.giris, w = oy.silah && SIL[oy.silah], var_ = oy.silahta && w && !oy.oturuyor; ns = O.sonum(ns, var_ && G.nisan && !oy.sarj && !(oy.bombaT > .3) && oy.hiz < 4.6 ? 1 : 0, 13, dt); O.nisanK = ns; ge = O.sonum(ge, 0, 11, dt); kaldir = O.sonum(kaldir, 0, 6, dt);
     { /* silahın ağırlığı: az sönümlü yay */ const hx = O.sik(G.bx * .0007, -.055, .055), hy = O.sik(G.by * .0007, -.055, .055), u = min(dt, .033); sal.vx = (sal.vx || 0) + ((hx - sal.x) * 130 - (sal.vx || 0) * 15) * u; sal.vy = (sal.vy || 0) + ((hy - sal.y) * 130 - (sal.vy || 0) * 15) * u; sal.x += sal.vx * u; sal.y += sal.vy * u; } const y = min(1, oy.hiz / 4), f = oy.evre * PI, sl = (1 - ns * .88) * y, bx = cos(f) * .012 * sl, by = -abs(sin(f + .35)) * .014 * sl - (oy.adimO || 0) * .12 - (oy.cok || 0) * .35 - O.sik(oy.vy * .006, -.03, .03), n = sin(O.zaman * 1.5) * .0022 * (1 - ns * .7);
     for (const a in sG) sG[a].visible = var_ && a === oy.silah && !(a === 'keskin' && ns > .92); eller.R.visible = eller.L.visible = false; silK.visible = true; let dar = 0; if (var_) { const d = O.isin(O.kamera.position, O.kamera.getWorldDirection(t1), .85, true); dar = darY = O.sonum(darY, O.sik((.8 - d) / .5, 0, 1), 12, dt); } else darY = 0;
     if (var_) {
       const h = w.hip, k = w.nis, kos = O.sik((oy.hiz - 4.4) / 1.5, 0, 1) * (1 - ns), sj = oy.sarj > 0 ? sin(O.sik(1 - oy.sarj / w.sure, 0, 1) * PI) : 0; oy.kosK = O.sonum(oy.kosK || 0, kos, 9, dt); const q = oy.kosK;
       silK.position.set(O.ara(h[0], k[0], ns) + bx - sal.x * (1 - ns * .7) - q * .06, O.ara(h[1], k[1], ns) + by + n + sal.y * .6 - kaldir * .4 - sj * .035 - q * .03 - dar * .05, O.ara(h[2], k[2], ns) + ge * .06 * (1 - ns * .4) + dar * .22); silK.rotation.set(-ge * .07 * (1 - ns * .75) + sal.y * .8 + sj * .3 + q * .35 + dar * .5 + kaldir * .8, PI - sal.x * 1.2 + q * .75, bx * 1.5 - sj * .5 + sal.x * .9);
-      eller.R.visible = true; eller.L.visible = true; const u = sG[oy.silah].userData; eller.R.position.copy(u.kabza); eller.R.quaternion.copy(EL_T.R); sarjorOyna(u, oy.sarj > 0 ? 1 - oy.sarj / w.sure : -1); eller.L.quaternion.copy(EL_T.L); if (oy.silah === 'keskin' && ns > .92) silK.visible = false;
+      eller.R.visible = true; eller.L.visible = true; const u = sG[oy.silah].userData; eller.R.position.copy(u.kabza); eller.R.quaternion.copy(EL_T.R); sarjorOyna(u, oy.sarj > 0 ? 1 - oy.sarj / w.sure : -1); eller.L.quaternion.copy(EL_T.L); if (oy.silah === 'keskin' && ns > .92) silK.visible = false; atisOyna(eller.L, 1);
     } else if (tutG) {
       silK.position.set(0, 0, 0); silK.rotation.set(0, PI, 0); const g = tutG; g.k = O.sonum(g.k, g.icis > 0 ? 1 : 0, 7, dt); if (g.icis > 0) g.icis -= dt; const k = g.k;
       if (g.tur === 'bardak') { g.position.set(O.ara(.13, .015, k) + bx, O.ara(-.16, -.105, k) + by + n, O.ara(-.36, -.17, k)); g.rotation.set(k * .85, -.5, 0); eller.R.visible = true; eller.R.position.set(-g.position.x - .035, g.position.y - .005, -g.position.z - .078); eller.R.quaternion.copy(BAR.R); if (O.r() < dt * 9 && k < .3 && g.sicak !== false) { t1.copy(g.position).add(t2.set(0, .1, 0)).applyMatrix4(O.kamera.matrixWorld); O.efekt.buhar(t1.x, t1.y, t1.z, .75); } }
       else if (g.tur === 'gazete') { g.position.set(bx, -.08 + by + n - (1 - min(1, (g.acil = (g.acil || 0) + dt * 2.4))) * .4, -.46); g.rotation.set(-.18, 0, 0); eller.R.visible = eller.L.visible = true; eller.R.position.set(-.27, -.2 + by, .4); eller.L.position.set(.27, -.2 + by, .4); eller.R.quaternion.copy(GAZ.R); eller.L.quaternion.copy(GAZ.L); }
       else if (g.tur === 'bomba') { g.position.set(.16 + bx, -.13 + by, -.34); eller.R.visible = true; eller.R.position.set(-g.position.x - .02, g.position.y - .02, -g.position.z - .06); eller.R.quaternion.copy(BAR.R); }
       else if (g.tur === 'kutu') { g.position.set(bx, -.3 + by, -.5); eller.R.visible = eller.L.visible = true; eller.R.position.set(-.2, -.25 + by, .4); eller.L.position.set(.2, -.25 + by, .4); eller.R.quaternion.copy(GAZ.R); eller.L.quaternion.copy(GAZ.L); }
-    }
+    } else if (oy.bombaT > 0) { silK.position.set(-.03, -.13, -.2); silK.rotation.set(0, PI, 0); eller.R.quaternion.copy(AT_R); atisOyna(eller.R, -1); }
+    if (bomG) bomG.visible = !!oy.bombaElde && !(tutG && !var_);
   }
   const t1 = new V3(), t2 = new V3();
+  /* bomba atışı: kol geriye açılır, bomba başın yanından fırlar, el toparlanır. y: silah varken sol el (1), yokken sağ el (-1) */
+  let bomG = null; const AT_R = bul([.62, .2, .75], [0, 1, -.1]), AT = [[0, .2, -.34, .2], [.2, .27, .02, .06], [.32, .2, .06, .02], [.46, .04, .1, .62], [.62, .06, -.12, .6], [.85, .2, -.42, .3], [1, .2, -.5, .2]];
+  function atisOyna(el, y) {
+    if (!(oy.bombaT > 0)) return; const f = 1 - oy.bombaT / ATIS; let i = 1; while (i < AT.length - 1 && f > AT[i][0]) i++; const a = AT[i - 1], b = AT[i], k = O.yumusak(a[0], b[0], f); el.visible = true; t2.set(O.ara(a[1], b[1], k) * y, O.ara(a[2], b[2], k), O.ara(a[3], b[3], k)); if (y > 0) el.position.lerp(t2, O.yumusak(0, .14, f) * (1 - O.yumusak(.8, 1, f))); else el.position.copy(t2);
+    if (!bomG) { bomG = O.bombaModel(); bomG.traverse(o => { o.castShadow = false; o.frustumCulled = false; }); silK.add(bomG); } bomG.position.copy(el.position).add(t2.set(-.05 * y, .05, .06)); bomG.rotation.set(.35, 0, .5 * y);
+  }
   /* şarjör değiştirme: sol el şarjörü çeker, yenisini takar, kurma kolunu bırakır */
   const SA = [[0, null], [.15, 0, -.1, .1], [.23, 0, -.1, .1], [.4, .12, -.42, -.06], [.52, .12, -.42, -.06], [.68, .005, -.125, .1], [.73, 0, -.095, .1], [.8, 0, -.1, .1], [.89, .05, .1, -.02], [.94, .055, .1, -.09], [1, null]];
   function sarjorOyna(u, f) {
@@ -78,11 +85,12 @@
   };
 
   /* ---------- ateş ---------- */
+  const ATIS = 1.05; /* bir bomba atışı: kol geri, fırlatma, toparlanma (sn) */
   O.sarjorDegis = () => { const w = SIL[oy.silah], m = oy.mermi[oy.silah]; if (!oy.silahta || oy.sarj > 0 || m[0] >= w.kap || (m[1] <= 0 && !oy.sinirsiz)) return; oy.sarj = w.sure; O.ses.sarjor(); };
   const kaz = () => { const w = SIL[oy.silah], m = oy.mermi[oy.silah]; const al = oy.sinirsiz ? w.kap - m[0] : min(w.kap - m[0], m[1]); m[0] += al; if (!oy.sinirsiz) m[1] -= al; O.ui.mermi(); };
   function atesGuncelle(dt) {
     const G = O.giris; oy.atesT -= dt; if (oy.sarj > 0) { oy.sarj -= dt; if (oy.sarj <= 0) { oy.sarj = 0; kaz(); } } if (oy.kilit || !oy.sag || O.ui.acik) return; if (O.basildi('sarjor')) O.sarjorDegis(); if (O.basildi('silah') && oy.silah) { if (oy.silahKilit) O.ui.ipucu('Şu an silah taşınmıyor'); else O.silahKaldir(oy.silahta); }
-    if (O.basildi('bomba') && oy.bomba > 0 && !oy.bombaT) O.bombaAt(); if (oy.bombaT > 0) oy.bombaT -= dt;
+    /* bekleme sayacı sıfırın altına düşmesin: eksi değer "hâlâ bekliyor" sayılıp ikinci atışı engelliyordu */ oy.bombaT = max(0, (oy.bombaT || 0) - dt); if (O.basildi('bomba') && oy.bomba > 0 && oy.bombaT <= 0 && !oy.oturuyor && !oy.yuk) { oy.bombaT = ATIS; oy.bombaElde = true; O.ses.tik(); } if (oy.bombaElde && oy.bombaT < ATIS - .34) { oy.bombaElde = false; O.bombaAt(); }
     if (tutG && O.basildi('tik') && tutG.kullan && !(tutG.icis > 0)) tutG.kullan(tutG); if (!oy.silahta || oy.oturuyor) return; const w = SIL[oy.silah], m = oy.mermi[oy.silah]; if (!G.ates || oy.atesT > 0 || oy.sarj > 0 || (oy.kosK || 0) > .5) return; if (!w.oto && !O.basildi('tik')) return; if (m[0] <= 0) { oy.atesT = .3; O.ses.kurusiki(); O.sarjorDegis(); return; }
     m[0]--; oy.atesT = w.ara; O.ui.mermi(); O.ses.silah(oy.silah); if (O.kargaKorkut) O.kargaKorkut(oy.p.x, oy.p.z, 60); oy.atisSay = (oy.atisSay || 0) + 1; const k = O.kamera, d = k.getWorldDirection(new V3()), du = oy.durus === 'yat' ? .45 : oy.durus === 'comel' ? .7 : 1, s = O.ara(w.dag, w.dagN, ns) * du * (1 + oy.hiz * .25) * (oy.moral < 25 ? 1.6 : 1); d.x += (O.r() - .5) * s * 2; d.y += (O.r() - .5) * s * 2; d.z += (O.r() - .5) * s * 2; d.normalize();
     ge = min(1.6, ge + 1); oy.geri += w.geri * .5 * du; oy.egim += w.geri * .32 * du; oy.yon += (O.r() - .5) * w.geri * .5 * du; O.fx.sarsinti = max(O.fx.sarsinti, .16); const g = sG[oy.silah]; k.updateMatrixWorld(true); const nm = g.localToWorld(g.userData.namlu.clone()); O.efekt.namlu(nm, d, 0); const kv = g.localToWorld(new V3(-.03, .09, .04)); O.kovanEkle(kv, new V3(cos(oy.yon) * 1.6, 1.9, -sin(oy.yon) * 1.6)); const mr = O.mermiYolla(k.position, d, w.hasar, { oyuncu: true, izBas: nm }); if (O.cokluda) O.coklu.ates(mr.p);
@@ -92,8 +100,12 @@
   const etk = O.etkiler = new Set(); O.etki = q => { const e = { r: 2.5, ...q }; etk.add(e); return e; }; O.etkiSil = e => etk.delete(e); const ed = new V3();
   O.etkiGuncelle = () => {
     let en = null, ep = -1; if (!oy.kilit && oy.sag && !O.ui.acik) { const k = O.kamera, v = k.getWorldDirection(ed); for (const e of etk) { if (e.kosul && !e.kosul()) continue; const n = e.npc; if (n && (n.gizli || n.silindi || (!n.sag && !e.olu))) continue; const x = n ? n.x : e.p[0], y = n ? n.y + (n.kafaY ? n.kafaY() * .88 : 1.4) : e.p[1], z = n ? n.z : e.p[2], dx = x - k.position.x, dy = y - k.position.y, dz = z - k.position.z, u = hypot(dx, dy, dz); if (u > e.r) continue; const a = (dx * v.x + dy * v.y + dz * v.z) / (u || 1); if (a < (e.aci ?? .8) - (u < 1 ? .4 : 0)) continue; const p = a * 2 - u * .22 + (e.on || 0); if (p > ep) { ep = p; en = e; } } }
-    O.ui.etki(en ? (typeof en.ad === 'function' ? en.ad() : en.ad) : null, en && en.tus); O.etkiSecili = en; if (en && O.basildi('kullan')) { if (en.tek) etk.delete(en); O.ses.tik(); const r = en.f(en); if (r && r.catch) r.catch(h => { if (h !== O.IPTAL) console.error(h); }); }
-  };
+    const yaz = v => typeof v === 'function' ? v() : v, uz = en && en.uzun; O.ui.etki(en ? yaz(en.ad) : null, uz ? yaz(uz.ad) : null); O.etkiSecili = en;
+    const yap = f => { O.ses.tik(); const r = f(en); if (r && r.catch) r.catch(h => { if (h !== O.IPTAL) console.error(h); }); };
+    /* uzun işi olan etkileşim: kısa basış sorar, bir saniye basılı tutmak kararı verir */
+    if (tutma) { const ayni = en === tutma.e && uz; if (tutma.bitti || !ayni) { if (!tutma.bitti) O.ui.ilerleme(null); if (!O.elBasili()) tutma = null; else tutma.bitti = true; } else if (!O.elBasili()) { const t = tutma.t; tutma = null; O.ui.ilerleme(null); if (t < .4) yap(en.f); } else { tutma.t += O.dt; if (tutma.t > .22) O.ui.ilerleme(yaz(uz.ad), min(1, (tutma.t - .22) / .85)); if (tutma.t > 1.07) { tutma.bitti = true; O.ui.ilerleme(null); yap(uz.f); } } O.basildi('kullan'); return; }
+    if (en && O.basildi('kullan')) { if (uz) { tutma = { e: en, t: 0 }; return; } if (en.tek) etk.delete(en); yap(en.f); }
+  }; let tutma = null;
   /* tutarak yapılan iş: kum torbası taşıma, tel onarma, patlayıcı kurma */
   O.calis = (ad, sure, ses) => new Promise((ok, red) => { oy.kilit++; let t = 0, s = 0; O.kosul(() => { t += O.dt * (O.hizli || 1); s -= O.dt; if (s < 0) { s = .42; (ses || O.ses.tik)(); } O.ui.ilerleme(ad, min(1, t / sure)); return t >= sure; }).then(() => { oy.kilit--; O.ui.ilerleme(null); ok(); }, e => { oy.kilit = 0; O.ui.ilerleme(null); red(e); }); });
 

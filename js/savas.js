@@ -18,8 +18,17 @@
 
   /* ---------- el bombası ---------- */
   let bG; const bombaG = () => { if (!bG) { const t = new O.Toplu(); t.torna([[0, -.045], [.02, -.043], [.03, -.02], [.031, .01], [.022, .034], [.012, .04], [.012, .055], [0, .055]], 0, 0, 0, 'boya', 0x4a5a34, 16); t.kutu(.01, .06, .012, .02, .03, 0, 'metal', 0x9a9a8a, [0, 0, .25]); t.ekle(new THREE.TorusGeometry(.012, .0018, 5, 14), 'metal', O.mat4(-.02, .05, 0)); bG = t; } return bG.bitir(new THREE.Group()); }; O.bombaModel = bombaG;
-  O.bombaAt = () => { const oy = O.oy, k = O.kamera; oy.bomba--; oy.bombaT = 1; O.ui.mermi(); const d = k.getWorldDirection(new V3()); O.ses.tik(); const p = k.position.clone().addScaledVector(d, .5).add(t2.set(0, .05, 0)), v = d.multiplyScalar(14.5).add(t2.set(0, 3.4, 0)).clone(); if (O.cokluda) O.coklu.bomba(p, v); O.firlat(p, v, { oyuncu: true }); };
-  O.firlat = (p, v, q = {}) => { const g = bombaG(); g.position.copy(p); O.sahne.add(g); let t = q.fitil || 2.6; O.surekli.add(() => { const dt = O.dt; t -= dt; v.y -= 11 * dt; const n = p.clone().addScaledVector(v, dt), z = O.zemin(n.x, n.z, p.y + .3) + .05; if (n.y < z) { n.y = z; v.y = abs(v.y) * .3; v.x *= .55; v.z *= .55; if (q.ilkDokunus) { q.ilkDokunus(n); q.ilkDokunus = null; } } const c = O.cozum(n.x, n.z, n.y, .06, .1); if (hypot(c[0] - n.x, c[1] - n.z) > .001) { v.x *= -.35; v.z *= -.35; n.x = c[0]; n.z = c[1]; } p.copy(n); g.position.copy(p); g.rotation.x += dt * v.length() * 1.4; if (t < 0) { O.sahne.remove(g); O.patlat(p, 1, 7, 130, q); return true; } }); return g; };
+  /* bomba gözün önünden çıkar; önü kapalıysa duvarın içinde doğmasın diye daha yakından */
+  O.bombaAt = () => { const oy = O.oy, k = O.kamera; if (oy.bomba <= 0) return; oy.bomba--; O.ui.mermi(); const d = k.getWorldDirection(new V3()), on = max(0, min(.5, O.isin(k.position, d, .7, true) - .15)); O.ses.kagit(); const p = k.position.clone().addScaledVector(d, on).add(t2.set(0, .05, 0)), v = d.multiplyScalar(14.5).add(t2.set(0, 3.4, 0)).clone(); if (O.cokluda) O.coklu.bomba(p, v); O.firlat(p, v, { oyuncu: true }); };
+  O.firlat = (p, v, q = {}) => {
+    const g = bombaG(); g.position.copy(p); O.sahne.add(g); let t = q.fitil || 2.6;
+    /* küçük adımlarla ilerler: hızlı bomba ince duvarın ya da telin içinden geçmesin */
+    const adim = dt => {
+      v.y -= 11 * dt; const n = t1.copy(p).addScaledVector(v, dt), z = O.zemin(n.x, n.z, p.y + .12) + .05; if (n.y < z) { n.y = z; v.y = abs(v.y) < .7 ? 0 : abs(v.y) * .3; v.x *= .55; v.z *= .55; if (q.ilkDokunus) { q.ilkDokunus(n); q.ilkDokunus = null; } } else if (v.y > 0) { const c = O.tavan(n.x, n.z, p.y - .02, .02); if (n.y > c - .06) { n.y = c - .06; v.y *= -.3; } }
+      const c = O.cozum(n.x, n.z, n.y, .06, .1); if (hypot(c[0] - n.x, c[1] - n.z) > .001) { const a = c[0] - n.x, b = c[1] - n.z; if (abs(a) > abs(b)) v.x = abs(v.x) * .35 * Math.sign(a); else v.z = abs(v.z) * .35 * Math.sign(b); n.x = c[0]; n.z = c[1]; } p.copy(n);
+    };
+    O.surekli.add(() => { const dt = O.dt; t -= dt; const m = Math.ceil(v.length() * dt / .12) || 1; for (let i = 0; i < m; i++) adim(dt / m); g.position.copy(p); g.rotation.x += dt * v.length() * 1.4; if (t < 0) { O.sahne.remove(g); O.patlat(p, 1, 7, 130, q); return true; } }); return g;
+  };
   O.patlat = (p, k = 1, r = 7, h = 130, q = {}) => { O.efekt.patlama(p.x, p.y, p.z, k); if (q.patlayinca) q.patlayinca(p); if (q.oyuncu && O.bombaPatladi) O.bombaPatladi(p); if (q.zararsiz) return; for (const x of [...O.karakterler]) { if (!x.sag || x.gizli) continue; const u = hypot(x.x - p.x, x.z - p.z, x.y - p.y); if (u < r && !(q.oyuncu && x.takim === 'biz')) O.vur(x, h * (1 - u / r) * 1.2, { oyuncu: q.oyuncu, d: t3.set(x.x - p.x, 0, x.z - p.z).normalize().clone() }); } const oy = O.oy, u = hypot(oy.p.x - p.x, oy.p.z - p.z); if (u < r * .75) O.hasarAl(60 * (1 - u / r), p, 'Patlamada kaldın'); };
 
   /* ---------- yapay zekâ ---------- */

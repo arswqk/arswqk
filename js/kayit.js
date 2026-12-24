@@ -29,12 +29,14 @@
   /* ---------- sarılan işlevler ---------- */
   const konus = O.konus; O.konus = async (kim, metin, q = {}) => {
     const w0 = q.serbest ? null : bekleYan('k' + kisa(metin)); if (w0) await w0;
-    if (evre === 'sar' && (yan || kapali || q.serbest)) return; if (q.serbest && evre) yerlestir(); if (q.serbest || !ana()) return konus(kim, metin, q); const w = yanlar(); if (w) await w; const ad = 'k' + kisa(metin); if (oynat()) { const u = uyar(ad); if (u) return u === 'gec' ? undefined : tuket(); } yerlestir(); const no = kosu; await konus(kim, metin, q); if (no === kosu) ekle(ad);
+    if (evre === 'sar' && (yan || kapali || q.serbest)) return; if (q.serbest && evre) yerlestir(); if (q.serbest || !ana()) return konus(kim, metin, q); const w = yanlar(); if (w) await w; const ad = 'k' + kisa(metin); if (oynat()) { const u = uyar(ad); if (u) { if (u === 'gec') return; const v = gunluk[n][1]; tuket(); return !!v; } } yerlestir(); const no = kosu, kes = await konus(kim, metin, q); if (no === kosu) ekle(ad, kes ? 1 : undefined); return kes;
   };
-  const secenek = U.secenek; U.secenek = async (l, q) => {
+  /* kendiliğinden verilen (secenek) ve elle verilen (karar) kararlar aynı biçimde saklanır */
+  const sakla = f => async (l, q) => {
     const w0 = bekleYan('s' + l.length); if (w0) await w0;
-    if (evre === 'sar' && (yan || kapali)) return l.length - 1; if (!ana()) return secenek(l, q); const w = yanlar(); if (w) await w; const ad = 's' + l.length; if (oynat() && uyar(ad)) { const v = gunluk[n][1]; tuket(); return v; } yerlestir(); const no = kosu, v = await secenek(l, q); if (no === kosu) ekle(ad, v); return v;
+    if (evre === 'sar' && (yan || kapali)) return l.length - 1; if (!ana()) return f(l, q); const w = yanlar(); if (w) await w; const ad = 's' + l.length; if (oynat() && uyar(ad)) { const v = gunluk[n][1]; tuket(); return v; } yerlestir(); const no = kosu, v = await f(l, q); if (no === kosu) ekle(ad, v); return v;
   };
+  U.secenek = sakla(U.secenek); O.karar = sakla(O.karar);
   const gazeteAc = U.gazeteAc; U.gazeteAc = async no2 => { if (!ana()) return gazeteAc(no2); if (oynat() && uyar('gazete')) return tuket(); yerlestir(); const no = kosu; await gazeteAc(no2); if (no === kosu) ekle('gazete'); };
   const calis = O.calis; O.calis = async (ad, sn, ses) => { if (evre === 'sar' && (yan || kapali)) return; if (!ana()) return calis(ad, sn, ses); const w = yanlar(); if (w) await w; const a = 'c' + kisa(ad); if (oynat() && uyar(a)) return tuket(); yerlestir(); const no = kosu; await calis(ad, sn, ses); if (no === kosu) ekle(a); };
   const git = O.git; O.git = async (x, z, r, metin, alt) => { const w0 = bekleYan('git'); if (w0) await w0; if (!ana()) return git(x, z, r, metin, alt); const w = yanlar(); if (w) await w; if (oynat() && uyar('git')) { if (!oy.oturuyor) O.isinla(x, z); return tuket(); } yerlestir(); const no = kosu; await git(x, z, r, metin, alt); if (no === kosu) ekle('git'); };
@@ -44,7 +46,7 @@
   /* yan işler: sırası oyuncuya bağlı ipuçları, sohbetler, görev listeleri */
   const etki = O.etki; O.etki = q => {
     const e = etki(q), f = q.f; if (!f) return e;
-    e.f = x => { const say = acik() && !e.kalici && !e.ana && !e.istege && !e.kayitsiz, a = say && !(e.k && !e.k()) ? 'y' + kisa(e.k ? e.k() : adYaz(q)) : '', no = kosu; if (!e.ana) yan++; const bit = ok => { if (no !== kosu) return; if (!e.ana) yan--; if (!ok || !a) return; if (evre === 'sar') { if (gunluk[n] && gunluk[n][0] === a) tuket(); } else ekle(a); }; let r; try { r = f(x); } catch (h) { bit(false); throw h; } if (r && r.then) r.then(() => bit(true), () => bit(false)); else bit(true); return r; }; return e;
+    e.f = x => { const say = acik() && !e.kalici && !e.ana && !e.istege && !e.kayitsiz, a = say && !(e.k && !e.k()) ? 'y' + kisa(e.k ? e.k() : adYaz(q)) : '', no = kosu; if (!e.ana) yan++; const bit = ok => { if (no !== kosu) return; if (!e.ana) yan--; if (!ok || !a) return; if (evre === 'sar') { if (gunluk[n] && gunluk[n][0] === a) tuket(); } else ekle(a); }; let r; try { r = f(x); } catch (h) { bit(false); throw h; } if (r && r.then) r.then(v => bit(v !== 'kes'), () => bit(false)); else bit(true); return r; }; return e;
   };
   /* bir bütün olarak saklanan bölümler: sonucu bilinen eğitim yeniden oynatılmaz */
   const butun = (ad, f, { ic = false, atla } = {}) => async (...a) => {

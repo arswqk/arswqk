@@ -167,33 +167,44 @@
     d5: ['Veli ben. Silahlık bende. Yüz on iki tüfek, yüz on iki düzgün kayıt.', 'Eşim muhasebeci. Aşkımız Excel\'de başladı desem.', 'İkizlerim var. Birini ötekinden ayırmak için kulağına bakarım. Burada da işime yarıyor.', 'Dün gece biri tüfek almaya geldi. İmzası bendi. Yani benim imzamdı.', 'Gaziantepliyim. Baklavanın kaç kat olduğunu dilimle sayarım.', 'Rafta bir miğfer fazla. İçinde saç var.'],
   };
 
-  const SORU = { aile: ['Ailen nasıl, haber var mı?', 'Evde kimler var?', 'Seni kim bekliyor?', 'Ailenden bahsetsene.'], ev: ['Memleketi anlatsana.', 'Buraya gelmeden önce nasıldı?', 'Evini özledin mi?'], savas: ['Sence bu savaş nasıl biter?', 'Karşı taraf hakkında ne düşünüyorsun?', 'Savaş sana ne öğretti?'], korku: ['Korkuyor musun?', 'Bir şey gördün mü?', 'Gece ses duydun mu?'], hayal: ['Dönünce ilk ne yapacaksın?', 'Savaş bitince ne olacak?', 'Bir hayalin var mı?'], keyif: ['Moralim bozuk, bir şey anlat.', 'Biraz havadan sudan konuşalım.', 'Beni bir güldür.'], sir: ['İçinde bir şey var. Anlat.'], kapat: ['Kolay gelsin.', 'Sonra konuşuruz.', 'Göreve döneyim.'] };
-  const SORU_R = { aile: ['Aileniz nasıl komutanım?', 'Evde sizi kim bekliyor?', 'Ailenizden haber var mı?'], ev: ['Memleketi anlatır mısınız?', 'Evinizi özlediniz mi?'], savas: ['Sizce bu savaş nasıl biter?', 'Emir vermek zor mu?'], korku: ['Hiç korkar mısınız?', 'Gece bir şey gördünüz mü?'], hayal: ['Dönünce ilk ne yapacaksınız?', 'Savaş bitince ne olacak komutanım?'], keyif: ['Bir hatıranızı anlatır mısınız?', 'Biraz moral verir misiniz?'], sir: ['Sizi üzen bir şey var gibi.'], kapat: ['Emredersiniz komutanım.', 'Müsaadenizle.'] };
   /* günün havasına göre söze giriş */
   const GUNSEL = { 1: ['Bugün sakin. Fazla sakin.', 'İlk günün mü? İlk gün hep böyle güzel görünür.'], 2: ['Deniz\'in yatağına bakamıyorum.', 'Dışarıda sis var, içeride soru var.'], 3: ['Yağmur dinse sesleri daha iyi duyacağız. Dinmese mi acaba?', 'Üniformam kurumuyor, moralim de.'], 4: ['Şu Albay\'ın yanında konuşurken sesimi alçaltıyorum. Sen de alçalt.', 'Sis dağılmıyor. Sanki biri üflüyor.'], 5: ['Kül yağıyor. Dilime değdi, toprak gibi.', 'Yer kıpırdadı. Sen de hissettin, değil mi?'] };
   const KAYIP = { deniz: ['Deniz\'in kardeşi Ada\'ya kim yazacak?', 'Deniz\'in deniz kabuğu yatağında duruyor. Kimse kaldıramadı.'], tolga: ['Tolga\'nın annesi bu akşam da balkona çıkacak.', 'Sarı Kız\'ın camını silen olacak mı artık...'], cem: ['Ece\'ye haber vermek lazım. Kim yazacak?', 'Cem\'in sargıları bende. Kullanmaya kıyamıyorum.'], yusuf: ['Derya limana bakıp gemi bekleyecek.', 'Yusuf susunca koğuş çok büyüdü.'], baris: ['Bahar\'ın ikizi yok artık. İnsan yarım nasıl yaşar?', 'Telsiz hâlâ açık. Kapatmaya elim gitmiyor.'], hasan: ['Üç kuzu doğmuştu. Hasan dönecekti.', 'Kavalı Kerem\'e ben götüreceğim.'], sukru: ['Mutfakta kepçe asılı kaldı.', 'Çınar\'ın ikinci lokması...'], elif: ['Mert iskelede tek başına gemi sayacak.', 'Üsteğmenin haritası masada açık duruyor.'], riza: ['Düdük sesi gelmeyince uyanamıyorum.', 'Ceren\'in kırmızı bisikleti aklımdan çıkmıyor.'], kemal: ['Yüzbaşının çekmecesindeki mektuplar...', 'Arda uğur böceği bekliyor.'] };
 
   const U = O.ui, D = () => O.durum, dizi = v => Array.isArray(v) ? v : [v], ilk = id => O.KISI[id].ad.split(' ')[0];
   /* tekrar etmeyen seçim: söylenenler kayıtta tutulur, havuz bitince baştan karılır */
-  const taze = O.taze = (anahtar, l) => { if (!l || !l.length) return null; const S = D().soylenen ||= {}, k = S[anahtar] ||= []; let b = l.map((_, i) => i).filter(i => !k.includes(i)); if (!b.length) { const son = k[k.length - 1]; S[anahtar] = []; b = l.map((_, i) => i).filter(i => i !== son || l.length < 2); } const i = O.sec(b); S[anahtar].push(i); return l[i]; };
+  const tazeNo = (anahtar, l) => { if (!l || !l.length) return -1; const S = D().soylenen ||= {}, k = S[anahtar] ||= []; let b = l.map((_, i) => i).filter(i => !k.includes(i)); if (!b.length) { const son = k[k.length - 1]; S[anahtar] = []; b = l.map((_, i) => i).filter(i => i !== son || l.length < 2); } const i = O.sec(b); S[anahtar].push(i); return i; }, taze = O.taze = (anahtar, l) => { const i = tazeNo(anahtar, l); return i < 0 ? null : l[i]; };
   const kaldiMi = (anahtar, l) => l && l.length && (((D().soylenen || {})[anahtar] || []).length < l.length);
   const yakin = O.yakinlik = id => (D().yakin ||= {})[id] || 0, yaklas = (id, n) => { const y = D().yakin ||= {}; y[id] = (y[id] || 0) + n; };
 
   O.aileKur = () => { for (const id in A) if (O.KISI[id]) { O.KISI[id].mizac = A[id].mizac; O.KISI[id].huylar = A[id].huylar.length ? A[id].huylar : ['etraf']; O.KISI[id].aile = A[id].ozet; O.KISI[id].anne = A[id].anne; } };
   O.aileKur();
 
-  /* serbest sohbet: selam, konu seçimi, cevap, bazen karşı soru */
+  /* yanından gidilen askerin arkadan söylediği söz, dönünce söze girişi */
+  const kesme = k => O.KESME[k.id === 'nejat' ? 'nejat' : A[k.id] ? A[k.id].mizac : 'er'] || O.KESME.er; O.kesSozu = k => D() ? O.sec(kesme(k)[0]) : 'Neyse.'; O.devamSozu = k => O.sec(kesme(k)[1]);
+  /* konunun olasılığı güne bağlıdır: ilk günler ev ve aile, sonra korku ve savaş ağır basar */
+  const KONU = ['aile', 'ev', 'savas', 'korku', 'hayal', 'keyif'], AGIR = { 1: [4, 4, 1.5, 1, 2, 3], 2: [3, 2, 2, 4, 2, 2], 3: [3, 2, 2.5, 4, 2, 2], 4: [2, 1.5, 3, 5, 2, 1.5], 5: [4, 2, 3, 3.5, 4, 1] };
+  const konuSec = (id, a, eski) => {
+    const W = AGIR[Math.min(5, D().gun)], w = KONU.map((t, i) => !a[t] || !a[t].length || eski.includes(t) ? 0 : W[i] * (kaldiMi(id + '_' + t, a[t]) ? 1 : .06) * (t === 'keyif' && O.oy.moral < 35 ? 3 : 1)); w.push(!eski.includes('sir') && yakin(id) >= 5 && kaldiMi(id + '_sir', a.sir) ? 7 : 0); return w.some(x => x > 0) ? [...KONU, 'sir'][O.agirlikli(w)] : null;
+  };
+  /* kendiliğinden ilerleyen sohbet: oyuncunun askeri sorar, karşısındaki o sorunun cevabını verir, bazen o da sorar.
+     Oyuncu yürüyüp giderse söz yarıda kalır; dönünce kaldığı yerden sürer. Kesilirse 'kes' döner */
   O.sohbetEt = async k => {
-    const id = k.id, a = A[id]; if (!a) { const l = DOLGU[id]; if (l) await O.konus(k, taze(id, l)); return; } const ust = ['Yüzbaşı', 'Üsteğmen', 'Başçavuş', 'Albay'].includes(k.rutbe), SR = ust ? SORU_R : SORU, gun = D().gun; let tur = 0;
-    const kayip = Object.keys(D().kayip || {}).filter(i => KAYIP[i] && i !== id && kaldiMi('kayip_' + i, KAYIP[i])); const giris = kayip.length && O.r() < .4 && id !== 'nejat' ? taze('kayip_' + kayip[0], KAYIP[kayip[0]]) : GUNSEL[gun] && id !== 'nejat' && kaldiMi('gun' + gun, GUNSEL[gun]) && O.r() < .35 ? taze('gun' + gun, GUNSEL[gun]) : taze(id + '_selam', a.selam); await O.konus(k, giris);
-    while (tur < 4) {
-      const adaylar = ['aile', 'ev', 'savas', 'korku', 'hayal', 'keyif'].filter(t => kaldiMi(id + '_' + t, a[t])), hav = adaylar.length ? adaylar : ['aile', 'ev', 'savas', 'korku', 'hayal', 'keyif'], ko = O.karistir(hav).slice(0, 3); if (hav.includes('aile') && !ko.includes('aile') && tur === 0) ko[0] = 'aile'; if (yakin(id) >= 5 && kaldiMi(id + '_sir', a.sir)) ko[ko.length - 1] = 'sir';
-      const c = await U.secenek([...ko.map(t => O.sec(SR[t])), O.sec(SR.kapat)], { sohbet: 1 }); if (c >= ko.length) break; const t = ko[c]; tur++;
-      if (t === 'sir') { yaklas(id, 2); O.not(`${ilk(id)} bana içini döktü.`); } for (const s of dizi(taze(id + '_' + t, a[t]))) await O.konus(k, s); yaklas(id, 1);
-      if (t === 'aile') { O.bilgi(id, 'aile', 'memleket'); const n = (D().aileT ||= {}); n[id] = (n[id] || 0) + 1; if (n[id] === 2 && a.uye.length && !O.testte) { await O.konus(k, ust ? 'Bak. Kimseye gösterme.' : O.sec(['Dur, fotoğrafı göstereyim.', 'Bak, yanımda taşıyorum.', 'Şuna bak bir.'])); await U.fotoGoster(id); O.moral(2); } }
-      if (kaldiMi(id + '_sor', a.sor) && yakin(id) >= 2 && O.r() < .55) { const q = taze(id + '_sor', a.sor); await O.konus(k, q[0]); const s = await U.secenek(q[1].map(x => x[0]), { sohbet: 1 }); (D().ben ||= {})[id] = q[1][s][2]; await O.konus(k, q[1][s][1]); yaklas(id, 1); O.moral(1); }
+    const id = k.id, a = A[id], SR = O.SORULAR[id], ben = D().soyad, yar = D().yarim ||= {}, ust = ['Yüzbaşı', 'Üsteğmen', 'Başçavuş', 'Albay'].includes(k.rutbe), gun = D().gun;
+    const soyle = async (l, bas = 0) => { for (let i = bas; i < l.length; i++) if (await O.konus(k, l[i])) { yar[id] = l.slice(i); return true; } return false; };
+    /* soru sorulduktan sonra kesilirse cevap bir sonraki buluşmaya kalır */
+    const sorCevap = async (soru, l) => { if (soru && await O.konus(ben, soru, { es: k })) { yar[id] = l; return true; } return soyle(l); };
+    if (yar[id]) { const l = yar[id]; if (await O.konus(k, O.devamSozu(k))) return 'kes'; delete yar[id]; if (await soyle(l)) return 'kes'; if (a) yaklas(id, 1); if (O.r() < .5) return; }
+    if (!a) { const l = DOLGU[id]; if (!l) return; const i = tazeNo(id, l); return await sorCevap(SR && SR[i], [l[i]]) ? 'kes' : undefined; }
+    const kayip = Object.keys(D().kayip || {}).filter(i => KAYIP[i] && i !== id && kaldiMi('kayip_' + i, KAYIP[i])); const giris = kayip.length && O.r() < .4 && id !== 'nejat' ? taze('kayip_' + kayip[0], KAYIP[kayip[0]]) : GUNSEL[gun] && id !== 'nejat' && kaldiMi('gun' + gun, GUNSEL[gun]) && O.r() < .35 ? taze('gun' + gun, GUNSEL[gun]) : taze(id + '_selam', a.selam); if (await O.konus(k, giris)) return 'kes'; const yanit = O.YANIT[giris]; if (yanit && await O.konus(ben, O.sec(yanit), { es: k })) return 'kes';
+    const eski = [], son = 1 + (O.r() < .7) + (O.r() < .35);
+    for (let tur = 0; tur < son; tur++) {
+      const t = konuSec(id, a, eski); if (!t) break; eski.push(t); const no = tazeNo(id + '_' + t, a[t]); if (t === 'sir') { yaklas(id, 2); O.not(`${ilk(id)} bana içini döktü.`); }
+      if (await sorCevap(SR && SR[t] && SR[t][no], dizi(a[t][no]))) return 'kes'; yaklas(id, 1);
+      if (t === 'aile') { O.bilgi(id, 'aile', 'memleket'); const n = (D().aileT ||= {}); n[id] = (n[id] || 0) + 1; if (n[id] === 2 && a.uye.length && !O.testte) { if (await O.konus(k, ust ? 'Bak. Kimseye gösterme.' : O.sec(['Dur, fotoğrafı göstereyim.', 'Bak, yanımda taşıyorum.', 'Şuna bak bir.']))) return 'kes'; await U.fotoGoster(id); O.moral(2); } }
+      if (kaldiMi(id + '_sor', a.sor) && yakin(id) >= 2 && O.r() < .55) { const q = a.sor[0]; if (await O.konus(k, q[0])) return 'kes'; tazeNo(id + '_sor', a.sor); const c = O.sec(q[1]); (D().ben ||= {})[id] = c[2]; if (await sorCevap(c[0], [c[1]])) return 'kes'; yaklas(id, 1); O.moral(1); }
     }
-    if (tur || O.r() < .5) await O.konus(k, taze(id + '_veda', a.veda), { sure: 1.5 });
+    if (O.r() < .6 && !await O.konus(ben, O.sec(O.SORULAR.kapat[ust ? 1 : 0]), { es: k, sessiz: true, sure: 1.4 })) { const v = taze(id + '_veda', a.veda); if (!await O.konus(k, v, { sure: 1.6, sessiz: true }) && O.YANIT[v]) await O.konus(ben, O.sec(O.YANIT[v]), { es: k, sessiz: true, sure: 1.3 }); }
   };
 
   /* iki asker arasında kendi kendine geçen konuşma */
