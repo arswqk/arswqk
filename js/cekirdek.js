@@ -31,7 +31,7 @@ O.dokunmatik = matchMedia('(pointer:coarse)').matches || /[?&]dokun/.test(locati
 const oku = (k, y) => { try { const v = JSON.parse(localStorage.getItem('dogucephesi.' + k)); return v == null ? y : v; } catch { return y; } };
 O.yaz = (k, v) => { try { localStorage.setItem('dogucephesi.' + k, JSON.stringify(v)); } catch { } };
 O.oku = oku;
-O.ayar = Object.assign({ kalite: O.dokunmatik ? 0 : 2, hassas: 1, ses: .8, muzik: .7, konusma: false, tersY: false, zorluk: 1, dugme: 1, saydam: .85, rehber: true, sakin: matchMedia('(prefers-reduced-motion: reduce)').matches }, oku('ayar', {}));
+O.ayar = Object.assign({ kalite: O.dokunmatik ? 0 : 2, hassas: 1, ses: .8, muzik: .7, konusma: false, tersY: false, zorluk: 1, dugme: 1, saydam: .85, rehber: true, kan: false, kose: !O.dokunmatik, yayin: true, sakin: matchMedia('(prefers-reduced-motion: reduce)').matches }, oku('ayar', {}));
 O.ayarUygula = () => { O.azHareket = O.ayar.sakin; const k = document.documentElement.style; k.setProperty('--d', Math.round(42 * O.ayar.dugme) + 'px'); k.setProperty('--dg', O.ayar.saydam); }; O.ayarUygula();
 O.ayarYaz = () => { O.yaz('ayar', O.ayar); O.ayarUygula(); };
 
@@ -48,7 +48,7 @@ const G = O.giris = { x: 0, z: 0, bx: 0, by: 0, ates: false, nisan: false, kos: 
 /* sorulan tuşlar kaydedilir: dokunmatik düğme yalnız oyun o tuşu beklerken görünür */
 O.istek = {}; O.basildi = k => { O.istek[k] = O.gercek; if (G.yeni[k]) { G.yeni[k] = 0; return true; } return false; };
 O.bas = k => { G.yeni[k] = 1; };
-const ESLEME = { KeyE: 'kullan', KeyF: 'fener', KeyR: 'sarjor', KeyG: 'bomba', KeyC: 'comel', ControlLeft: 'comel', KeyZ: 'yat', KeyX: 'yat', Space: 'zipla', KeyH: 'ilkyardim', KeyJ: 'defter', Tab: 'defter', KeyN: 'gazete', Escape: 'dur', KeyP: 'dur', Enter: 'kullan', Digit1: 's1', Digit2: 's2', Digit3: 's3', Digit4: 's4', Digit5: 's5', KeyQ: 'silah', ArrowUp: 'yukari', ArrowDown: 'asagi', KeyW: 'yukari', KeyS: 'asagi', KeyT: 'kisayol' };
+const ESLEME = { KeyE: 'kullan', KeyF: 'fener', KeyR: 'sarjor', KeyG: 'bomba', KeyC: 'comel', ControlLeft: 'comel', KeyZ: 'yat', KeyX: 'yat', Space: 'zipla', KeyH: 'ilkyardim', KeyJ: 'defter', Tab: 'defter', KeyN: 'gazete', KeyM: 'harita', Escape: 'dur', KeyP: 'dur', Enter: 'kullan', Digit1: 's1', Digit2: 's2', Digit3: 's3', Digit4: 's4', Digit5: 's5', KeyQ: 'silah', ArrowUp: 'yukari', ArrowDown: 'asagi', KeyW: 'yukari', KeyS: 'asagi', KeyT: 'kisayol' };
 addEventListener('keydown', e => {
   if (e.target.tagName === 'INPUT') return;
   if (['Tab', 'Space', 'ArrowUp', 'ArrowDown'].includes(e.code)) e.preventDefault();

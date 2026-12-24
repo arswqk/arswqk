@@ -227,7 +227,7 @@
   ];
 
   O.GUNLER = [null,
-    { ad: 'Kalk Borusu', hava: 'acik', giris: ['11 Kasım. Üçüncü Dünya Savaşı bir gecede patladı. Kırk gün içinde bütün nükleer bombalar ve füzeler karşılıklı imha edildi.', 'Geriye tüfekler, siperler ve askerler kaldı. Sen Türkiye\'nin doğu cephesinde, 47. Hudut Taburu\'nun en yeni erisin.'], asama: g1 },
+    { ad: 'Kalk Borusu', hava: 'acik', giris: ['11 Kasım. Üçüncü Dünya Savaşı bir gecede patladı. Kırk gün içinde bütün nükleer bombalar ve füzeler karşılıklı imha edildi.', 'Geriye tüfekler, siperler ve askerler kaldı. Doğu cephesinin en ucundasın, Hatay\'dasın. Arkanda İskenderun ve deniz, önünde Antakya yolu ve ova var. 47. Hudut Taburu\'nun en yeni eri sensin.'], asama: g1 },
     { ad: 'Eksik Var', hava: 'parcali', giris: ['12 Kasım. Gece kimse kapıyı açmadı. Yine de sabah bir yatak boş.'], asama: g2 },
     { ad: 'Pusu', hava: 'yagmur', giris: ['13 Kasım. Yağmur başladı. Çakıllı yol çamura döndü, ovadaki köyden duman yükseliyor.'], asama: g3 },
     { ad: 'Albay', hava: 'sis', giris: ['14 Kasım. Sis bastı. Sabaha karşı nizamiyeye bir subay geldi. Kapıdaki nöbetçi arabasını duymadığını söylüyor.'], asama: g4 },

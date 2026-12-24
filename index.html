@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Doğu Cephesi: Sahte Yüzler</title>
-<meta name="claude:search" content="Türkçe, tarayıcıda oynanan 3 boyutlu birinci şahıs askerlik ve korku oyunu. Oyuncu, füzelerin yok edildiği bir 3. Dünya Savaşı'nda doğu cephesindeki bir hudut taburunda yedi gün geçirir: içtima, eğitim, yemek, kahve, gazete, nöbet ve çatışma. Yeraltından çıkıp asker ve komutan kılığına giren skinwalker'ları bulmaya çalışır. Her askerin kendi ailesi ve kişiliği var. Dört kişiye kadar çok oyunculu ortak nöbet modu bulunur. FPS, hayatta kalma, asker simülasyonu, co-op.">
+<meta name="claude:search" content="Türkçe, tarayıcıda oynanan 3 boyutlu birinci şahıs askerlik ve korku oyunu. Oyuncu, füzelerin yok edildiği bir 3. Dünya Savaşı'nda Hatay'da, İskenderun ile Antakya arasındaki bir hudut taburunda yedi gün geçirir: içtima, eğitim, yemek, kahve, gazete, nöbet, tarlada erzak toplama ve çatışma. Yeraltından çıkıp asker ve komutan kılığına giren skinwalker'ları bulmaya çalışır. Her askerin kendi ailesi ve kişiliği var. Dört kişiye kadar çok oyunculu ortak nöbet modu bulunur. FPS, hayatta kalma, asker simülasyonu, co-op.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=Saira+Stencil+One&family=Playfair+Display:wght@700;900&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap">
 <link rel="stylesheet" href="css/oyun.css">
@@ -21,6 +21,7 @@
   <symbol id="i-fener" viewBox="0 0 24 24"><path d="M3 7.5h4.5L11 10h10v4H11l-3.5 2.5H3zM15 12h1.5"/></symbol>
   <symbol id="i-silah" viewBox="0 0 24 24"><path d="M2 10.5h13V9h2v1.5h5v2h-8l-.8 4h-2.4l.7-4H8L5 16H2z"/></symbol>
   <symbol id="i-ilkyardim" viewBox="0 0 24 24"><path d="M9.5 4h5v5.5H20v5h-5.5V20h-5v-5.5H4v-5h5.5z"/></symbol>
+  <symbol id="i-harita" viewBox="0 0 24 24"><path d="M3.5 6.5 9 4l6 2.5L20.5 4v13.5L15 20l-6-2.5L3.5 20zM9 4v13.5M15 6.5V20"/></symbol>
   <symbol id="i-defter" viewBox="0 0 24 24"><path d="M6 3.5h12v17H6zM9 3.5v17M12 8h3.5M12 11.5h3.5"/></symbol>
   <symbol id="i-dur" viewBox="0 0 24 24"><path d="M8.5 5.5v13M15.5 5.5v13"/></symbol>
   <symbol id="i-can" viewBox="0 0 24 24"><path d="M12 20C5 15 3.5 11.5 3.5 8.8 3.5 6 5.6 4.3 7.8 4.3c1.8 0 3.3 1 4.2 2.7.9-1.7 2.4-2.7 4.2-2.7 2.2 0 4.3 1.7 4.3 4.5C20.5 11.5 19 15 12 20z"/></symbol>
@@ -34,6 +35,7 @@
 <div id="karart2"></div>
 
 <div id="hud" class="gizli">
+  <canvas id="kose" class="gizli" aria-hidden="true"></canvas>
   <div id="pusula"><div id="pusulaSerit"></div><i></i></div>
   <div id="ust"><b id="gunYazi"></b><span id="saatYazi"></span></div>
   <div id="gorev"><p id="gorevYazi"></p><small id="gorevAlt"></small></div>
@@ -76,6 +78,7 @@
     <button data-t="ilkyardim" aria-label="İlk yardım"><svg><use href="#i-ilkyardim"/></svg><small></small></button>
   </div>
   <div id="ustDugme">
+    <button data-t="harita" aria-label="Harita"><svg><use href="#i-harita"/></svg></button>
     <button data-t="defter" aria-label="Defter"><svg><use href="#i-defter"/></svg></button>
     <button data-t="dur" aria-label="Duraklat"><svg><use href="#i-dur"/></svg></button>
   </div>
@@ -86,6 +89,7 @@
 <section id="kahveEkran" class="perde gizli"><div><p id="kahveYazi"></p><div id="kopuk"><i id="kopukHedef"></i><i id="kopukSeviye"></i></div></div></section>
 <section id="gazete" class="perde gizli" aria-label="Gazete"></section>
 <section id="defter" class="perde gizli" aria-label="Defter"></section>
+<section id="harita" class="gizli" aria-label="Harita"></section>
 <section id="gunKarti" class="perde gizli"></section>
 <section id="son" class="perde gizli"></section>
 
@@ -94,7 +98,7 @@
 <section id="menu" class="perde gizli">
   <div class="sol">
     <h1><span>Doğu Cephesi</span> Sahte Yüzler</h1>
-    <p>Füzeler sustu, savaş tüfekle sürüyor. 47. Hudut Taburu'nda yedi gün geçireceksin ve yanındaki herkes insan olmayacak.</p>
+    <p>Füzeler sustu, savaş tüfekle sürüyor. Hatay'da, 47. Hudut Taburu'nda yedi gün geçireceksin ve yanındaki herkes insan olmayacak.</p>
     <div class="adSatir"><label for="adAlani">Soyadın</label><input id="adAlani" maxlength="14" autocomplete="off" spellcheck="false" placeholder="Kaya"></div>
     <nav class="liste">
       <button id="bDevam" class="ana gizli"><span>Devam et</span><small></small></button>
@@ -129,15 +133,18 @@
       <label for="aHassas">Bakış hızı</label><input id="aHassas" type="range" min="0.3" max="2.5" step="0.1">
       <label for="aTers">Dikey bakışı çevir</label><input id="aTers" type="checkbox">
       <label for="aRehber">Yol gösteren ok</label><input id="aRehber" type="checkbox">
+      <label for="aKose">Köşede küçük harita</label><input id="aKose" type="checkbox">
     </fieldset>
     <fieldset><legend>Görüntü</legend>
       <label for="aKalite">Kalite</label><select id="aKalite"><option value="0">Düşük (telefon)</option><option value="1">Orta</option><option value="2">Yüksek</option></select>
+      <label for="aKan">Kan göster</label><input id="aKan" type="checkbox">
       <label for="aSakin">Kamera sallantısını azalt</label><input id="aSakin" type="checkbox">
     </fieldset>
     <fieldset><legend>Ses</legend>
       <label for="aSes">Ses</label><input id="aSes" type="range" min="0" max="1" step="0.05">
       <label for="aMuzik">Müzik</label><input id="aMuzik" type="range" min="0" max="1" step="0.05">
       <label for="aKonusma">Konuşmaları seslendir</label><input id="aKonusma" type="checkbox">
+      <label for="aYayin">Televizyonlar sesli konuşsun</label><input id="aYayin" type="checkbox">
     </fieldset>
     <fieldset class="dokAyar"><legend>Dokunmatik düğmeler</legend>
       <label for="aDugme">Boyut</label><input id="aDugme" type="range" min="0.8" max="1.4" step="0.05">
@@ -149,7 +156,7 @@
 
 <section id="nasil" class="perde gizli"><div class="kutu genis"><header><h2>Nasıl oynanır</h2><button id="bNasilKapat" class="kapat">Kapat</button></header><div id="nasilIc"></div></div></section>
 
-<section id="durdu" class="perde gizli"><div class="kutu"><h2>Mola</h2><p id="durduYazi"></p><nav class="liste"><button id="bSur" class="ana"><span>Göreve dön</span></button><button id="bDefterAc"><span>Defter</span></button><button id="bAyar2"><span>Ayarlar</span></button><button id="bNasil2"><span>Nasıl oynanır</span></button><button id="bGunBasi"><span>Günü baştan al</span></button><button id="bMenuyeDon"><span>Ana menü</span></button></nav></div></section>
+<section id="durdu" class="perde gizli"><div class="kutu"><h2>Mola</h2><p id="durduYazi"></p><nav class="liste"><button id="bSur" class="ana"><span>Göreve dön</span></button><button id="bHaritaAc"><span>Harita</span></button><button id="bDefterAc"><span>Defter</span></button><button id="bAyar2"><span>Ayarlar</span></button><button id="bNasil2"><span>Nasıl oynanır</span></button><button id="bGunBasi"><span>Günü baştan al</span></button><button id="bMenuyeDon"><span>Ana menü</span></button></nav></div></section>
 
 <script src="js/vendor/three.min.js"></script>
 <script src="js/cekirdek.js"></script>
@@ -165,6 +172,8 @@
 <script src="js/oyuncu.js"></script>
 <script src="js/savas.js"></script>
 <script src="js/arayuz.js"></script>
+<script src="js/harita-veri.js"></script>
+<script src="js/harita.js"></script>
 <script src="js/hikaye.js"></script>
 <script src="js/aile.js"></script>
 <script src="js/etkinlik.js"></script>

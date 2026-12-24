@@ -64,6 +64,7 @@
     k.beyin = dt => { surukle(k, dt, 7.5); k.eylem = a.yikik ? 'yarali' : a.dur === 2 ? 'surun' : a.dur === 1 ? 'comelnisan' : a.nis || O.gercek - (k.atisT || -9) < 1.3 ? 'nisan' : 'bos'; }; a.et = ek('div', 'adEtiket', isim); $('hud').append(a.et);
     a.etki = O.etki({ npc: k, ad: () => `${a.ad} yaralı, kaldır`, r: 2.4, aci: .45, on: 1, istege: true, kosul: () => a.yikik && !oy.yikik, f: async () => { await O.calis('Yaralıyı kaldırıyorsun', 2.8, () => O.ses.kagit()); if (a.yikik) { olay('k', id); O.moral(3); } } }); A.set(id, a); return a;
   };
+  C.oyuncular = () => [...A.values()].filter(a => a.k.ag && !a.uzak).map(a => ({ x: a.k.x, z: a.k.z, ad: a.ad }));
   const avatarSil = a => { O.etkiSil(a.etki); a.et.remove(); a.k.sil(); };
   /* ağdan gelen konuma yürüyerek yetiş */
   const surukle = (k, dt, mx) => { const h = k.ag; if (!h) return; const dx = h.x - k.x, dz = h.z - k.z, u = hypot(dx, dz); if (u > 6) k.koy(h.x, h.z, h.yon); k.hizH = u < .07 ? 0 : min(mx, u * 6.5); k.gitYon = u < .07 ? null : atan2(dx, dz); k.hedefYon = h.yon; k.nisanP = O.sonum(k.nisanP, h.eg || 0, 10, dt); };
