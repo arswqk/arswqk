@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Doğu Cephesi: Sahte Yüzler</title>
+<meta name="claude:search" content="Türkçe, tarayıcıda oynanan 3 boyutlu birinci şahıs askerlik ve korku oyunu. Oyuncu, füzelerin yok edildiği bir 3. Dünya Savaşı'nda doğu cephesindeki bir hudut taburunda yedi gün geçirir: içtima, eğitim, yemek, kahve, gazete, nöbet ve çatışma. Yeraltından çıkıp asker ve komutan kılığına giren skinwalker'ları bulmaya çalışır. FPS, hayatta kalma, asker simülasyonu.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=Saira+Stencil+One&family=Playfair+Display:wght@700;900&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="stylesheet" href="css/oyun.css">
+</head>
+<body>
+<canvas id="tuval"></canvas>
+<div id="karart2"></div>
+
+<div id="hud" class="gizli">
+  <div id="pusula"><div id="pusulaSerit"></div><i></i></div>
+  <div id="ust"><b id="gunYazi"></b><span id="saatYazi"></span></div>
+  <div id="gorev"><p id="gorevYazi"></p><small id="gorevAlt"></small></div>
+  <div id="durum"><div data-b="can"><span>Can</span><i></i></div><div data-b="nefes"><span>Nefes</span><i></i></div><div data-b="tok"><span>Tokluk</span><i></i></div><div data-b="moral"><span>Moral</span><i></i></div></div>
+  <div id="mermi"></div>
+  <div id="nisangah"><i></i><i></i><i></i><i></i><b></b></div>
+  <div id="durbun"></div>
+  <div id="vurus"></div>
+  <div id="isaret"><i></i><span></span></div>
+  <div id="etki"><kbd>E</kbd><span></span></div>
+  <div id="ilerleme"><span></span><div><i></i></div></div>
+  <div id="ipucu"></div>
+  <div id="sayac"></div>
+</div>
+<div id="bildirimler" aria-live="polite"></div>
+<div id="altyazi"><b></b><p></p></div>
+<div id="secenek"></div>
+
+<div id="dokunma" class="gizli">
+  <div id="cubuk"><i id="cubukTopu"></i></div>
+  <button data-t="ates" class="buyuk" aria-label="Ateş et veya kullan">Ateş</button>
+  <button data-t="nisan" aria-label="Nişan al">Nişan</button>
+  <button data-t="kullan" aria-label="Etkileşim">Kullan</button>
+  <button data-t="zipla" aria-label="Zıpla">Zıpla</button>
+  <button data-t="comel" aria-label="Çömel">Çömel</button>
+  <button data-t="yat" aria-label="Yere yat">Yat</button>
+  <button data-t="sarjor" aria-label="Şarjör değiştir">Şarjör</button>
+  <button data-t="bomba" aria-label="El bombası">Bomba</button>
+  <div id="ustDugme">
+  <button data-t="fener" class="ust" aria-label="Fener">Fener</button>
+  <button data-t="silah" class="ust" aria-label="Silahı indir veya kaldır">Silah</button>
+  <button data-t="ilkyardim" class="ust" aria-label="İlk yardım">İlk yardım</button>
+  <button data-t="defter" class="ust" aria-label="Defter">Defter</button>
+  <button data-t="dur" class="ust" aria-label="Duraklat">Durdur</button>
+  </div>
+</div>
+
+<section id="kahveEkran" class="perde gizli"><div><p id="kahveYazi"></p><div id="kopuk"><i id="kopukHedef"></i><i id="kopukSeviye"></i></div></div></section>
+<section id="gazete" class="perde gizli" aria-label="Gazete"></section>
+<section id="defter" class="perde gizli" aria-label="Defter"></section>
+<section id="gunKarti" class="perde gizli"></section>
+<section id="son" class="perde gizli"></section>
+
+<section id="yukleme" class="perde"><div><h1>Doğu Cephesi</h1><p id="yukYazi">Oyun hazırlanıyor</p><div class="cizgi"><i id="yukI"></i></div></div></section>
+
+<section id="menu" class="perde gizli">
+  <div class="sol">
+    <h1><span>Doğu Cephesi</span> Sahte Yüzler</h1>
+    <p>Füzeler sustu. Savaş yeniden çamurda, tüfekle sürüyor. 47. Hudut Taburu'nda yedi gün geçireceksin ve yanındaki herkes insan olmayacak.</p>
+    <label for="adAlani">Soyadın</label>
+    <input id="adAlani" maxlength="14" autocomplete="off" spellcheck="false" placeholder="Kaya">
+    <div class="dugmeler">
+      <button id="bDevam" class="ana gizli"></button>
+      <button id="bYeni" class="ana">Göreve başla</button>
+      <button id="bSonsuz">Sonsuz nöbet</button>
+      <button id="bAyar">Ayarlar</button>
+      <button id="bNasil">Nasıl oynanır</button>
+    </div>
+  </div>
+</section>
+
+<section id="ayarlar" class="perde gizli"><div class="kutu">
+  <h2>Ayarlar</h2>
+  <label for="aKalite">Görüntü kalitesi</label><select id="aKalite"><option value="0">Düşük (telefon)</option><option value="1">Orta</option><option value="2">Yüksek</option></select>
+  <label for="aZorluk">Zorluk</label><select id="aZorluk"><option value="0">Acemi</option><option value="1">Usta er</option><option value="2">Komando</option></select>
+  <label for="aHassas">Bakış hassasiyeti</label><input id="aHassas" type="range" min="0.3" max="2.5" step="0.1">
+  <label for="aSes">Ses</label><input id="aSes" type="range" min="0" max="1" step="0.05">
+  <label for="aMuzik">Müzik</label><input id="aMuzik" type="range" min="0" max="1" step="0.05">
+  <label class="kutucuk" for="aTers"><input id="aTers" type="checkbox"> Dikey bakışı ters çevir</label>
+  <label class="kutucuk" for="aKonusma"><input id="aKonusma" type="checkbox"> Konuşmaları cihazın Türkçe sesiyle oku</label>
+  <p id="aNot"></p>
+  <button id="bAyarKapat" class="ana">Tamam</button>
+</div></section>
+
+<section id="nasil" class="perde gizli"><div class="kutu genis"><h2>Nasıl oynanır</h2><div id="nasilIc"></div><button id="bNasilKapat" class="ana">Anladım</button></div></section>
+
+<section id="durdu" class="perde gizli"><div class="kutu"><h2>Mola</h2><p id="durduYazi"></p><button id="bSur" class="ana">Göreve dön</button><button id="bDefterAc">Defteri aç</button><button id="bAyar2">Ayarlar</button><button id="bNasil2">Nasıl oynanır</button><button id="bGunBasi">Günü baştan al</button><button id="bMenuyeDon">Ana menüye dön</button></div></section>
+
+<script src="js/vendor/three.min.js"></script>
+<script src="js/cekirdek.js"></script>
+<script src="js/ses.js"></script>
+<script src="js/dokular.js"></script>
+<script src="js/esyalar.js"></script>
+<script src="js/govde.js"></script>
+<script src="js/karakter.js"></script>
+<script src="js/dunya.js"></script>
+<script src="js/tunel.js"></script>
+<script src="js/gorsel.js"></script>
+<script src="js/oyuncu.js"></script>
+<script src="js/savas.js"></script>
+<script src="js/arayuz.js"></script>
+<script src="js/hikaye.js"></script>
+<script src="js/etkinlik.js"></script>
+<script src="js/gunler.js"></script>
+<script src="js/oyun.js"></script>
+</body>
+</html>
