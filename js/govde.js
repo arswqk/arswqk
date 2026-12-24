@@ -316,7 +316,7 @@ if(bol==1.){ vec3 q=(floor(vP/.0085)+.5)*.0085; float a=n3(q*vec3(17.,9.,15.)+3.
   taban=uK1; if(a>.53)taban=uK2; if(b>.6)taban=uK3; if(c>.655)taban=uK4; taban*=uTon;
   float dk=sin(vP.x*2100.+vP.z*1500.)*sin(vP.y*2300.); taban*=.93+.07*dk; taban*=.8+.4*n3(vP*24.); }
 else if(bol==2.||bol==6.){ vec3 p=vP; float ax=abs(p.x);
-  if(bol==2.){ taban*=uTen*vec3(.81,.725,.665); taban*=.92+.16*n3(p*70.); taban=mix(taban,taban*vec3(1.1,.84,.8),.5*(smoothstep(.03,.0,length(p-vec3(sign(p.x)*.045,1.645,.06)))+smoothstep(.02,.0,length(p-vec3(0.,1.643,.106))))); }
+  if(bol==2.){ taban*=uTen*vec3(.96,.885,.83); taban*=.92+.16*n3(p*70.); taban=mix(taban,taban*vec3(1.1,.84,.8),.5*(smoothstep(.03,.0,length(p-vec3(sign(p.x)*.045,1.645,.06)))+smoothstep(.02,.0,length(p-vec3(0.,1.643,.106))))); }
   else taban=uSac*(.7+.6*n3(p*vec3(500.,60.,500.))); puruz=.58;
   if(p.y>1.55&&bol==2.){
     float sak=smoothstep(1.648,1.628,p.y+smoothstep(.02,.07,ax)*-.012)*smoothstep(-.035,.02,p.z)*smoothstep(1.535,1.565,p.y); sak*=1.-smoothstep(.006,.0,abs(p.y-1.6115))*smoothstep(.026,.02,ax);

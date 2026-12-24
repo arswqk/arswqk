@@ -1,6 +1,6 @@
 'use strict';
 /* Çekirdek: matematik, gürültü, ayarlar, girdi, senaryo bekleme sistemi. Her şey O altında yaşar. */
-const O = window.O = { dt: 0.016, zaman: 0, hazir: false };
+const O = window.O = { dt: 0.016, zaman: 0, gercek: 0, hazir: false };
 
 /* ---------- matematik ---------- */
 O.sik = (v, a, b) => v < a ? a : v > b ? b : v;
@@ -31,8 +31,9 @@ O.dokunmatik = matchMedia('(pointer:coarse)').matches || /[?&]dokun/.test(locati
 const oku = (k, y) => { try { const v = JSON.parse(localStorage.getItem('dogucephesi.' + k)); return v == null ? y : v; } catch { return y; } };
 O.yaz = (k, v) => { try { localStorage.setItem('dogucephesi.' + k, JSON.stringify(v)); } catch { } };
 O.oku = oku;
-O.ayar = Object.assign({ kalite: O.dokunmatik ? 0 : 2, hassas: 1, ses: .8, muzik: .7, konusma: false, tersY: false, zorluk: 1 }, oku('ayar', {}));
-O.ayarYaz = () => O.yaz('ayar', O.ayar);
+O.ayar = Object.assign({ kalite: O.dokunmatik ? 0 : 2, hassas: 1, ses: .8, muzik: .7, konusma: false, tersY: false, zorluk: 1, dugme: 1, saydam: .85, rehber: true, sakin: matchMedia('(prefers-reduced-motion: reduce)').matches }, oku('ayar', {}));
+O.ayarUygula = () => { O.azHareket = O.ayar.sakin; const k = document.documentElement.style; k.setProperty('--d', Math.round(42 * O.ayar.dugme) + 'px'); k.setProperty('--dg', O.ayar.saydam); }; O.ayarUygula();
+O.ayarYaz = () => { O.yaz('ayar', O.ayar); O.ayarUygula(); };
 
 /* ---------- senaryo: await edilebilir koşullar ---------- */
 const bekleyen = new Set();
@@ -44,7 +45,8 @@ O.senaryoIptal = () => { const k = [...bekleyen]; bekleyen.clear(); k.forEach(b 
 
 /* ---------- girdi ---------- */
 const G = O.giris = { x: 0, z: 0, bx: 0, by: 0, ates: false, nisan: false, kos: false, tus: {}, yeni: {}, kilit: false, surukle: false };
-O.basildi = k => { if (G.yeni[k]) { G.yeni[k] = 0; return true; } return false; };
+/* sorulan tuşlar kaydedilir: dokunmatik düğme yalnız oyun o tuşu beklerken görünür */
+O.istek = {}; O.basildi = k => { O.istek[k] = O.gercek; if (G.yeni[k]) { G.yeni[k] = 0; return true; } return false; };
 O.bas = k => { G.yeni[k] = 1; };
 const ESLEME = { KeyE: 'kullan', KeyF: 'fener', KeyR: 'sarjor', KeyG: 'bomba', KeyC: 'comel', ControlLeft: 'comel', KeyZ: 'yat', KeyX: 'yat', Space: 'zipla', KeyH: 'ilkyardim', KeyJ: 'defter', Tab: 'defter', KeyN: 'gazete', Escape: 'dur', KeyP: 'dur', Enter: 'kullan', Digit1: 's1', Digit2: 's2', Digit3: 's3', Digit4: 's4', Digit5: 's5', KeyQ: 'silah', ArrowUp: 'yukari', ArrowDown: 'asagi', KeyW: 'yukari', KeyS: 'asagi', KeyT: 'kisayol' };
 addEventListener('keydown', e => {
@@ -85,11 +87,12 @@ O.girisKur = tuval => {
 
   /* dokunmatik */
   const jz = document.getElementById('cubuk'), jt = document.getElementById('cubukTopu');
-  let jid = null, jx = 0, jy = 0, lid = null, lx = 0, ly = 0;
+  const tap = {}; let jid = null, jx = 0, jy = 0, lid = null, lx = 0, ly = 0;
   tuval.addEventListener('pointerdown', e => {
     if (e.pointerType === 'mouse') return;
     if (e.clientX < innerWidth * .42 && jid === null) { jid = e.pointerId; jx = e.clientX; jy = e.clientY; jz.style.left = jx + 'px'; jz.style.top = jy + 'px'; jz.classList.add('acik'); }
     else if (lid === null) { lid = e.pointerId; lx = e.clientX; ly = e.clientY; }
+    tap[e.pointerId] = [e.clientX, e.clientY, e.timeStamp];
     try { tuval.setPointerCapture(e.pointerId); } catch { }
   });
   tuval.addEventListener('pointermove', e => {
@@ -99,10 +102,13 @@ O.girisKur = tuval => {
     } else if (e.pointerId === lid) { G.bx += (e.clientX - lx) * 2.4; G.by += (e.clientY - ly) * 2.4; lx = e.clientX; ly = e.clientY; }
   });
   const birak = e => {
+    /* kısa dokunuş konuşmayı geçer */
+    const d = tap[e.pointerId]; delete tap[e.pointerId]; if (d && e.type === 'pointerup' && e.timeStamp - d[2] < 240 && Math.hypot(e.clientX - d[0], e.clientY - d[1]) < 12) O.bas('dokun');
     if (e.pointerId === jid) { jid = null; G.jx = G.jz = 0; G.jkos = false; jz.classList.remove('acik'); jt.style.transform = ''; }
     if (e.pointerId === lid) lid = null;
   };
   tuval.addEventListener('pointerup', birak); tuval.addEventListener('pointercancel', birak);
+  document.getElementById('etki').addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') return; e.preventDefault(); O.bas('kullan'); });
   document.querySelectorAll('#dokunma [data-t]').forEach(b => {
     const t = b.dataset.t;
     b.addEventListener('pointerdown', e => {

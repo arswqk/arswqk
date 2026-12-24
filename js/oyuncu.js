@@ -48,7 +48,7 @@
 
   /* ---------- hareket ---------- */
   O.oturt = q => { oy.oturuyor = { kalk: true, ...q }; oy.durus = 'ayakta'; oy.eski = [oy.p.x, oy.p.z]; if (q.yon != null) { oy.yon = q.yon; oy.egim = q.egim ?? -.1; } }; O.kaldir = () => { if (!oy.oturuyor) return; const o = oy.oturuyor; oy.oturuyor = null; const e = o.cikis || oy.eski; if (e) { oy.p.set(e[0], O.zemin(e[0], e[1], 2), e[1]); } };
-  O.isinla = (x, z, yon, egim = 0, y) => { oy.p.set(x, y ?? O.zemin(x, z, O.tunelde ? 99 : 3), z); oy.vy = 0; oy.adimO = 0; oy.kY = null; if (yon != null) oy.yon = yon; oy.egim = egim; oy.oturuyor = null; oy.bak = null; oy.durus = 'ayakta'; };
+  O.isinla = (x, z, yon, egim = 0, y) => { oy.p.set(x, y ?? O.zemin(x, z, O.tunelde ? 99 : 2.2), z); oy.vy = 0; oy.adimO = 0; oy.kY = null; if (yon != null) oy.yon = yon; oy.egim = egim; oy.oturuyor = null; oy.bak = null; oy.durus = 'ayakta'; };
   O.bakYum = (x, y, z, sure = .7) => { oy.bak = { x, y, z, t: sure }; };
   const BOY = { ayakta: 1.68, comel: 1.05, yat: .36 };
   /* gövde basamağa anında oturur, göz yumuşakça yetişir: eşikte zıplama olmaz */
@@ -84,8 +84,8 @@
     const G = O.giris; oy.atesT -= dt; if (oy.sarj > 0) { oy.sarj -= dt; if (oy.sarj <= 0) { oy.sarj = 0; kaz(); } } if (oy.kilit || !oy.sag || O.ui.acik) return; if (O.basildi('sarjor')) O.sarjorDegis(); if (O.basildi('silah') && oy.silah) { if (oy.silahKilit) O.ui.ipucu('Şu an silah taşınmıyor'); else O.silahKaldir(oy.silahta); }
     if (O.basildi('bomba') && oy.bomba > 0 && !oy.bombaT) O.bombaAt(); if (oy.bombaT > 0) oy.bombaT -= dt;
     if (tutG && O.basildi('tik') && tutG.kullan && !(tutG.icis > 0)) tutG.kullan(tutG); if (!oy.silahta || oy.oturuyor) return; const w = SIL[oy.silah], m = oy.mermi[oy.silah]; if (!G.ates || oy.atesT > 0 || oy.sarj > 0 || (oy.kosK || 0) > .5) return; if (!w.oto && !O.basildi('tik')) return; if (m[0] <= 0) { oy.atesT = .3; O.ses.kurusiki(); O.sarjorDegis(); return; }
-    m[0]--; oy.atesT = w.ara; O.ui.mermi(); O.ses.silah(oy.silah); oy.atisSay = (oy.atisSay || 0) + 1; const k = O.kamera, d = k.getWorldDirection(new V3()), du = oy.durus === 'yat' ? .45 : oy.durus === 'comel' ? .7 : 1, s = O.ara(w.dag, w.dagN, ns) * du * (1 + oy.hiz * .25) * (oy.moral < 25 ? 1.6 : 1); d.x += (O.r() - .5) * s * 2; d.y += (O.r() - .5) * s * 2; d.z += (O.r() - .5) * s * 2; d.normalize();
-    ge = min(1.6, ge + 1); oy.geri += w.geri * .5 * du; oy.egim += w.geri * .32 * du; oy.yon += (O.r() - .5) * w.geri * .5 * du; O.fx.sarsinti = max(O.fx.sarsinti, .16); const g = sG[oy.silah]; k.updateMatrixWorld(true); const nm = g.localToWorld(g.userData.namlu.clone()); O.efekt.namlu(nm, d, 0); const kv = g.localToWorld(new V3(-.03, .09, .04)); O.kovanEkle(kv, new V3(cos(oy.yon) * 1.6, 1.9, -sin(oy.yon) * 1.6)); O.mermiYolla(k.position, d, w.hasar, { oyuncu: true, izBas: nm });
+    m[0]--; oy.atesT = w.ara; O.ui.mermi(); O.ses.silah(oy.silah); if (O.kargaKorkut) O.kargaKorkut(oy.p.x, oy.p.z, 60); oy.atisSay = (oy.atisSay || 0) + 1; const k = O.kamera, d = k.getWorldDirection(new V3()), du = oy.durus === 'yat' ? .45 : oy.durus === 'comel' ? .7 : 1, s = O.ara(w.dag, w.dagN, ns) * du * (1 + oy.hiz * .25) * (oy.moral < 25 ? 1.6 : 1); d.x += (O.r() - .5) * s * 2; d.y += (O.r() - .5) * s * 2; d.z += (O.r() - .5) * s * 2; d.normalize();
+    ge = min(1.6, ge + 1); oy.geri += w.geri * .5 * du; oy.egim += w.geri * .32 * du; oy.yon += (O.r() - .5) * w.geri * .5 * du; O.fx.sarsinti = max(O.fx.sarsinti, .16); const g = sG[oy.silah]; k.updateMatrixWorld(true); const nm = g.localToWorld(g.userData.namlu.clone()); O.efekt.namlu(nm, d, 0); const kv = g.localToWorld(new V3(-.03, .09, .04)); O.kovanEkle(kv, new V3(cos(oy.yon) * 1.6, 1.9, -sin(oy.yon) * 1.6)); const mr = O.mermiYolla(k.position, d, w.hasar, { oyuncu: true, izBas: nm }); if (O.cokluda) O.coklu.ates(mr.p);
   }
 
   /* ---------- etkileşim ---------- */
@@ -97,5 +97,5 @@
   /* tutarak yapılan iş: kum torbası taşıma, tel onarma, patlayıcı kurma */
   O.calis = (ad, sure, ses) => new Promise((ok, red) => { oy.kilit++; let t = 0, s = 0; O.kosul(() => { t += O.dt * (O.hizli || 1); s -= O.dt; if (s < 0) { s = .42; (ses || O.ses.tik)(); } O.ui.ilerleme(ad, min(1, t / sure)); return t >= sure; }).then(() => { oy.kilit--; O.ui.ilerleme(null); ok(); }, e => { oy.kilit = 0; O.ui.ilerleme(null); red(e); }); });
 
-  O.hasarAl = (n, yer, ne) => { if (!oy.sag || oy.olumsuz) return; n *= [.6, 1, 1.35][O.ayar.zorluk]; oy.can -= n; oy.sonH = 0; O.fx.hasar = min(1, O.fx.hasar + .35 + n * .012); O.fx.sarsinti = max(O.fx.sarsinti, .45); O.ses.vurul(); if (yer) O.ui.vurusYonu(yer); if (oy.can <= 0) { oy.can = 0; oy.sag = false; O.olum(ne || 'Vuruldun'); } };
+  O.hasarAl = (n, yer, ne) => { if (!oy.sag || oy.olumsuz) return; n *= [.6, 1, 1.35][O.ayar.zorluk]; oy.can -= n; oy.sonH = 0; O.fx.hasar = min(1, O.fx.hasar + .35 + n * .012); O.fx.sarsinti = max(O.fx.sarsinti, .45); O.ses.vurul(); if (yer) O.ui.vurusYonu(yer); if (oy.can <= 0 && O.cokluda) { oy.can = 0; O.coklu.yikildi(); return; } if (oy.can <= 0) { oy.can = 0; oy.sag = false; O.olum(ne || 'Vuruldun'); } };
 }

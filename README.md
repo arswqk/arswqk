@@ -28,6 +28,20 @@ python3 -m http.server 8000
 
 Sahte yüzün kim olduğu bazı günlerde her oyunda değişir. Yanlış kişiyi suçlamanın bedeli vardır. Hikâyeden ayrı olarak dalga dalga süren Sonsuz Nöbet modu da var.
 
+## Ortak nöbet (çok oyunculu)
+
+Menüde ayrı bir moddur, hikâyeye dokunmaz. Dört kişiye kadar aynı kışlayı savunur, boş yerleri yapay zekâ askerler doldurur. Bir kişi oda kurar, diğerleri dört harfli kodla ya da listeden katılır. Yere düşen oyuncu 40 saniye içinde kaldırılabilir. Oda sahibi ayrılırsa nöbeti bir başkası devralır.
+
+Canlı bağlantı yalnızca oyunun claude.ai sayfasında çalışır. Dosyayı kendin açarsan ya da kendi sunucunda çalıştırırsan yalnızca aynı tarayıcının sekmeleri birbirini görür.
+
+## Bölük
+
+On iki kişinin ayrı ailesi, memleketi, mizacı ve sırrı var. Konuşma konuları kişiye, güne ve aranızdaki yakınlığa göre değişir, söylenmiş sözler tükenmeden yinelenmez. Öğrendiklerin ve aile fotoğrafları defterin Bölük sayfasında toplanır.
+
+## Yol gösteren ok
+
+Görevin yerini 15 saniye içinde bulamazsan yerde ve ekranda sarı oklar çıkar. Ayarlar'dan kapatılabilir.
+
 ## Kontroller
 
 | Tuş | İş |
@@ -40,17 +54,20 @@ Sahte yüzün kim olduğu bazı günlerde her oyunda değişir. Yanlış kişiyi
 | F, H, J | Fener, ilk yardım, defter |
 | P veya Escape | Mola |
 
-Telefonda ekrandaki çubuk ve düğmeler kullanılır. Yatay tutmak daha rahattır.
+Ortak nöbette J kısa mesajları açar. Telefonda ekrandaki çubuk ve düğmeler kullanılır, düğmeler yalnızca işe yarayacakları anda görünür. Boyutları Ayarlar'dan değişir. Yatay tutmak daha rahattır.
 
 ## Dosyalar
 
 - `js/cekirdek.js`: zaman, girdi, ayarlar, kayıt
 - `js/dokular.js`, `js/esyalar.js`: kodla üretilen dokular, eşyalar, silahlar ve yemekler
 - `js/govde.js`, `js/karakter.js`: insan ve yaratık gövdeleri, animasyon
-- `js/dunya.js`, `js/tunel.js`: arazi, üs, köy, bataklık, hava durumu, yer altı
+- `js/dunya.js`, `js/cevre.js`, `js/tunel.js`: arazi, üs, köy, bataklık, hava durumu, çevre eşyaları, yer altı
 - `js/gorsel.js`, `js/ses.js`: ışık, parçacık, ekran efektleri, sentezlenen sesler
 - `js/oyuncu.js`, `js/savas.js`: oyuncu, silahlar, düşman davranışı
 - `js/hikaye.js`, `js/etkinlik.js`, `js/gunler.js`: kişiler, gazeteler, eğitimler, yedi günün senaryosu
+- `js/aile.js`: aileler, kişilikler, sohbetler
+- `js/rehber.js`: yol gösteren ok
+- `js/coklu.js`: ortak nöbet, odalar, oyuncu ve düşman eşlemesi
 - `js/arayuz.js`, `js/oyun.js`: ekranlar, ana döngü, gün akışı
 
 Model, doku ve ses dosyası yoktur, hepsi kodla üretilir. Tek bağımlılık [three.js](https://threejs.org) (MIT, `js/vendor`).

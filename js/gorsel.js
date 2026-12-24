@@ -93,7 +93,7 @@ s+=texture2D(p,q).rgb*.42; s=aces(s*uPz*uTn); s=pow(s,vec3(1./2.2)); s=mix(s,s*s
   };
   const isikli = (r, g, b) => { const k = .12 + .88 * (1 - O.gece) * (1 - O.hava.tonG * .45); return { r: r * k, gr: g * k, b: b * k }; }, ar = O.aralik;
   O.efekt = {
-    nefes(x, y, z, yon) { for (let i = 0; i < 3; i++) at({ x, y, z, vx: sin(yon) * ar(.25, .5), vz: cos(yon) * ar(.25, .5), vy: ar(-.02, .06), s: .05, s2: .34, o: ar(.7, 1.2), a: .15, ...isikli(1, 1, 1.05), su: 1.8 }); },
+    nefes(x, y, z, yon) { for (let i = 0; i < 3; i++) at({ x, y, z, vx: sin(yon) * ar(.25, .5), vz: cos(yon) * ar(.25, .5), vy: ar(-.02, .06), s: .05, s2: .34, o: ar(.7, 1.2), a: .085, ...isikli(.5, .51, .54), su: 1.8 }); },
     buhar(x, y, z, k = 1) { at({ x: x + ar(-.012, .012) * k, y, z: z + ar(-.012, .012) * k, vy: ar(.06, .13), vx: ar(-.02, .02), s: .02 * k, s2: .11 * k, o: ar(.8, 1.4), a: .13, ...isikli(1, 1, 1), dv: ar(-1, 1) }); },
     toz(x, y, z, n = 5, k = 1) { for (let i = 0; i < n; i++) at({ x, y: y + .05, z, vx: ar(-.7, .7) * k, vz: ar(-.7, .7) * k, vy: ar(.2, 1.1) * k, s: .12 * k, s2: .8 * k, o: ar(.6, 1.3), a: .32, ...isikli(.55, .46, .34), su: 2, dv: ar(-1, 1) }); },
     kivilcim(x, y, z, n = 6, c = [6, 3.4, 1.2]) { for (let i = 0; i < n; i++) at({ x, y, z, vx: ar(-3, 3), vy: ar(.5, 4), vz: ar(-3, 3), g: 9, s: .045, s2: .015, o: ar(.2, .5), a: 1, r: c[0], gr: c[1], b: c[2], e: 1.5, su: 1 }); },
