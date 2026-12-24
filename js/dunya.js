@@ -298,7 +298,7 @@ float s=1.-exp(-pow(uSis*u,2.)); c=mix(c,uUfuk,max(s*.86,smoothstep(1000.,1850.,
   /* ---------- dünya kurulumu ---------- */
   O.dunyaKur = async (ilerle) => {
     const M = O.M; M.camurM = new THREE.MeshStandardMaterial({ map: O.D.camur[0], normalMap: O.D.camur[1], roughness: .35, vertexColors: true });
-    await ilerle('Arazi ve çakıllı yollar'); arazi(); await ilerle('Bozkır otları'); otlar(); suVeGok(); await ilerle('Koğuş, yemekhane, karargâh'); us(); await ilerle('Eğitim alanları'); egitim(); await ilerle('Kapılar takılıyor, çamaşırlar asılıyor'); O.cevreEsya(); await ilerle('Bataklık ve ağaçlar'); bitki(); await ilerle('Tarla sürülüyor, televizyonlar diziliyor'); O.tarlaKur(); O.haritaDuvar(); if (O.tunelKur) O.tunelKur();
+    await ilerle('Arazi ve çakıllı yollar'); arazi(); await ilerle('Bozkır otları'); otlar(); suVeGok(); await ilerle('Koğuş, yemekhane, karargâh'); us(); await ilerle('Eğitim alanları'); egitim(); await ilerle('Kapılar takılıyor, çamaşırlar asılıyor'); O.cevreEsya(); await ilerle('Bataklık ve ağaçlar'); bitki(); await ilerle('Tarla sürülüyor, televizyonlar diziliyor'); O.tarlaKur(); O.haritaDuvar(); await ilerle('Koyunlar otlağa çıkıyor'); O.hayvanKur(); if (O.tunelKur) O.tunelKur();
     O.sahne.traverse(o => { if (o.isMesh && !o.isSkinnedMesh) { o.matrixAutoUpdate = o === O.bariyer || o === O.gok; o.updateMatrix(); } }); O.bariyer.traverse(o => { o.matrixAutoUpdate = true; });
   };
 

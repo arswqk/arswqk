@@ -4,7 +4,7 @@
    sonra anlık hâl geri yüklenir. gunler.js'ten önce yüklenir, çünkü senaryo bu sarılmış işlevleri kullanır. */
 {
   const U = O.ui, oy = O.oy, E = O.E, $ = i => document.getElementById(i), { max } = Math; const SURUM = 3;
-  let gunluk = [], n = 0, hedef = null, evre = '', yan = 0, kapali = 0, kosu = 0, tikN = 0, eskiler = null, sonYaz = 0, asamada = false;
+  let gunluk = [], n = 0, hedef = null, evre = '', yan = 0, kapali = 0, kosu = 0, tikN = 0, eskiler = null, sonYaz = 0, asamada = false, durgun = 0;
   O.sarma = false;
   /* hikâye dışında (sonsuz nöbet, ortak nöbet, menü) günlük tutulmaz; yan işlerin içi de yazılmaz */
   const acik = () => asamada && O.oyunda && !O.sonsuzda && !O.cokluda && !kapali, ana = () => acik() && yan === 0;
@@ -16,21 +16,23 @@
   const tuket = () => { if (++n >= gunluk.length) bitirSar(); };
   /* sıradaki kayıt beklenen adım değilse sarma orada biter: oyuncu en kötü birkaç söz geriden başlar */
   const uyar = ad => { if (!oynat()) return false; /* artık yapılamayan yan işleri atla */ while (gunluk[n] && gunluk[n][0][0] === 'y') gunluk.splice(n, 1); if (gunluk[n] && gunluk[n][0] === ad) return true; gunluk.length = n; bitirSar(); return false; };
+  /* oyuncu ana söz sürerken yan iş yapmış olabilir: sıra yan işteyse önce o yapılsın diye biraz bekle */
+  const yanlar = () => oynat() && gunluk[n] && gunluk[n][0][0] === 'y' ? O.kosul(() => !oynat() || !gunluk[n] || gunluk[n][0][0] !== 'y' || durgun > 70) : null;
   const ekle = (ad, d) => { gunluk.push(d === undefined ? [ad] : [ad, d]); O.anlikYaz(); };
   const kisa = s => String(s || '').slice(0, 14);
 
   /* ---------- sarılan işlevler ---------- */
   const konus = O.konus; O.konus = async (kim, metin, q = {}) => {
-    if (evre === 'sar' && (yan || kapali || q.serbest)) return; if (q.serbest && evre) yerlestir(); if (q.serbest || !ana()) return konus(kim, metin, q); const ad = 'k' + kisa(metin); if (oynat() && uyar(ad)) return tuket(); yerlestir(); const no = kosu; await konus(kim, metin, q); if (no === kosu) ekle(ad);
+    if (evre === 'sar' && (yan || kapali || q.serbest)) return; if (q.serbest && evre) yerlestir(); if (q.serbest || !ana()) return konus(kim, metin, q); const w = yanlar(); if (w) await w; const ad = 'k' + kisa(metin); if (oynat() && uyar(ad)) return tuket(); yerlestir(); const no = kosu; await konus(kim, metin, q); if (no === kosu) ekle(ad);
   };
   const secenek = U.secenek; U.secenek = async (l, q) => {
-    if (evre === 'sar' && (yan || kapali)) return l.length - 1; if (!ana()) return secenek(l, q); const ad = 's' + l.length; if (oynat() && uyar(ad)) { const v = gunluk[n][1]; tuket(); return v; } yerlestir(); const no = kosu, v = await secenek(l, q); if (no === kosu) ekle(ad, v); return v;
+    if (evre === 'sar' && (yan || kapali)) return l.length - 1; if (!ana()) return secenek(l, q); const w = yanlar(); if (w) await w; const ad = 's' + l.length; if (oynat() && uyar(ad)) { const v = gunluk[n][1]; tuket(); return v; } yerlestir(); const no = kosu, v = await secenek(l, q); if (no === kosu) ekle(ad, v); return v;
   };
   const gazeteAc = U.gazeteAc; U.gazeteAc = async no2 => { if (!ana()) return gazeteAc(no2); if (oynat() && uyar('gazete')) return tuket(); yerlestir(); const no = kosu; await gazeteAc(no2); if (no === kosu) ekle('gazete'); };
-  const calis = O.calis; O.calis = async (ad, sn, ses) => { if (evre === 'sar' && (yan || kapali)) return; if (!ana()) return calis(ad, sn, ses); const a = 'c' + kisa(ad); if (oynat() && uyar(a)) return tuket(); yerlestir(); const no = kosu; await calis(ad, sn, ses); if (no === kosu) ekle(a); };
-  const git = O.git; O.git = async (x, z, r, metin, alt) => { if (!ana()) return git(x, z, r, metin, alt); if (oynat() && uyar('git')) { if (!oy.oturuyor) O.isinla(x, z); return tuket(); } yerlestir(); const no = kosu; await git(x, z, r, metin, alt); if (no === kosu) ekle('git'); };
+  const calis = O.calis; O.calis = async (ad, sn, ses) => { if (evre === 'sar' && (yan || kapali)) return; if (!ana()) return calis(ad, sn, ses); const w = yanlar(); if (w) await w; const a = 'c' + kisa(ad); if (oynat() && uyar(a)) return tuket(); yerlestir(); const no = kosu; await calis(ad, sn, ses); if (no === kosu) ekle(a); };
+  const git = O.git; O.git = async (x, z, r, metin, alt) => { if (!ana()) return git(x, z, r, metin, alt); const w = yanlar(); if (w) await w; if (oynat() && uyar('git')) { if (!oy.oturuyor) O.isinla(x, z); return tuket(); } yerlestir(); const no = kosu; await git(x, z, r, metin, alt); if (no === kosu) ekle('git'); };
   const adYaz = q => kisa(typeof q.ad === 'function' ? q.k || q.ad() : q.ad);
-  const etkiBekle = O.etkiBekle; O.etkiBekle = async q => { if (!ana()) return etkiBekle(q); const a = 'e' + adYaz(q); if (oynat() && uyar(a)) return tuket(); yerlestir(); const no = kosu; await etkiBekle({ ...q, ana: true }); if (no === kosu) ekle(a); };
+  const etkiBekle = O.etkiBekle; O.etkiBekle = async q => { if (!ana()) return etkiBekle(q); const w = yanlar(); if (w) await w; const a = 'e' + adYaz(q); if (oynat() && uyar(a)) return tuket(); yerlestir(); const no = kosu; await etkiBekle({ ...q, ana: true }); if (no === kosu) ekle(a); };
   const yuru = O.yuru; O.yuru = (k, x, z, q) => { if (evre && k && k.sag) { k.yol = null; k.koy(x, z, q && q.yon != null ? q.yon : k.yon); return Promise.resolve(); } return yuru(k, x, z, q); };
   /* yan işler: sırası oyuncuya bağlı ipuçları, sohbetler, görev listeleri */
   const etki = O.etki; O.etki = q => {
@@ -39,11 +41,11 @@
   };
   /* bir bütün olarak saklanan bölümler: sonucu bilinen eğitim yeniden oynatılmaz */
   const butun = (ad, f, { ic = false, atla } = {}) => async (...a) => {
-    if (!ana()) return f(...a); const k = 'b' + ad; if (oynat() && gunluk[n] && gunluk[n][0] === k) { const v = gunluk[n][1]; tuket(); if (atla) atla(v, ...a); return v; }
+    if (!ana()) return f(...a); if (!ic) { const w = yanlar(); if (w) await w; } const k = 'b' + ad; if (oynat() && gunluk[n] && gunluk[n][0] === k) { const v = gunluk[n][1]; tuket(); if (atla) atla(v, ...a); return v; }
     if (oynat() && !ic) uyar(k); if (!oynat()) yerlestir(); const no = kosu, i0 = oynat() ? n : gunluk.length; if (!ic) kapali++; let v; try { v = await f(...a); } finally { if (!ic && no === kosu) kapali--; } if (no !== kosu) return v; if (evre !== 'sar') { gunluk.length = i0; ekle(k, v); } return v;
   };
   O.butun = butun; for (const [ad, q] of [['serbest', { ic: true }], ['yemek', { ic: true }], ['spor'], ['parkur'], ['atis'], ['bomba'], ['baskin'], ['sorgu'], ['kahve'], ['sayim'], ['komut', { atla: (v, a, eylem, l) => (l || []).forEach(k => { if (k.sag) k.eylem = eylem; }) }]]) E[ad] = butun(ad, E[ad], q);
-  const temizlenene = E.temizlenene; E.temizlenene = async (m, a) => { if (!ana()) return temizlenene(m, a); const sar = oynat() && uyar('dalga'); if (!sar) yerlestir(); const no = kosu; await temizlenene(m, a); if (no !== kosu) return; if (evre === 'sar') tuket(); else ekle('dalga'); };
+  const temizlenene = E.temizlenene; E.temizlenene = async (m, a) => { if (!ana()) return temizlenene(m, a); const w = yanlar(); if (w) await w; const sar = oynat() && uyar('dalga'); if (!sar) yerlestir(); const no = kosu; await temizlenene(m, a); if (no !== kosu) return; if (evre === 'sar') tuket(); else ekle('dalga'); };
   /* hikâyeyi belirleyen rastgele seçimler de saklanır, yoksa devam edince sahte yüz değişirdi */
   O.hik = f => { if (!ana()) return f(); if (oynat() && uyar('z')) { const v = gunluk[n][1]; tuket(); return v; } const v = f(); ekle('z', v); return v; };
 
@@ -65,7 +67,7 @@
   O.sarBasla = (a, q = {}) => { gunluk = a.l.slice(); n = 0; yan = kapali = 0; hedef = { ...a, olum: !!q.olum }; evre = 'sar'; O.gazeteOkundu = O.kahveIcildi = false; ayarla(true); if (!gunluk.length) bitirSar(); }; O.sarPompa = () => { if (O.sarma) pompa(kosu); };
   const kanal = new MessageChannel(); let uyan = null; kanal.port1.onmessage = () => { const f = uyan; uyan = null; f && f(); }; const tur = () => new Promise(r => { uyan = r; kanal.port2.postMessage(0); });
   const pompa = async no => {
-    let t = performance.now(), bas = t, k = 0, sonN = -1, durgun = 0; while (O.sarma && no === kosu) {
+    let t = performance.now(), bas = t, k = 0, sonN = -1; durgun = 0; while (O.sarma && no === kosu) {
       try { O.adim(.05); } catch (h) { console.error(h); break; } await tur(); if (!O.sarma || no !== kosu) return; k++;
       if (evre === 'yerles') { if (++tikN > 26) { yerlestir(); return; } }
       else {
