@@ -7,14 +7,14 @@
     elif: { ad: 'Elif Karaca', rutbe: 'Üsteğmen', isim: 'KARACA', tip: 'subay', kafa: 'elif', sapka: 'bere', perde: 205, memleket: 'Çanakkale', meslek: 'Harp Okulu mezunu', yemek: 'peynir helvası', kadin: true, sakal: 0, boy: .965, ten: 0xfff0e6 },
     riza: { ad: 'Rıza Tokmak', rutbe: 'Başçavuş', isim: 'TOKMAK', tip: 'subay', kafa: 'bascavus', sapka: 'kep', perde: 88, memleket: 'Yozgat', meslek: '22 yıllık astsubay', yemek: 'arabaşı', yas: .55, sac: 0x5a524a, boy: 1.0 },
     nejat: { ad: 'Nejat Sarp', rutbe: 'Albay', isim: 'SARP', tip: 'subay', kafa: 'albay', sapka: 'bere', perde: 84, memleket: 'Ankara', meslek: 'Tugay kurmayı', yemek: 'yok', yas: .8, sac: 0x9a948c, boy: 1.05, ten: 0xf0e8e0 },
-    memo: { ad: 'Memo Aydın', rutbe: 'Er', isim: 'AYDIN', tip: 'er', kafa: 'memo', sapka: 'kep', perde: 128, memleket: 'Adana', meslek: 'kebapçı kalfası', yemek: 'acılı ezme', ten: 0xf4dcc8, sakal: .5 },
+    memo: { ad: 'Memo Aydın', rutbe: 'Er', isim: 'AYDIN', tip: 'er', kafa: 'memo', sapka: 'kep', perde: 128, memleket: 'Adana', meslek: 'kebapçı kalfası', yemek: 'acılı ezme', ten: 0xf9e9dc, sakal: .5 },
     yusuf: { ad: 'Yusuf Çelik', rutbe: 'Er', isim: 'ÇELİK', tip: 'er', kafa: 'yusuf', sapka: 'kep', perde: 142, memleket: 'Trabzon', meslek: 'balıkçı', yemek: 'hamsili pilav', gozR: 'm', sac: 0x4a3626, sakal: .25, boy: 1.03 },
     baris: { ad: 'Barış Koç', rutbe: 'Er', isim: 'KOÇ', tip: 'er', kafa: 'baris', sapka: 'kep', perde: 134, memleket: 'Eskişehir', meslek: 'radyo tamircisi', yemek: 'çibörek', gozR: 'y', sac: 0x35281e, sakal: .15, boy: .98 },
     cem: { ad: 'Cem Yıldız', rutbe: 'Sıhhiye Er', isim: 'YILDIZ', tip: 'er', kafa: 'yusuf', sapka: 'kep', perde: 118, memleket: 'İzmir', meslek: 'hemşirelik öğrencisi', yemek: 'boyoz', ten: 0xffeede, sakal: .2, sac: 0x1a1512, boy: .99 },
-    hasan: { ad: 'Hasan Dağlı', rutbe: 'Er', isim: 'DAĞLI', tip: 'er', kafa: 'hasan', sapka: 'kep', perde: 104, memleket: 'Kars', meslek: 'çoban', yemek: 'kaz eti', ten: 0xf0d8c4, sakal: .6, yas: .3 },
+    hasan: { ad: 'Hasan Dağlı', rutbe: 'Er', isim: 'DAĞLI', tip: 'er', kafa: 'hasan', sapka: 'kep', perde: 104, memleket: 'Kars', meslek: 'çoban', yemek: 'kaz eti', ten: 0xf6e2d2, sakal: .6, yas: .3 },
     sukru: { ad: 'Şükrü Bal', rutbe: 'Onbaşı', isim: 'BAL', tip: 'er', kafa: 'hasan', sapka: 'kep', perde: 112, memleket: 'Bolu', meslek: 'aşçı', yemek: 'keşkek', sakal: .3, boy: .97, ten: 0xffeadc },
     tolga: { ad: 'Tolga Ersoy', rutbe: 'Er', isim: 'ERSOY', tip: 'er', kafa: 'memo', sapka: 'kep', perde: 122, memleket: 'Ankara', meslek: 'taksi şoförü', yemek: 'aspava dürümü', ten: 0xffe6d4, sac: 0x0f0c0a, sakal: .1, boy: 1.02 },
-    deniz: { ad: 'Deniz Acar', rutbe: 'Er', isim: 'ACAR', tip: 'er', kafa: 'baris', sapka: 'kep', perde: 138, memleket: 'Antalya', meslek: 'cankurtaran', yemek: 'piyaz', ten: 0xeccfb4, sac: 0x5a4028, sakal: .3, boy: 1.01 },
+    deniz: { ad: 'Deniz Acar', rutbe: 'Er', isim: 'ACAR', tip: 'er', kafa: 'baris', sapka: 'kep', perde: 138, memleket: 'Antalya', meslek: 'cankurtaran', yemek: 'piyaz', ten: 0xf6e2d0, sac: 0x5a4028, sakal: .3, boy: 1.01 },
   };
   O.BOLUK = ['kemal', 'elif', 'riza', 'memo', 'yusuf', 'baris', 'cem', 'hasan', 'sukru', 'tolga', 'deniz'];
   O.PAROLA = { 0: 'Kılıç, Kalkan', 1: 'Bozkır, Ayaz', 2: 'Çınar, Gölge', 3: 'Demir, Örs', 4: 'Kartal, Yuva', 5: 'Fener, Liman', 6: 'Şafak, Türkü', 7: 'Vatan, Sabah' };

@@ -264,8 +264,16 @@
   }
 
   const bellek = {};
-  O.geoGovde = (tip, lod = 0) => { const k = tip + lod, q = (O.ayar.kalite === 0 ? 1.35 : 1) * (lod ? 2.1 : 1); return bellek[k] || (bellek[k] = tip === 'yaratik' ? govdeYaratik(q) : govdeInsan(tip, q)); };
-  O.geoKafa = (ad, lod = 0) => { const k = 'k' + ad + lod, q = (O.ayar.kalite === 0 ? 1.25 : 1) * (lod ? 2.2 : 1); return bellek[k] || (bellek[k] = kafaInsan(ad, q)); };
+  const KG = O.ayar.kalite ? [1, 1.55, 2.45] : [1.45, 2, 2.8], KK = O.ayar.kalite ? [1, 1.55, 2.4] : [1.3, 1.9, 2.7];
+  O.geoGovde = (tip, lod = 0) => { const k = tip + lod, q = KG[lod]; return bellek[k] || (bellek[k] = tip === 'yaratik' ? govdeYaratik(q) : govdeInsan(tip, q)); };
+  O.geoKafa = (ad, lod = 0) => { const k = 'k' + ad + lod, q = KK[lod]; return bellek[k] || (bellek[k] = kafaInsan(ad, q)); };
+
+  /* ayrıntı kademelerini tek geometride arka arkaya dizer: userData.lod = [[başlangıç, adet], ...] */
+  O.geoLod = (tur, ad) => {
+    const k = 'L' + tur + ad; if (bellek[k]) return bellek[k]; const l = [0, 1, 2].map(i => tur === 'govde' ? O.geoGovde(ad, i) : O.geoKafa(ad, i)), g = new THREE.BufferGeometry(), n = l.reduce((t, q) => t + q.attributes.position.count, 0), m = l.reduce((t, q) => t + q.index.count, 0);
+    for (const a in l[0].attributes) { const b = l[0].attributes[a], d = new b.array.constructor(n * b.itemSize); let o = 0; l.forEach(q => { d.set(q.attributes[a].array, o); o += q.attributes[a].array.length; }); g.setAttribute(a, new THREE.BufferAttribute(d, b.itemSize, b.normalized)); }
+    const ix = new Uint32Array(m), L = []; let o = 0, v = 0; l.forEach(q => { const x = q.index.array; for (let i = 0; i < x.length; i++) ix[o + i] = x[i] + v; L.push([o, x.length]); o += x.length; v += q.attributes.position.count; }); g.setIndex(new THREE.BufferAttribute(ix, 1)); g.userData.lod = L; for (let i = 0; i < 3; i++) delete bellek[(tur === 'govde' ? '' : 'k') + ad + i]; return bellek[k] = g;
+  };
 
   /* ---------- şapkalar ---------- */
   O.geoSapka = tip => {
@@ -290,29 +298,30 @@
 
   /* ---------- beden malzemesi: dijital kamuflaj, ten boyama, kumaş dokusu ---------- */
   O.KAMUF = { tsk: [0x8d8763, 0x5b6340, 0xb0a27a, 0x3f3b2a], pakt: [0x6c757c, 0x4a535a, 0x929ba0, 0x2d3338] };
+  let gur3; const gurDoku = () => { if (gur3) return gur3; const d = new Uint8Array(32768), r = O.rastgele(77); for (let i = 0; i < d.length; i++) d[i] = r() * 256; gur3 = new THREE.Data3DTexture(d, 32, 32, 32); gur3.format = THREE.RedFormat; gur3.type = THREE.UnsignedByteType; gur3.minFilter = gur3.magFilter = THREE.LinearFilter; gur3.wrapS = gur3.wrapT = gur3.wrapR = THREE.RepeatWrapping; gur3.unpackAlignment = 1; gur3.needsUpdate = true; return gur3; };
   O.bedenMalzeme = (q = {}) => {
     const m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .86, metalness: 0 });
     const cl = h => new THREE.Color(h), k = O.KAMUF[q.kamuf || 'tsk'];
-    const u = m.userData.u = { uTen: { value: cl(q.ten || 0xffffff) }, uSac: { value: cl(q.sac || 0x1c1410) }, uSakal: { value: q.sakal ?? .35 }, uKadin: { value: q.kadin ? 1 : 0 }, uK1: { value: cl(k[0]) }, uK2: { value: cl(k[1]) }, uK3: { value: cl(k[2]) }, uK4: { value: cl(k[3]) }, uYas: { value: q.yas || 0 }, uBiyik: { value: (O.KAFALAR[q.kafa] || {}).biyik || 0 }, uKir: { value: q.kir || 0 }, uCuru: { value: 0 }, uTon: { value: cl(q.ton || 0xffffff) } };
+    const u = m.userData.u = { uGur: { value: gurDoku() }, uTen: { value: cl(q.ten || 0xffffff) }, uSac: { value: cl(q.sac || 0x1c1410) }, uSakal: { value: q.sakal ?? .35 }, uKadin: { value: q.kadin ? 1 : 0 }, uK1: { value: cl(k[0]) }, uK2: { value: cl(k[1]) }, uK3: { value: cl(k[2]) }, uK4: { value: cl(k[3]) }, uYas: { value: q.yas || 0 }, uBiyik: { value: (O.KAFALAR[q.kafa] || {}).biyik || 0 }, uKir: { value: q.kir || 0 }, uCuru: { value: 0 }, uTon: { value: cl(q.ton || 0xffffff) } };
     m.onBeforeCompile = s => {
       Object.assign(s.uniforms, u);
       s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute float aBol; flat varying float vBol; varying vec3 vP;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvBol=aBol; vP=position;');
       s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
 flat varying float vBol; varying vec3 vP; uniform vec3 uTen,uSac,uK1,uK2,uK3,uK4,uTon; uniform float uBiyik,uSakal,uKadin,uYas,uKir,uCuru;
-float h3(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
-float n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}`)
+/* gürültü 3B dokudan okunur: sekiz karma yerine tek örnekleme */
+uniform mediump sampler3D uGur; float n3(vec3 x){ vec3 i=floor(x),f=x-i; f=f*f*(3.-2.*f); return texture(uGur,(i+f+.5)/32.).r; }`)
         .replace('#include <color_fragment>', `
 vec3 taban=vColor.rgb; float bol=floor(vBol+.5); float puruz=.88, met=0.; 
 if(bol==1.){ vec3 q=(floor(vP/.0085)+.5)*.0085; float a=n3(q*vec3(17.,9.,15.)+3.)*.7+n3(q*45.)*.3, b=n3(q*vec3(15.,10.,19.)+31.)*.7+n3(q*52.+9.)*.3, c=n3(q*vec3(24.,14.,22.)+57.)*.65+n3(q*60.)*.35;
   taban=uK1; if(a>.53)taban=uK2; if(b>.6)taban=uK3; if(c>.655)taban=uK4; taban*=uTon;
   float dk=sin(vP.x*2100.+vP.z*1500.)*sin(vP.y*2300.); taban*=.93+.07*dk; taban*=.8+.4*n3(vP*24.); }
 else if(bol==2.||bol==6.){ vec3 p=vP; float ax=abs(p.x);
-  if(bol==2.){ taban*=uTen; taban*=.92+.16*n3(p*70.); taban=mix(taban,taban*vec3(1.1,.84,.8),.5*(smoothstep(.03,.0,length(p-vec3(sign(p.x)*.045,1.645,.06)))+smoothstep(.02,.0,length(p-vec3(0.,1.643,.106))))); }
+  if(bol==2.){ taban*=uTen*vec3(.81,.725,.665); taban*=.92+.16*n3(p*70.); taban=mix(taban,taban*vec3(1.1,.84,.8),.5*(smoothstep(.03,.0,length(p-vec3(sign(p.x)*.045,1.645,.06)))+smoothstep(.02,.0,length(p-vec3(0.,1.643,.106))))); }
   else taban=uSac*(.7+.6*n3(p*vec3(500.,60.,500.))); puruz=.58;
   if(p.y>1.55&&bol==2.){
     float sak=smoothstep(1.648,1.628,p.y+smoothstep(.02,.07,ax)*-.012)*smoothstep(-.035,.02,p.z)*smoothstep(1.535,1.565,p.y); sak*=1.-smoothstep(.006,.0,abs(p.y-1.6115))*smoothstep(.026,.02,ax);
     taban=mix(taban,taban*vec3(.5,.5,.55),sak*uSakal*(.55+.6*n3(p*520.)));
-    float cz=mix(1.652,1.748,smoothstep(-.045,.062,p.z)); cz=mix(cz,1.615,smoothstep(-.02,-.07,p.z)); float sc=smoothstep(cz-.006,cz+.01,p.y+.006*n3(p*170.)); sc*=1.-smoothstep(.071,.077,ax)*smoothstep(1.7,1.69,p.y);
+    float cz=mix(1.648,1.748,smoothstep(.014,.06,p.z)); cz=mix(cz,1.615,smoothstep(-.02,-.07,p.z)); float sc=smoothstep(cz-.006,cz+.01,p.y+.006*n3(p*170.)); sc*=1.-smoothstep(.071,.077,ax)*smoothstep(1.7,1.69,p.y);
     taban=mix(taban,uSac*(.6+.7*n3(p*vec3(420.,120.,420.))),sc*.93);
     float ke=1.7005-6.*(ax-.031)*(ax-.031)+(uKadin*.003); float kas=smoothstep(.0064-.0032*uKadin,.0024,abs(p.y-ke+.002))*smoothstep(.0115,.0155,ax)*smoothstep(.0505,.044,ax)*step(.03,p.z); taban=mix(taban,uSac*.8,kas*(.6+.4*n3(p*vec3(700.,200.,700.))));
     float dy=p.y-1.6112, dg=smoothstep(.0245,.0195,ax)*step(.06,p.z), dst=smoothstep(.0105*(1.-ax/.034),.0052*(1.-ax/.034),abs(dy)); taban=mix(taban,taban*mix(vec3(.88,.6,.56),vec3(.92,.45,.45),uKadin),dg*dst); taban*=1.-.72*dg*smoothstep(.0014,.0002,abs(dy-.0004));

@@ -35,8 +35,8 @@
   /* ---------- silahlar: namlu +z, köken kabza ---------- */
   const SG = {};
   O.silahModel = (ad, lod) => {
-    const k = ad; if (!SG[k]) {
-      const t = new Toplu(), B = 0x26282a, P = 0x3a3b36, C = 0x4d4836;
+    const k = ad + (lod ? 1 : ''); if (!SG[k]) {
+      const t = new Toplu(), sr = lod ? t : new Toplu(), B = 0x26282a, P = 0x3a3b36, C = 0x4d4836;
       if (ad === 'ak') {
         const W = 0x7c4622; t.kutu(.034, .062, .25, 0, .062, .06, 'silah', B); t.kutu(.03, .016, .24, 0, .099, .05, 'silah', 0x1d1f20); t.kutu(.036, .044, .12, 0, .068, .25, 'ahsap', W); t.kutu(.03, .026, .12, 0, .1, .25, 'ahsap', W); t.sil(.0085, .0085, .3, 0, .076, .44, 'silah', B, [PI / 2, 0, 0]); t.sil(.007, .007, .17, 0, .1, .38, 'silah', B, [PI / 2, 0, 0]); t.sil(.0125, .0115, .05, 0, .076, .6, 'silah', B, [PI / 2, 0, 0]); t.kutu(.006, .045, .008, 0, .11, .54, 'silah', B); t.kutu(.022, .02, .05, 0, .112, .17, 'silah', B);
         t.kutu(.026, .09, .038, 0, -.012, -.02, 'ahsap', W, [-.35, 0, 0]); t.kutu(.03, .06, .2, 0, .038, -.16, 'ahsap', W, [.1, 0, 0]); t.kutu(.032, .11, .05, 0, .015, -.265, 'ahsap', W); for (let i = 0; i < 6; i++) t.kutu(.024, .042, .062, 0, .012 - i * .032, .12 + i * i * .0036, 'silah', 0x33302a, [-.1 - i * .09, 0, 0]);
@@ -48,15 +48,15 @@
         for (let i = 0; i < 6; i++) for (const s of [1, -1]) { t.kutu(.003, .014, .026, s * .0215, .094, .175 + i * .04, 'duz', 0x0c0d0e); } t.kutu(.02, .008, .2, 0, .06, .285, 'silah', B);
         t.sil(.0095, .0095, .2, 0, .09, .5, 'silah', B, [PI / 2, 0, 0]); t.sil(.0135, .0135, .055, 0, .09, .62, 'silah', B, [PI / 2, 0, 0]); for (let i = 0; i < 4; i++) t.kutu(.028, .004, .006, 0, .094, .602 + i * .011, 'duz', 0x050505);
         t.kutu(.03, .096, .04, 0, -.008, -.012, 'polimer', B, [-.32, 0, 0]); for (let i = 0; i < 5; i++) t.kutu(.032, .003, .036, 0, -.034 + i * .013, -.018 + i * .0045, 'duz', 0x101112, [-.32, 0, 0]); t.ekle(new THREE.TorusGeometry(.02, .0033, 5, 14, PI), 'silah', mat4(0, .022, .055, 0, PI / 2, PI), B); t.kutu(.005, .02, .006, 0, .02, .048, 'silah', 0x777777, [.25, 0, 0]);
-        for (let i = 0; i < 5; i++) t.kutu(.026, .037, .07, 0, .02 - i * .032, .1 + i * i * .0016, 'polimer', i % 2 ? 0x1c1d1e : 0x232425, [-.05 - i * .04, 0, 0]); t.kutu(.03, .01, .074, 0, -.13, .128, 'polimer', B, [-.24, 0, 0]);
+        for (let i = 0; i < 5; i++) sr.kutu(.026, .037, .07, 0, .02 - i * .032, .1 + i * i * .0016, 'polimer', i % 2 ? 0x1c1d1e : 0x232425, [-.05 - i * .04, 0, 0]); sr.kutu(.03, .01, .074, 0, -.13, .128, 'polimer', B, [-.24, 0, 0]);
         t.sil(.014, .014, .14, 0, .085, -.12, 'silah', B, [PI / 2, 0, 0]); t.kutu(.034, .07, .12, 0, .066, -.19, 'polimer', R); t.kutu(.03, .03, .1, 0, .105, -.17, 'polimer', R); t.kutu(.036, .118, .02, 0, .05, -.258, 'polimer', 0x121314); t.kutu(.003, .02, .05, .0195, .09, .03, 'duz', 0x0a0b0c); t.kutu(.01, .008, .02, -.022, .104, -.03, 'silah', B);
         t.sil(.014, .016, .075, 0, .018, .25, 'polimer', B); t.kutu(.026, .014, .036, 0, .054, .25, 'polimer', B);
         if (kes) { t.sil(.015, .015, .2, 0, .168, .06, 'silah', B, [PI / 2, 0, 0]); t.sil(.023, .016, .06, 0, .168, .18, 'silah', B, [PI / 2, 0, 0]); t.sil(.02, .02, .04, 0, .168, -.05, 'silah', B, [PI / 2, 0, 0]); for (const z of [.0, .12]) t.kutu(.03, .035, .016, 0, .145, z, 'silah', B); }
         else { t.kutu(.034, .012, .062, 0, .134, .06, 'silah', B); for (const s of [1, -1]) t.kutu(.004, .042, .034, s * .0185, .158, .07, 'silah', B); t.kutu(.041, .005, .036, 0, .181, .07, 'silah', B); t.kutu(.036, .038, .001, 0, .159, .086, 'cam', 0x7fb0a0); t.kutu(.008, .032, .008, 0, .143, .36, 'silah', B); t.kutu(.002, .012, .002, 0, .158, .36, 'duz', 0x111111); }
       }
-      SG[k] = [...t.m].map(([m, l]) => [m, O.birlestir(l)]);
+      /* askerlerin elindeki silah tek parça çizilir */ SG[k] = lod ? [['silah', O.birlestir([...t.m].flatMap(q => q[1]))]] : [...t.m].map(([m, l]) => [m, O.birlestir(l)]); if (!lod) SG[k].sr = [...sr.m].map(([m, l]) => [m, O.birlestir(l)]);
     }
-    const g = new THREE.Group(); SG[k].forEach(([m, geo]) => { const a = new THREE.Mesh(geo, O.M[m]); a.castShadow = m !== 'cam'; a.receiveShadow = !lod; g.add(a); });
+    const g = new THREE.Group(); SG[k].forEach(([m, geo]) => { const a = new THREE.Mesh(geo, O.M[m]); a.castShadow = m !== 'cam'; a.receiveShadow = !lod; g.add(a); }); if (SG[k].sr && SG[k].sr.length) { const q = g.userData.sarjor = new THREE.Group(); SG[k].sr.forEach(([m, geo]) => q.add(new THREE.Mesh(geo, O.M[m]))); g.add(q); }
     const tb = ad === 'tabanca'; g.userData = { kabza: new V3(-.012, .0, -.075), on: tb ? new V3(.03, -.01, -.05) : new V3(.055, -.005, .2), namlu: new V3(0, tb ? .055 : ad === 'ak' ? .076 : .09, tb ? .16 : .66) }; return g;
   };
 
@@ -111,7 +111,7 @@
     sandik(t, x, y, z, ry = 0, w = .9, h = .42, d = .5) { const e = t.taban; t.taban = mat4(x, y, z, 0, ry); t.kutu(w, h, d, 0, h / 2, 0, 'ahsap', 0x9aa06a); for (const a of [-.36, .36]) t.kutu(.07, h + .02, d + .03, a * w, h / 2, 0, 'ahsap', 0x7a8050); t.kutu(w + .02, .03, d + .02, 0, h - .06, 0, 'ahsap', 0x7a8050); t.kutu(.12, .012, .012, w / 2 + .012, h * .55, 0, 'metal', 0x333333, [0, PI / 2, 0]); t.taban = e; },
     kum(t, x, z) { t.kure(.8, x, 0, z, 'toprak', 0xffffff, [1.3, .5, 1], 18); },
   };
-  let cuvG; const CUV = () => { if (cuvG) return cuvG; const g = new THREE.SphereGeometry(.5, 10, 7), p = g.attributes.position; for (let i = 0; i < p.count; i++) { let x = p.getX(i) * 2, y = p.getY(i) * 2, z = p.getZ(i) * 2; const s = v => Math.sign(v) * Math.pow(abs(v), .55); p.setXYZ(i, s(x) * .275, s(y) * .1, s(z) * .16); } g.computeVertexNormals(); const u = g.attributes.uv; for (let i = 0; i < u.count; i++) u.setXY(i, u.getX(i) * 2.2, u.getY(i) * .9); return cuvG = g; };
+  let cuvG; const CUV = () => { if (cuvG) return cuvG; const g = new THREE.SphereGeometry(.5, ...[[8, 5], [9, 6], [10, 7]][O.ayar.kalite]), p = g.attributes.position; for (let i = 0; i < p.count; i++) { let x = p.getX(i) * 2, y = p.getY(i) * 2, z = p.getZ(i) * 2; const s = v => Math.sign(v) * Math.pow(abs(v), .55); p.setXYZ(i, s(x) * .275, s(y) * .1, s(z) * .16); } g.computeVertexNormals(); const u = g.attributes.uv; for (let i = 0; i < u.count; i++) u.setXY(i, u.getX(i) * 2.2, u.getY(i) * .9); return cuvG = g; };
 
   /* ---------- araçlar ---------- */
   O.kamyon = () => { const t = new Toplu(), Y = 0x565c3e, K = 0x2a2c22, tk = (x, z) => { t.ekle(new THREE.TorusGeometry(.4, .15, 10, 24), 'polimer', mat4(x, .55, z, 0, PI / 2), 0x1c1b19); t.sil(.3, .3, .24, x, .55, z, 'boya', Y, [0, 0, PI / 2], 18); t.sil(.1, .1, .3, x, .55, z, 'metal', 0x444444, [0, 0, PI / 2], 10); for (let i = 0; i < 24; i++) { const a = i / 24 * PI * 2; t.kutu(.27, .035, .05, x, .55 + sin(a) * .54, z + cos(a) * .54, 'polimer', 0x151412, [-a, 0, 0]); } };
