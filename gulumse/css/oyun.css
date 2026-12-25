@@ -47,3 +47,6 @@ input[type=range]{flex:1;accent-color:var(--m);height:32px;margin:0}.secenek{dis
 #yatay{position:fixed;inset:auto 16px 20px;z-index:9;display:none;background:#1c2a30;border-radius:14px;padding:14px;gap:10px;justify-content:space-between;align-items:center}body.dik.dk:not(.yatayKapali) #yatay{display:flex}
 @media(max-width:640px){.sat{grid-template-columns:minmax(0,1fr)}.sat .deg{justify-content:flex-start}#menu{background:linear-gradient(0deg,#070b0ef5 30%,#070b0e66)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+/* yatay-ust: oyunda uyari dugmeleri ortmesin */
+#dokun:not([hidden])~#yatay{bottom:min(38vh,320px)}
