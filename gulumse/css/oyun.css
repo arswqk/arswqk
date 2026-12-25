@@ -50,3 +50,5 @@ input[type=range]{flex:1;accent-color:var(--m);height:32px;margin:0}.secenek{dis
 
 /* yatay-ust: oyunda uyari dugmeleri ortmesin */
 #dokun:not([hidden])~#yatay{bottom:min(38vh,320px)}
+body.dik.dk #altyazi{bottom:min(29vh,250px)}
+body.dik.dk #yatay{z-index:12}
