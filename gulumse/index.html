@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Gülümse</title>
+<meta name="claude:search" content="Terk edilmiş bir alışveriş merkezi ve akvaryumda geçen, tarayıcıda oynanan 3B birinci şahıs korku oyunu. Oyuncu vantuzlu bir kolla bulmaca çözer, gülen maskotlardan saklanır ve hepsini yöneten maskeli yapay zekâdan kaçar. Telefonda ve bilgisayarda çalışır. Maskot korkusu, kaçış ve bulmaca oyunu.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0b0f12">
+<link rel="stylesheet" href="css/oyun.css">
+<script type="importmap">{"imports":{"three":"./js/vendor/three.module.js"}}</script>
+</head>
+<body class="yukleniyor">
+<canvas id="tuval" aria-label="Oyun görüntüsü"></canvas>
+<div id="perdeCss"></div><div id="maskeCss"></div>
+
+<div id="hud" hidden>
+  <div id="nisan"></div>
+  <div id="etiket"><kbd id="etiketTus"></kbd><span id="etiketAd"></span></div><div id="halkaK"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17"/><circle id="halka" cx="20" cy="20" r="17" pathLength="100"/></svg></div>
+  <div id="hedef"><b id="hedefAd"></b><span id="hedefAlt"></span></div>
+  <div id="gulucukler" aria-label="Gülücükler"></div>
+  <div id="cubuk"><i id="guc"></i></div><div id="maskeC"><i id="maskeI"></i></div>
+  <div id="kart" role="status"><h3 id="kartAd"></h3><p id="kartM"></p></div>
+  <div id="ok"><svg viewBox="0 0 24 24"><path d="M12 2 21 20 12 15.5 3 20Z"/></svg><span id="okU"></span></div>
+  <div id="sayac"></div><div id="gurultu"><span>Gürültü</span><i><b id="gurI"></b></i></div>
+  <div id="kayit">Kaydedildi</div><div id="fps"></div>
+</div>
+<div id="altyazi" aria-live="polite"><b></b><span></span></div>
+
+<div id="dokun" hidden>
+  <div id="joy"><i id="joyT"></i></div>
+  <button id="dDur" aria-label="Duraklat"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+  <button id="dIpucu" aria-label="İpucu"><svg viewBox="0 0 24 24"><path d="M8.5 9a3.5 3.5 0 1 1 5 3.2c-1 .5-1.5 1.1-1.5 2.3M12 18.2v.1"/></svg></button>
+  <button id="dEl" aria-label="Al, kullan, kol at"><svg viewBox="0 0 24 24"><path d="M7 12V6.500a1.500 1.500 0 0 1 3 0V11V4.500a1.500 1.500 0 0 1 3 0V11V5.500a1.500 1.500 0 0 1 3 0V12V8.500a1.500 1.500 0 0 1 3 0V15a6 6 0 0 1-6 6h-1.500a6 6 0 0 1-4.800-2.400L4 14.200a1.500 1.500 0 0 1 2.300-1.900L7 13"/></svg></button>
+  <button id="dKos" aria-label="Koş"><svg viewBox="0 0 24 24"><path d="m5 6 6 6-6 6M12 6l6 6-6 6"/></svg></button>
+  <button id="dEgil" aria-label="Eğil"><svg viewBox="0 0 24 24"><path d="M12 4v11M6.500 10 12 15.500 17.500 10M5 20h14"/></svg></button>
+  <button id="dFener" aria-label="Fener"><svg viewBox="0 0 24 24"><path d="M7 3h10l-2.500 6v11a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V9ZM12 12v3"/></svg></button>
+  <button id="dMaske" aria-label="Maske"><svg viewBox="0 0 24 24"><path d="M12 3c4.500 0 7.500 1.500 7.500 6 0 6-3.500 12-7.500 12S4.500 15 4.500 9C4.500 4.500 7.500 3 12 3ZM8.500 9.500h.1M15.400 9.500h.1M8 13.500c1.200 2.800 6.800 2.800 8 0"/></svg></button>
+</div>
+
+<section id="tuslar" class="pano" hidden><div class="kutu"><h2 id="tusAd">Kapı şifresi</h2><div id="tusSim"></div><output id="tusE"></output><div id="tusT"></div><button class="ikinci" id="tusK">Kapat</button></div></section>
+<section id="kasaP" class="pano" hidden><div class="kutu"><h2>Yüz kasası</h2><canvas id="kasaY" width="420" height="420"></canvas><div id="kasaD"></div><button id="kasaA">Kolu çevir</button><button class="ikinci" id="kasaK">Kapat</button></div></section>
+
+<section id="menu" class="ekran" hidden>
+  <div class="sol"><h1>Gülümse</h1><p class="alt">Mercan AVM ve Akvaryum altı yıldır kapalı. İçeride biri hâlâ gülüyor.</p>
+  <nav><button id="mDevam">Devam et</button><button id="mYeni">Yeni oyun</button><button id="mBolum">Bölüm seç</button><button id="mAyar">Ayarlar</button><button id="mNasil">Nasıl oynanır</button></nav></div>
+  <p class="dip">Kulaklıkla oynaman önerilir. Ani korkutma, kan ve yanıp sönen ışık içerir; Ayarlar'dan azaltabilirsin.</p>
+</section>
+<section id="duraklat" class="ekran" hidden><div class="sol"><h2>Duraklatıldı</h2><p class="alt" id="durHedef"></p><nav><button id="pDevam">Devam et</button><button id="pSon">Son kayıttan başla</button><button id="pAyar">Ayarlar</button><button id="pNasil">Nasıl oynanır</button><button id="pMenu">Ana menü</button></nav></div></section>
+<section id="ayarlar" class="ekran genis" hidden><div class="cerceve"><header><h2>Ayarlar</h2><button class="ikinci" id="aKapat">Kapat</button></header><div id="aSekme" role="tablist"></div><div id="aIc"></div><footer><button class="ikinci" id="aSifir">Varsayılana dön</button><small id="aNot"></small></footer></div></section>
+<section id="nasil" class="ekran genis" hidden><div class="cerceve"><header><h2>Nasıl oynanır</h2><button class="ikinci" id="nKapat">Kapat</button></header><div class="kay" id="nIc"></div></div></section>
+<section id="bolumler" class="ekran genis" hidden><div class="cerceve"><header><h2>Bölüm seç</h2><button class="ikinci" id="bKapat">Kapat</button></header><p class="kucuk">Ulaştığın kayıt noktalarından yeniden başlayabilirsin.</p><div class="kay" id="bIc"></div></div></section>
+<section id="uyari" class="ekran orta" hidden><div><h2>Başlamadan önce</h2><p>Bu oyun korku içerir: ani sesler, kovalamaca, çizgi kan ve yanıp sönen ışıklar. Işığa duyarlı epilepsin varsa “Yanıp sönen ışık” ayarını kapat.</p><div class="secim"><button id="uTam">Olduğu gibi başla</button><button class="ikinci" id="uHafif">Daha yumuşak başla</button></div><p class="kucuk">Yumuşak seçenek kanı, ani korkutmaları ve yanıp sönmeyi kapatır, zorluğu düşürür.</p></div></section>
+<section id="olum" class="ekran orta" hidden><div><h2 id="olumAd">Gülümsedin</h2><p id="olumM"></p><button id="oTekrar">Son kayıttan dene</button><button class="ikinci" id="oMenu">Ana menü</button></div></section>
+<section id="son" class="ekran orta" hidden><div><h2 id="sonAd"></h2><p id="sonM"></p><dl id="sonL"></dl><button id="sTekrar">Diğer sonu gör</button><button class="ikinci" id="sMenu">Ana menü</button></div></section>
+<section id="yukle" class="ekran orta"><div><h1>Gülümse</h1><div class="yol"><i id="yukI"></i></div><p id="yukM">Işıklar kontrol ediliyor</p></div></section>
+<div id="yatay"><p>Telefonu yan çevirirsen daha rahat görürsün.</p><button id="yatayK">Böyle devam et</button></div>
+<script type="module" src="js/ana.js"></script>
+</body>
+</html>
