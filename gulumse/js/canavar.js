@@ -21,9 +21,11 @@ export class Yaratik {
   sil() { this.g.removeFromParent(); isikli.delete(this.g); this.m.dispose(); this.yok = true; }
 }
 // ---- GIDIK
+let yayG = null; const yayGeo = () => { if (yayG) return yayG; const y = new THREE.Curve(); y.getPoint = (t, o = new THREE.Vector3()) => { const a = t * Math.PI * 2 * 8; return o.set(Math.cos(a) * .062, t, Math.sin(a) * .062); }; yayG = [new THREE.TubeGeometry(y, 128, .013, 5), new THREE.CylinderGeometry(.036, .044, 1, 9, 1, true).translate(0, .5, 0)]; return yayG; };
 export class Gidik extends Yaratik {
-  constructor(evre = 1, o = {}) { super('gidik', o); this.poz = 'heykel'; this.bakY = 0; this.bakX = 0; this.evreKur(evre, true); this.durum = 'pasif'; this.sayac = 0; this.supheli = 0; this.son = V3(); this.alanT = 0; this.adimF = 0; this.fark = 0; this.uz = 0; this.agiz = 0; }
-  evreKur(e, hemen) { this.evre = e; this.hK = [0, .15, .55, 1][e]; this.hEm = [1, 1, 2.4, 4.2][e]; this.hP = [0, .001, 1, 1.35][e]; this.hB = [0, 0, .10, .55][e]; this.hKol = [1, 1, 1.12, 1.5][e]; if (hemen) { this.U.uKan.value = this.hK; this.U.uEm.value = this.hEm; this._p = this.hP; this._b = this.hB; this._kol = this.hKol; } this.U.uEmR.value.set(e > 1 ? 0xff5a30 : 0xffffff); }
+  constructor(evre = 1, o = {}) { super('gidik', o); this.poz = 'heykel'; this.bakY = 0; this.bakX = 0; this.evreKur(evre, true); this.durum = 'pasif'; this.sayac = 0; this.supheli = 0; this.son = V3(); this.alanT = 0; this.adimF = 0; this.fark = 0; this.uz = 0; this.agiz = 0; this.yay = new THREE.Group(); [[0xc8bca8, .38, .15], [0x7a1414, .35, 0]].forEach(([c, r, m], i) => { const q = new THREE.Mesh(yayGeo()[i], yama(new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: m }), 'n', this.U)); q.castShadow = true; q.frustumCulled = false; this.yay.add(q); }); this.yay.visible = false; this.g.add(this.yay); }
+  yayla() { const y = this.yay; y.visible = this._b > .04; if (!y.visible) return; this.g.updateMatrixWorld(); this.g.worldToLocal(this.k.boyun2.parent.getWorldPosition(v1)); this.g.worldToLocal(this.k.kafa.getWorldPosition(v2)); v2.y += .05; y.position.copy(v1); v3.copy(v2).sub(v1); const u = v3.length(); y.scale.set(1, u, 1); y.quaternion.setFromUnitVectors(v1.set(0, 1, 0), v3.divideScalar(u || 1)); }
+  evreKur(e, hemen) { this.evre = e; this.hK = [0, .15, .55, 1][e]; this.hEm = [1, 1, 2.4, 4.2][e]; this.hP = [0, .001, 1, 1.35][e]; this.hB = [0, 0, .10, .46][e]; this.hKol = [1, 1, 1.12, 1.5][e]; if (hemen) { this.U.uKan.value = this.hK; this.U.uEm.value = this.hEm; this._p = this.hP; this._b = this.hB; this._kol = this.hKol; } this.U.uEmR.value.set(e > 1 ? 0xff5a30 : 0xffffff); }
   canlandir(dt, hedef) { // hedef: bakilacak nokta
     const h = this.hz, k = this.k, e = this.evre, t = zaman.t, kos = yum(2.2, 4, h), yr = yum(.05, .9, h); this.U.uKan.value = ayar.kan ? yak(this.U.uKan.value, this.hK, .6, dt) : 0; this.U.uEm.value = yak(this.U.uEm.value, this.hEm, 1, dt); this._p = yak(this._p, this.hP, 1.2, dt); this._b = yak(this._b, this.hB + this.uz, 5, dt); this._kol = yak(this._kol, this.hKol, 1, dt);
     for (const s of ['L', 'R']) { k['pence' + s].scale.setScalar(Math.max(.001, this._p)); k['dirsek' + s].position.copy(this.b0['dirsek' + s]).multiplyScalar(this._kol); k['el' + s].position.copy(this.b0['el' + s]).multiplyScalar(this._kol); }
@@ -34,16 +36,17 @@ export class Gidik extends Yaratik {
     let om = { L: [0, 0, -46, 0], R: [0, 0, 46, 0] }, belx = eg * .4, gx = eg * .6, kz = this.egik ?? 0, ag = this.agiz;
     for (const [y, i] of [['L', 1], ['R', -1]]) {
       const ss = s * i, cc = c * i; this.don('kalca' + y, -ss * A - kos * 14, 0, 0, 16, dt); this.don('diz' + y, Math.max(0, cc) * A * 1.35 + 4 + kos * 16 + (this.comel || 0) * 70, 0, 0, 16, dt); this.don('ayak' + y, ss * A * .35 - Math.max(0, cc) * 10, 0, 0, 16, dt);
-      let ox = ss * A * .8, oy = 0, oz = -(52 - kos * 6) * i, dy = -(18 + e * 10) * i;
-      if (this.poz === 'salla' && y === 'R') { ox = -10; oz = 58 * i * -1 * -1; dy = (-35 + Math.sin(t * 5) * 26) * i * -1; } // el sallama
+      let ox = ss * A * .8, oy = 0, oz = -(52 - kos * 6) * i, dy = -(18 + e * 10) * i, dz = 0;
+      if (this.poz === 'salla' && y === 'R') { ox = -8; oz = 66 * i * -1 * -1; dy = 0; dz = (62 + Math.sin(t * 5.5) * 26) * i * -1; } // el sallama
       if (this.poz === 'heykel') { ox = 0; oz = -30 * i; dy = -20 * i; }
       if (kos > .3 || this.poz === 'uzan') { const w = Math.max(kos, this.poz === 'uzan' ? 1 : 0), dl = i > 0 ? s : -s; ox = kar(ox, -72 + dl * 22, w); oz = kar(oz, -44 * i, w); dy = kar(dy, (-26 + dl * 12) * i, w); }
       if (this.poz === 'say') { ox = -128; oz = -50 * i; dy = -78 * i; } if (this.poz === 'dik') { ox = -4; oz = -56 * i; dy = -10 * i; }
-      om[y] = [ox, oy, oz, dy]; this.don('omuz' + y, ox + seg * i, oy, oz, 11, dt); this.don('dirsek' + y, 0, dy, 0, 11, dt); this.don('el' + y, Math.sin(t * 2 + i) * 4, 0, -8 * i, 8, dt); this.don('parmak' + y, 0, (this.poz === 'uzan' || kos > .3 ? 6 : -22) * i, 0, 8, dt); this.don('goz' + y, kis(this.bakX * .4, -14, 14), kis(this.bakY * .4, -16, 16), 0, 14, dt);
+      om[y] = [ox, oy, oz, dy]; this.don('omuz' + y, ox + seg * i, oy, oz, 11, dt); this.don('dirsek' + y, 0, dy, dz, 11, dt); this.don('el' + y, Math.sin(t * 2 + i) * 4, 0, -8 * i, 8, dt); this.don('parmak' + y, 0, (this.poz === 'uzan' || kos > .3 ? 6 : -22) * i, 0, 8, dt); this.don('goz' + y, kis(this.bakX * .4, -14, 14), kis(this.bakY * .4, -16, 16), 0, 14, dt);
     }
     this.kay('kok', 0, Math.abs(c) * .05 * yr - kos * .06 - (this.comel || 0) * .32 + (h < .05 ? Math.sin(t * 1.3) * .008 : 0), 0, 14, dt); this.don('bel', belx, s * 5 * yr, c * 3 * yr, 10, dt); this.don('gogus', gx + Math.sin(t * 1.3) * 1.2, -s * 7 * yr + this.bakY * .12, 0, 10, dt); const ky = this.bakY * .88 / 3, kx = (this.bakX - belx - gx) / 3; this.don('boyun', kx, ky, kz * .3, 9, dt); this.don('boyun2', kx, ky, kz * .3 + seg, 9, dt); this.don('kafa', kx + seg, ky, kz * .5 + Math.sin(t * .7) * 3 + seg * 1.6, 9, dt);
     const ac = Math.max(ag, (e - 1) * .16 + kos * .34) + (e > 1 ? Math.max(0, Math.sin(t * 9)) * .04 : 0); this.don('cene', ac * 46, 0, 0, 14, dt); this.don('dil', ac * 14, Math.sin(t * 3) * 9 * ac, 0, 8, dt); this.don('sapka', 0, 0, Math.sin(t * 2.1 + s) * 3, 6, dt);
     this.g.rotation.y = this.yon; const u = Math.floor(f / Math.PI); if (u !== this.adimF && h > .2) { this.adimF = u; this.adimSes?.(this); }
+    this.yayla();
   }
   git(hx, hz, hiz, dt) { // yol alani ile ilerle
     this.alanT -= dt; const a = F.ag; if (!a) return 1e9; if (this.alanT <= 0 || !this.alan || Math.hypot(hx - this.ax, hz - this.az) > 3 || this.surum !== a.surum) { this.alan = a.alan(hx, hz); this.ax = hx; this.az = hz; this.alanT = .35; this.surum = a.surum; }

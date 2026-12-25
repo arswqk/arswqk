@@ -4,7 +4,7 @@ let C = null, K = {}, yanki, liste = [], rep = {}; const tam = {}, bek = {}, don
 const v = k => (ayar[k] / 100) ** 1.5;
 export function sesKur() {
   if (C) { C.resume?.().catch(() => { }); return; } const A = window.AudioContext || window.webkitAudioContext; if (!A) return; try { C = new A(dokunmatik ? { sampleRate: 32000 } : {}); } catch { try { C = new A(); } catch { return; } }
-  const g = (h) => { const q = C.createGain(); q.connect(h); return q; }, kom = C.createDynamicsCompressor(); kom.threshold.value = -14; kom.ratio.value = 5; kom.connect(C.destination); K.ana = g(kom); K.muzik = g(K.ana); K.efekt = g(K.ana); K.konusma = g(K.ana); K.alcak = C.createBiquadFilter(); K.alcak.type = 'lowpass'; K.alcak.frequency.value = 20000; K.alcak.connect(K.efekt); K.kis = g(K.muzik);
+  const g = (h) => { const q = C.createGain(); q.connect(h); return q; }, kom = C.createDynamicsCompressor(); kom.threshold.value = -14; kom.ratio.value = 5; kom.connect(C.destination); K.ana = g(kom); K.muzik = g(K.ana); K.efekt = g(K.ana); K.konusma = g(K.ana); K.alcak = C.createBiquadFilter(); K.alcak.type = 'lowpass'; K.alcak.frequency.value = Math.min(20000, C.sampleRate * .49); K.alcak.connect(K.efekt); K.kis = g(K.muzik);
   const n = C.sampleRate * 2.4 | 0, b = C.createBuffer(2, n, C.sampleRate); for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); let y = 0; for (let i = 0; i < n; i++) { const t = i / C.sampleRate; y += ((Math.random() * 2 - 1) - y) * (.5 - t * .16); d[i] = y * Math.exp(-t * 2.6) * (t < .012 ? .2 : 1); } } yanki = C.createConvolver(); yanki.buffer = b; const yg = K.yg = C.createGain(); yg.gain.value = .5; yanki.connect(yg); yg.connect(K.efekt); ses_(); S.hazir = true; C.resume?.().catch(() => { });
 }
 function ses_() { if (!C) return; const t = C.currentTime; K.ana.gain.setTargetAtTime(v('ana'), t, .05); K.muzik.gain.setTargetAtTime(v('muzik') * .75, t, .05); K.efekt.gain.setTargetAtTime(v('efekt'), t, .05); K.konusma.gain.setTargetAtTime(v('konusma') * 1.15, t, .05); }
@@ -39,6 +39,6 @@ function siradaki() {
   if (C) { K.kis.gain.setTargetAtTime(.38, C.currentTime, .2); fetch(`ses/${k.id}.mp3`).then(r => r.arrayBuffer()).then(cozum).then(b => { if (suan !== k) return; k.s = C.createBufferSource(); k.s.buffer = b; const q = C.createGain(); q.gain.value = k.g; k.s.connect(q); if (k.p) { const w = panK(k.p); w.refDistance = 5; q.connect(w); w.connect(K.konusma); } else q.connect(K.konusma); k.s.start(); k.son = zaman.t + R.s + .25; }).catch(() => { }); }
 }
 export const sesAdim = () => { if (suan && zaman.t >= suan.son) suan.bit(); };
-export const bogul = (f = 20000) => { if (C) K.alcak.frequency.setTargetAtTime(f, C.currentTime, .15); };
+export const bogul = (f = 20000) => { if (C) K.alcak.frequency.setTargetAtTime(Math.min(f, C.sampleRate * .49), C.currentTime, .15); };
 export const yankiAyar = g => { if (C) K.yg.gain.setTargetAtTime(g, C.currentTime, .4); };
 export const uyut = u => { if (C) (u ? C.suspend() : C.resume())?.catch?.(() => { }); };

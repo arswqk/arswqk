@@ -306,6 +306,7 @@ def glb(yol,V,NR,uv,F,J=None,W=None,K=()):
         acc.append(d); return len(acc)-1
     n8=np.zeros((len(V),4),np.int8);n8[:,:3]=np.round(NR*127); at=dict(POSITION=ek(V.astype(np.float32),5126,'VEC3',mm=True),NORMAL=ek(n8,5120,'VEC3',norm=True),TEXCOORD_0=ek(np.round(np.clip(uv,0,1)*65535).astype(np.uint16),5123,'VEC2',norm=True))
     if J is not None:
+        if J.shape[1]<4: e=np.zeros((len(J),4-J.shape[1])); J=np.hstack([J,e]); W=np.hstack([W,e])   # glTF dort kemik ister
         w=np.round(W*255).astype(np.int32); w[:,0]+=255-w.sum(1); at['JOINTS_0']=ek(J.astype(np.uint8),5121,'VEC4');at['WEIGHTS_0']=ek(w.astype(np.uint8),5121,'VEC4',norm=True)
     ix=ek(F.astype(np.uint32 if len(V)>65535 else np.uint16).ravel(),5125 if len(V)>65535 else 5123,'SCALAR',34963)
     g=dict(asset=dict(version='2.0'),extensionsUsed=['KHR_mesh_quantization'],extensionsRequired=['KHR_mesh_quantization'],meshes=[dict(primitives=[dict(attributes=at,indices=ix)])],nodes=[dict(mesh=0,name='govde')],scenes=[dict(nodes=[0])],scene=0)
