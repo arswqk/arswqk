@@ -9,7 +9,10 @@
 @font-face{font-family:Pastel;src:url(../yazi/pangolin-latin-400-normal.woff2)}
 @font-face{font-family:Pastel;src:url(../yazi/pangolin-latin-ext-400-normal.woff2);unicode-range:U+0100-02FF,U+1E00-1EFF}
 @font-face{font-family:Pastel;src:url(../yazi/pangolin-cyrillic-400-normal.woff2);unicode-range:U+0400-04FF}
-@font-face{font-family:KitapRu;src:url(../yazi/nunito-cyrillic-800-normal.woff2);unicode-range:U+0400-04FF}
+@font-face{font-family:KitapRu;font-weight:300 600;src:url(../yazi/nunito-cyrillic-500-normal.woff2);unicode-range:U+0400-04FF}
+@font-face{font-family:KitapRu;font-weight:700 900;src:url(../yazi/nunito-cyrillic-800-normal.woff2);unicode-range:U+0400-04FF}
+@font-face{font-family:KitapAr;font-weight:300 600;src:url(../yazi/baloo-bhaijaan-2-arabic-500-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFC,U+200C-200F}
+@font-face{font-family:KitapAr;font-weight:700 900;src:url(../yazi/baloo-bhaijaan-2-arabic-800-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFC,U+200C-200F}
 @font-face{font-family:Islak;src:url(../yazi/rubik-wet-paint-latin-400-normal.woff2)}
 @font-face{font-family:Islak;src:url(../yazi/rubik-wet-paint-latin-ext-400-normal.woff2);unicode-range:U+0100-02FF,U+1E00-1EFF}
 :root{color-scheme:dark;--k:#0a0c12;--y:#f6ead2;--s:#b7ae9c;--m:#ff5a4c;--t:#5cd0c4;--c:#efbe52;--d:1;--a:1;--ek:Figtree;--sl:max(16px,env(safe-area-inset-left,0px));--sr:max(16px,env(safe-area-inset-right,0px));--st:max(12px,env(safe-area-inset-top,0px));--sb:max(12px,env(safe-area-inset-bottom,0px))}

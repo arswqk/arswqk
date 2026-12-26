@@ -63,7 +63,7 @@ export function dosyaAc(H, dinle, kap) { const ciz = () => {
   if (!L.length) L = [kr(t('ds.bos'), t('ds.bosAlt'), true)]; $('dosyaIc').replaceChildren(...L); $('dosyaIc').scrollTop = 0;
 }; pano('', [], { id: 'dosya', kap }); ciz(); S.cal('kagit', { y: 0, v: .6 }); }
 // ---- ayarlar
-const YZ = v => '%' + v, ks = (k, n) => () => Array.from({ length: n }, (_, i) => t(`ay.${k}.${i}`));
+const YZ = v => dil.kod === 'tr' ? '%' + v : v + '%', ks = (k, n) => () => Array.from({ length: n }, (_, i) => t(`ay.${k}.${i}`));
 const AY = {
   grafik: [['kalite', KALITE.map((_, i) => 'k' + i)], ['olcek', 50, 100, 5, YZ], ['otoOlcek'], ['golge', ks('golge', 4)], ['fps', () => [t('ay.yok'), '30', '60'], [0, 30, 60]], ['fov', 60, 100, 1, v => v + '°'], ['parlak', 60, 180, 5, YZ], ['isilti'], ['toz'], ['kum'], ['sapma'], ['fpsGoster']],
   ses: [['ana', 0, 100, 5, YZ], ['muzik', 0, 100, 5, YZ], ['efekt', 0, 100, 5, YZ], ['konusma', 0, 100, 5, YZ], ['altyazi'], ['altyaziBoy', 80, 160, 10, YZ]],

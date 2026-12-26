@@ -1,6 +1,6 @@
 // Dil sistemi: arayuz, altyazi ve duvardaki butun yazilar tek sozlukten gelir. Oyuncu kendi cevirisini de yukleyebilir.
 import { depo, kalite } from './cekirdek.js';
-export const DILLER = { tr: 'Türkçe', en: 'English', es: 'Español', pt: 'Português', fr: 'Français', de: 'Deutsch', it: 'Italiano', pl: 'Polski', ru: 'Русский', id: 'Bahasa Indonesia', ar: 'العربية', ja: '日本語', ko: '한국어', zh: '简体中文' };
+export const DILLER = { tr: 'Türkçe', en: 'English', es: 'Español', pt: 'Português', fr: 'Français', de: 'Deutsch', ru: 'Русский', ar: 'العربية' };
 const SAG = /^(ar|fa|he|iw|ur|ps|yi|dv|ckb|sd|ug)\b/, din = [];
 let S = {}, Y = {};                                                    // secili dil, yedek (Ingilizce)
 export const dil = { kod: 'tr', ses: 'tr', sag: false, ozel: false };
@@ -27,10 +27,10 @@ export async function kendiCevir(kod, ad, ilerle) {
   for (const k of K) { const im = []; const g = Y[k].replace(/\[[^\]]+\]|\{[^}]+\}/g, m => { im.push(m); return `⟦${im.length - 1}⟧`; }); try { T[k] = (await c.translate(g)).replace(/⟦\s*(\d+)\s*⟧/g, (m, n) => im[n] ?? ''); if (im.some(q => !T[k].includes(q))) T[k] = Y[k]; } catch { T[k] = Y[k]; } if (++i % 8 === 0) ilerle(.3 + .7 * i / K.length); }
   depo.koy('ozelDil', { ad, kod, ses: 'en', s: T });
 }
-export const DUNYA_DIL = 'af sq am hy az eu be bn bs bg ca hr cs da nl et fi gl ka el gu he hi hu is ga kk km kn ky lo lt lv mk ms ml mr mn ne no fa pa ro sr si sk sl so sw sv ta te th uk ur uz vi zu'.split(' ');
+export const DUNYA_DIL = 'af sq am hy az eu be bn bs bg ca zh hr cs da nl et fi gl ka el gu he hi hu is id ga it ja kk km kn ko ky lo lt lv mk ms ml mr mn ne no fa pl pa ro sr si sk sl so sw sv ta te th uk ur uz vi zu'.split(' ');
 export const dilAd = k => { try { return new Intl.DisplayNames([k], { type: 'language' }).of(k); } catch { return k; } };
 // ---- yazi tipleri
-const BASLIK = { ja: 'KitapJa', ko: 'KitapKo', zh: 'KitapZh', ar: 'KitapAr', ru: 'KitapRu' };
+const BASLIK = { ar: 'KitapAr', ru: 'KitapRu' };
 const ek = () => BASLIK[dil.kod] ? BASLIK[dil.kod] + ',' : '';
 export const FONT = { el: () => `${ek()}Pastel,Grandstander,"Comic Sans MS","Chalkboard SE",cursive`, kan: () => `Islak,${ek()}Impact,"Arial Black",sans-serif`, baslik: () => `Grandstander,${ek()}"Arial Black",system-ui,sans-serif`, duz: () => `Figtree,${ek()}system-ui,sans-serif`, neon: () => `Grandstander,${ek()}"Arial Black",system-ui,sans-serif` };
 const AG = { el: 400, kan: 400, baslik: 800, duz: 600, neon: 800 };
