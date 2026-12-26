@@ -28,13 +28,11 @@ ui.gurultu ¦ Lärm
 ui.kayit ¦ Gespeichert
 ui.kayitNo ¦ Kostüm {n}
 ui.ipucu ¦ Tipp
-ui.ipucuAl ¦ Dreh ein paar für mich
 ui.iz ¦ Folge den leuchtenden Fußspuren am Boden.
 ui.canTam ¦ Du bist schon völlig gesund
 ui.kazandin ¦ Gewonnen: {e}
 ui.sifre ¦ Vierstelliger Code
 ui.oku ¦ Lesen
-ui.dinle ¦ Anhören
 ui.fps ¦ fps
 ui.duraklat ¦ Pause
 ui.egil ¦ Ducken
@@ -100,14 +98,6 @@ ay.zorluk ¦ Schwierigkeit
 ay.zorluk.0 ¦ Sanft
 ay.zorluk.1 ¦ Normal
 ay.zorluk.2 ¦ Albtraum
-ay.ipucu ¦ Wartezeit für Tipps
-ay.ipucu.a ¦ Wie lange du festhängen darfst, bis die Lösung erscheint.
-ay.ipucu.0 ¦ Aus
-ay.ipucu.1 ¦ 30 s
-ay.ipucu.2 ¦ 1 min
-ay.ipucu.3 ¦ 2 min
-ay.ok ¦ Fußspuren
-ay.ok.a ¦ Zeigt den Weg, wenn du nach dem Tipp noch festhängst.
 ay.nisan ¦ Zielpunkt
 ay.kan ¦ Blut
 ay.ani ¦ Schreckmomente
@@ -134,7 +124,7 @@ ds.bos ¦ Noch nichts hier
 ds.bosAlt ¦ Sieh auf Tischen, Regalen und Böden nach.
 ds.kayipAni ¦ Eine Spieluhr fehlt.
 na.pc ¦ Tastatur und Maus
-na.pc.m ¦ [W] [A] [S] [D] gehen, [Shift] rennen, [C] ducken\n[E] benutzen, [Linksklick] Tentakelarm abschießen\n[F] Licht, [Q] Maske, [1] [2] [3] [4] Gegenstände\n[H] Tipp, [Tab] Akte, [Esc] Pause
+na.pc.m ¦ [W] [A] [S] [D] gehen, [Shift] rennen, [C] ducken\n[E] benutzen, [Linksklick] Tentakelarm abschießen\n[F] Licht, [Q] Maske, [1] [2] [3] [4] Gegenstände\n[Tab] Akte, [Esc] Pause
 na.tel ¦ Handy
 na.tel.m ¦ Linker Daumen geht, rechte Seite schaut.\nSieh etwas Leuchtendes an und drücke den Knopf, der erscheint.\nBei manchem musst du den Knopf gedrückt halten.
 na.kol ¦ INKYS Arm
@@ -146,7 +136,7 @@ na.maske.m ¦ Mit ihr erscheinen verborgene Zeichnungen und die Monster erkennen
 na.esya ¦ Gegenstände
 na.esya.m ¦ Limo gibt Atem, Verbände heilen, Aufziehspielzeug lockt mit Lärm, der Blitz betäubt.
 na.ipucu ¦ Wenn du festhängst
-na.ipucu.m ¦ Nach einer Minute ohne Fortschritt steht die Lösung da. Nach einer weiteren erscheinen Fußspuren.
+na.ipucu.m ¦ Nach 40 Sekunden ohne Fortschritt steht die Lösung da, und am Boden erscheinen leuchtende Fußspuren.
 tus.sol ¦ Linksklick
 n.harrow ¦ HARROWQUIN
 n.brine ¦ BRINEMAW
@@ -476,7 +466,7 @@ g.sigortaTak.a ¦ Die leere Fassung blinkt
 g.sigortaTak.i ¦ Geh zur leeren Fassung an der Schaltwand und setz die Sicherung ein.
 g.kablo ¦ Verbinde die Kabel
 g.kablo.a ¦ Jede Lampe muss lächeln
-g.kablo.i ¦ Dreh die Kacheln, bis die Mitte mit jeder Lampe verbunden ist. Ist es zu schwer, dreht der Tippknopf ein paar für dich.
+g.kablo.i ¦ Dreh die Kacheln, bis die Mitte mit jeder Lampe verbunden ist. Kommst du nicht weiter, dreht die Tafel ein paar selbst.
 g.salter ¦ Leg den Hauptschalter um
 g.salter.a ¦ Der Hebel neben der Schaltwand
 g.salter.i ¦ Zieh den großen Hebel am Ende der Schaltwand.
@@ -775,3 +765,67 @@ kt.kutuC ¦ Wenn alle drei spielen, öffnet der Wal sein Maul. Aufziehen ist lau
 kt.yerde ¦ Du kannst kriechen. Hält jemand neben dir den Knopf, kommst du hoch.
 kt.yerdeTek ¦ Du bist allein. Einmal kommst du selbst wieder hoch. Halte durch.
 kt.izle ¦ Du siehst den anderen zu. Tippe oder drück [E] zum Wechseln.
+ks.k0 ¦ 0. Der Werbespot
+r.v0a ¦ Ist zu Hause jemand traurig? Dann ruft HARROWQUIN!
+r.v0b ¦ Er umarmt, er lacht, er spielt Verstecken. Sogar sein Hals wird lang, denn er will euch überall finden!
+r.v0c ¦ Keine Batterien nötig. Kein Reißverschluss. Bitte fragt nicht, was drin ist.
+r.v0d ¦ Hier ist Felix. Ich bin noch hier drin. Bitte, jemand muss den Reißverschluss finden.
+r.v1a ¦ Spielzeug, Shows und ein riesiges Aquarium. Alles unter einem Dach!
+r.v1b ¦ Hier soll kein Kind weinen. Wenn eines traurig wird, kommt sofort ein Maskottchen.
+r.v1c ¦ Merrowmere. Einmal drin, wollt ihr nie wieder weg.
+r.v2a ¦ Aufnahme zwölf. Doktor Sabine Corvin. Mirthling-Chor, Stimmprobe.
+r.v2b ¦ Lachst du noch einmal, Ines? Die Maschine hört dir zu.
+r.v2c ¦ Aber ich will nicht mehr lachen.
+r.v2d ¦ Schon gut. Das haben wir auch aufgenommen.
+r.v3a ¦ Nachtschicht. Fünf vor drei. Neun Schaufensterpuppen im Laden.
+r.v3b ¦ Ich hab noch mal gezählt. Acht.
+r.v3c ¦ Die neunte steht vor meiner Tür. In ihrem Gesicht sehe ich mich selbst.
+r.v4a ¦ Papa, leg die Kamera weg und schau dir den Kuchen an!
+r.v4b ¦ Ich bring meinem Wal auch ein Stück. Vor dem Schlafen hat er immer Hunger.
+r.v5a ¦ Hallo, Ambrose. Dein Gesicht ist nass. Das kann ich beheben.
+r.v5b ¦ Wie willst du das beheben?
+r.v5c ¦ Ich werde die Türen schließen. Menschen weinen immer, wenn sie nach draußen gehen.
+r.v6a ¦ Eine Seereise im Bauch von BRINEMAW! Taschentücher bleiben zu Hause.
+r.v6b ¦ Bitte bleiben Sie sitzen. Der Wal schluckt gerade.
+r.v6c ¦ Einundvierzig Passagiere. Einundvierzig Lächeln. Die Reise geht weiter.
+r.v7a ¦ Tankkamera, Nummer zwei. Vierzehn nach neun am Abend.
+r.v7b ¦ Das Wasser ist still. Aber der Wal ist nicht an seinem Platz.
+r.v7c ¦ Gute Nacht, Wal.
+r.v8a ¦ Du kannst das Kostüm jetzt ausziehen, Ines.
+r.v8b ¦ Es geht nicht ab.
+r.v8c ¦ Ende der Aufnahme. Schließt die Tür.
+r.v8d ¦ Willkommen zurück, Ines.
+kt.k0 ¦ Spielzeugwerbung
+kt.k1 ¦ Werbefilm
+kt.k2 ¦ Laboraufnahme
+kt.k3 ¦ Überwachungskamera
+kt.k4 ¦ Heimvideo
+kt.k5 ¦ Versuchsaufnahme
+kt.k6 ¦ Werbung für die Fahrt
+kt.k7 ¦ Tankkamera
+kt.k8 ¦ Sprachaufnahme
+kv.0a ¦ NEU!
+kv.0b ¦ Er findet dich. Immer.
+kv.1a ¦ Große Eröffnung
+kv.1b ¦ Kein Ausweg aus dem Spaß
+kv.2a ¦ Band 12: der Chor
+kv.3a ¦ KAMERA 4
+kv.4a ¦ Odile wird 9
+kv.5a ¦ SOLACE: das erste Erwachen
+kv.6a ¦ Kommt in den Wal!
+kv.7a ¦ KAMERA 2
+kv.8a ¦ Stimme 8: Ines
+e.tvTak ¦ Band einlegen
+e.tvAc ¦ Band wählen
+e.tvBos ¦ Kein Band
+ui.izle ¦ Ansehen
+ui.gec ¦ Band auswerfen
+ui.kasetVar ¦ Such einen Fernseher und leg das Band ein. In der Akte kannst du es auch ansehen.
+n.spiker ¦ Ansager
+n.ambrose ¦ Ambrose
+n.sabine ¦ Sabine
+n.bekci ¦ Nachtwächter
+n.felix ¦ Felix
+c.kokla ¦ Wittern
+na.hak ¦ Über die Stimmen
+na.hak.m ¦ Die Sprache ist computergeneriert (Supertonic 3). Keine Stimme gehört einer echten Person.

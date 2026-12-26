@@ -81,7 +81,7 @@ async function kur() {
   if (can) { A.kart(t('c.canavar'), A.T('kt.canavarC'), 14); B.bekT = zaman.t + 14; } else A.kart(t('c.kip'), A.T('kt.matine'), 13);
 }
 let isT = null; const isilti = () => { if (isT) return isT; const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'), g = x.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, '#fff'); g.addColorStop(.25, '#fff6'); g.addColorStop(1, '#fff0'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); return isT = new THREE.CanvasTexture(c); };
-function canavarOl() { O.kolVar = false; O.maskeVar = false; O.adrenalin = true; O.boyEk = .62; O.carpan = .98; O.isik.color.set(0xff6a48); O.vur_ = pence; B.penT = 0; }
+function canavarOl() { document.body.classList.add('avci'); O.kolVar = false; O.maskeVar = false; O.adrenalin = true; O.boyEk = .62; O.carpan = .98; O.isik.color.set(0xff6a48); O.vur_ = pence; B.penT = 0; }
 // ---- canavari oynayan kisi
 function pence() {
   if (zaman.t < B.penT || O.dondur) return; const f = O.bakis, L = avlar().filter(([, v]) => v.s === 0).map(([k, v]) => ({ k, v, a: av.get(k) })).filter(q => q.a).map(q => ({ ...q, dx: q.a.p.x - O.p.x, dz: q.a.p.z - O.p.z })).map(q => ({ ...q, u: Math.hypot(q.dx, q.dz) })).filter(q => q.u < 2.3 && (q.u < .9 || (q.dx * f.x + q.dz * f.z) / q.u > .45) && F.gorur(V3(O.p.x, 1.4, O.p.z), V3(q.a.p.x, 1, q.a.p.z), .7)).sort((a, b) => a.u - b.u);
@@ -134,7 +134,7 @@ function adim(dt) {
   // kendi halim
   const vu = (h.vu.find(q => q[0] === kimim())?.[1] || 0) + (h.m && C.es.get(h.m) ? C.es.get(h.m).vu.find(q => q[0] === kimim())?.[1] || 0 : 0); if (vu > B.vG) vurul(); B.vG = vu; const kr = topla('kr'); if (kr > B.kG) kalk(); B.kG = kr;
   if (B.s === 1) { const tk = [...C.es].some(([, v]) => v.is < 0 && sag(v) && Math.hypot(v.x - O.p.x, v.z - O.p.z) < 2.3); if (!tk) B.yer -= dt; O.egil = true; A.uyariY(''); if (B.yer <= 0) cik(2); } else if (B.s === 0 && !canavarim() && h.e === 3 && O.p.z < -33.4) cik(3); else if (B.s > 1 && (al('etk') || al('kol') || al('dokunEl'))) izle++;
-  if (canavarim()) { const b = B.bekT - T; if (b > 0) { O.dondur = true; A.sayac(String(Math.ceil(b))); } else if (B.bekT) { B.bekT = 0; O.dondur = false; A.sayac(''); S.cal('harrow_ciglik', { v: .7 }); } if (al('ipucu')) kokla(); O.taban = 0; if (O.p.z < -31) O.p.z = -31; }
+  if (canavarim()) { const b = B.bekT - T; if (b > 0) { O.dondur = true; A.sayac(String(Math.ceil(b))); } else if (B.bekT) { B.bekT = 0; O.dondur = false; A.sayac(''); S.cal('harrow_ciglik', { v: .7 }); } if (al('kokla')) kokla(); O.taban = 0; if (O.p.z < -31) O.p.z = -31; }
   for (let i = 0; i < 4; i++) if (al('s' + (i + 1)) && B.s < 2) { B.sz = [B.sz[0] + 1, i]; A.bildir(t('c.s' + (i + 1))); S.cal('mirth' + i, { v: .4 }); yT = 0; }
   if ((uT -= dt) <= 0) { uT = .25; takimCiz(); A.altYenile?.(); } if ((yT -= dt) <= 0) { yT = .085; yay(); }
 }

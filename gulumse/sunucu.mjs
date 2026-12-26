@@ -1,7 +1,7 @@
 // HOLLOWGRIN'i kendi bilgisayarindan ac: node sunucu.mjs [kapi]. Dosyalari sunar ve ayni odadaki oyunculari birbirine baglar. Ek paket gerekmez.
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import os from 'node:os'; import { createHash } from 'node:crypto'; import { fileURLToPath } from 'node:url';
 const KOK = path.dirname(fileURLToPath(import.meta.url)), KAPI = +(process.argv[2] || 8080), EN = 6144, KISI = 8;
-const TUR = { html: 'text/html; charset=utf-8', js: 'text/javascript', mjs: 'text/javascript', css: 'text/css', json: 'application/json', webp: 'image/webp', glb: 'model/gltf-binary', mp3: 'audio/mpeg', woff2: 'font/woff2', txt: 'text/plain; charset=utf-8' };
+const TUR = { html: 'text/html; charset=utf-8', js: 'text/javascript', mjs: 'text/javascript', css: 'text/css', json: 'application/json', webp: 'image/webp', glb: 'model/gltf-binary', mp3: 'audio/mpeg', mp4: 'video/mp4', webm: 'video/webm', woff2: 'font/woff2', txt: 'text/plain; charset=utf-8' };
 const s = http.createServer((q, r) => {
   let p; try { p = decodeURIComponent(new URL(q.url, 'http://x').pathname); } catch { r.writeHead(400).end(); return; } if (p === '/oda-var') { r.writeHead(200, { 'content-type': 'text/plain' }).end('hollowgrin'); return; } if (p === '/') p = '/index.html';
   const f = path.normalize(path.join(KOK, p)), t = TUR[f.split('.').pop()]; if (!f.startsWith(KOK + path.sep) || !t || f.split(path.sep).some(x => x[0] === '.')) { r.writeHead(404).end(); return; } fs.stat(f, (e, i) => { if (e || !i.isFile()) { r.writeHead(404).end(); return; } r.writeHead(200, { 'content-type': t, 'content-length': i.size, 'cache-control': 'no-cache' }); fs.createReadStream(f).pipe(r); });

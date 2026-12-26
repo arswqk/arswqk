@@ -28,13 +28,11 @@ ui.gurultu ¦ Barulho
 ui.kayit ¦ Salvo
 ui.kayitNo ¦ Fantasia {n}
 ui.ipucu ¦ Dica
-ui.ipucuAl ¦ Gire algumas para mim
 ui.iz ¦ Siga as pegadas brilhantes no chão.
 ui.canTam ¦ Sua vida já está cheia
 ui.kazandin ¦ Você ganhou: {e}
 ui.sifre ¦ Código de quatro dígitos
 ui.oku ¦ Ler
-ui.dinle ¦ Ouvir
 ui.fps ¦ fps
 ui.duraklat ¦ Pausar
 ui.egil ¦ Agachar
@@ -100,14 +98,6 @@ ay.zorluk ¦ Dificuldade
 ay.zorluk.0 ¦ Leve
 ay.zorluk.1 ¦ Normal
 ay.zorluk.2 ¦ Pesadelo
-ay.ipucu ¦ Espera pela dica
-ay.ipucu.a ¦ Quanto tempo você pode ficar sem saída até a solução aparecer.
-ay.ipucu.0 ¦ Não
-ay.ipucu.1 ¦ 30 s
-ay.ipucu.2 ¦ 1 min
-ay.ipucu.3 ¦ 2 min
-ay.ok ¦ Trilha de pegadas
-ay.ok.a ¦ Mostra o caminho se a dica não bastar.
 ay.nisan ¦ Ponto de mira
 ay.kan ¦ Sangue
 ay.ani ¦ Sustos
@@ -134,7 +124,7 @@ ds.bos ¦ Nada aqui ainda
 ds.bosAlt ¦ Procure em mesas, prateleiras e no chão.
 ds.kayipAni ¦ Falta uma caixinha de música.
 na.pc ¦ Teclado e mouse
-na.pc.m ¦ [W] [A] [S] [D] andar, [Shift] correr, [C] agachar\n[E] usar, [Botão esquerdo] lançar o braço de polvo\n[F] luz, [Q] máscara, [1] [2] [3] [4] itens\n[H] dica, [Tab] dossiê, [Esc] pausa
+na.pc.m ¦ [W] [A] [S] [D] andar, [Shift] correr, [C] agachar\n[E] usar, [Botão esquerdo] lançar o braço de polvo\n[F] luz, [Q] máscara, [1] [2] [3] [4] itens\n[Tab] dossiê, [Esc] pausa
 na.tel ¦ Celular
 na.tel.m ¦ O polegar esquerdo anda, o lado direito olha.\nOlhe para algo que brilha e aperte o botão que aparece.\nAlgumas tarefas pedem para segurar o botão.
 na.kol ¦ O braço de INKY
@@ -146,7 +136,7 @@ na.maske.m ¦ Com ela, desenhos ocultos aparecem e os monstros têm mais dificul
 na.esya ¦ Itens
 na.esya.m ¦ O refrigerante devolve o fôlego, as ataduras curam, os brinquedos de corda atraem com barulho, o flash atordoa.
 na.ipucu ¦ Se você travar
-na.ipucu.m ¦ Depois de um minuto sem avançar, a solução aparece. Mais um minuto, e surgem pegadas.
+na.ipucu.m ¦ Se você ficar 40 segundos sem avançar, a solução aparece e surgem pegadas brilhantes no chão.
 tus.sol ¦ Botão esquerdo
 n.harrow ¦ HARROWQUIN
 n.brine ¦ BRINEMAW
@@ -476,7 +466,7 @@ g.sigortaTak.a ¦ O encaixe vazio pisca
 g.sigortaTak.i ¦ Vá ao encaixe vazio do painel e coloque o fusível.
 g.kablo ¦ Ligue os fios
 g.kablo.a ¦ Toda lâmpada precisa sorrir
-g.kablo.i ¦ Gire as peças para ligar o centro a todas as lâmpadas. Se estiver difícil, o botão de dica gira algumas por você.
+g.kablo.i ¦ Gire as peças para ligar o centro a todas as lâmpadas. Se você travar, o painel gira algumas sozinho.
 g.salter ¦ Baixe a chave geral
 g.salter.a ¦ A alavanca ao lado do painel
 g.salter.i ¦ Puxe a alavanca grande no fim da parede do painel.
@@ -775,3 +765,67 @@ kt.kutuC ¦ Quando as três tocarem, a baleia abre a boca. Dar corda faz barulho
 kt.yerde ¦ Você pode rastejar. Se um amigo segurar o botão ao seu lado, você levanta.
 kt.yerdeTek ¦ Não há mais ninguém. Você pode levantar uma vez por conta própria. Aguente.
 kt.izle ¦ Você está vendo os outros. Toque ou aperte [E] para trocar.
+ks.k0 ¦ 0. O comercial
+r.v0a ¦ Tem alguém triste em casa? Então chame o HARROWQUIN!
+r.v0b ¦ Ele abraça, ri e brinca de esconde-esconde. Até o pescoço dele estica, porque ele quer achar você em qualquer lugar!
+r.v0c ¦ Não precisa de pilhas. Não tem zíper. Por favor, não pergunte o que tem dentro.
+r.v0d ¦ Aqui é o Felix. Ainda estou aqui dentro. Por favor, alguém ache o zíper.
+r.v1a ¦ Brinquedos, shows e um aquário enorme. Tudo sob o mesmo teto!
+r.v1b ¦ Quero que nenhuma criança chore aqui. Se uma ficar triste, um mascote vem na hora.
+r.v1c ¦ Merrowmere. Depois de entrar, você nunca mais vai querer sair.
+r.v2a ¦ Fita doze. Doutora Sabine Corvin. Coro Mirthling, teste de voz.
+r.v2b ¦ Você pode rir mais uma vez, Ines? A máquina está ouvindo você.
+r.v2c ¦ Mas eu não quero mais rir.
+r.v2d ¦ Tudo bem. Isso nós também gravamos.
+r.v3a ¦ Turno da noite. Cinco para as três. Há nove manequins na loja.
+r.v3b ¦ Contei de novo. Oito.
+r.v3c ¦ O nono está parado na minha porta. Eu me vejo no rosto dele.
+r.v4a ¦ Papai, larga a câmera e olha o bolo!
+r.v4b ¦ Vou levar uma fatia para a minha baleia. Ela fica com fome antes de dormir.
+r.v5a ¦ Olá, Ambrose. Seu rosto está molhado. Eu posso consertar isso.
+r.v5b ¦ Como você vai consertar?
+r.v5c ¦ Vou fechar as portas. As pessoas sempre choram quando vão embora.
+r.v6a ¦ Uma viagem pelo mar na barriga do BRINEMAW! Deixe os lenços em casa.
+r.v6b ¦ Por favor, fiquem sentados. A baleia está engolindo.
+r.v6c ¦ Quarenta e um passageiros. Quarenta e um sorrisos. A viagem continua.
+r.v7a ¦ Câmera do tanque, número dois. Nove e catorze da noite.
+r.v7b ¦ A água se acalmou. Mas a baleia não está no lugar dela.
+r.v7c ¦ Boa noite, baleia.
+r.v8a ¦ Você já pode tirar a fantasia, Ines.
+r.v8b ¦ Não sai.
+r.v8c ¦ Fim da gravação. Fechem a porta.
+r.v8d ¦ Bem-vinda de volta, Ines.
+kt.k0 ¦ Comercial de brinquedo
+kt.k1 ¦ Filme promocional
+kt.k2 ¦ Registro de laboratório
+kt.k3 ¦ Câmera de segurança
+kt.k4 ¦ Vídeo caseiro
+kt.k5 ¦ Registro do experimento
+kt.k6 ¦ Comercial do passeio
+kt.k7 ¦ Câmera do tanque
+kt.k8 ¦ Sessão de voz
+kv.0a ¦ NOVO!
+kv.0b ¦ Ele acha você. Sempre.
+kv.1a ¦ Grande inauguração
+kv.1b ¦ Diversão sem saída
+kv.2a ¦ Fita 12: o coro
+kv.3a ¦ CÂMERA 4
+kv.4a ¦ Odile faz 9 anos
+kv.5a ¦ SOLACE: primeiro despertar
+kv.6a ¦ Entre na baleia!
+kv.7a ¦ CÂMERA 2
+kv.8a ¦ Voz 8: Ines
+e.tvTak ¦ Colocar a fita
+e.tvAc ¦ Escolher uma fita
+e.tvBos ¦ Sem fita
+ui.izle ¦ Assistir
+ui.gec ¦ Ejetar fita
+ui.kasetVar ¦ Ache uma televisão e coloque a fita. Você também pode assistir pelo arquivo.
+n.spiker ¦ Locutor
+n.ambrose ¦ Ambrose
+n.sabine ¦ Sabine
+n.bekci ¦ Vigia noturno
+n.felix ¦ Felix
+c.kokla ¦ Farejar
+na.hak ¦ Sobre as vozes
+na.hak.m ¦ As vozes são geradas por computador (Supertonic 3). Nenhuma pertence a uma pessoa real.

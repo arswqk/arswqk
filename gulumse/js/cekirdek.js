@@ -19,7 +19,7 @@ export const VARSAYILAN = {
   kalite: dokunmatik ? 1 : 2, olcek: 100, golge: dokunmatik ? 0 : 2, isilti: true, kum: true, sapma: true, toz: true, fov: dokunmatik ? 72 : 75, parlak: 100, fps: 0, fpsGoster: false, otoOlcek: true,
   ana: 90, muzik: 70, efekt: 100, konusma: 100, titresim: true,
   hassas: 100, tersY: false, dugme: 100, solak: false, kosuKilit: false, dokunHassas: 100,
-  zorluk: 1, ipucu: 60, kan: true, altyazi: true, altyaziBoy: 100, nisan: true, ok: true,
+  zorluk: 1, kan: true, altyazi: true, altyaziBoy: 100, nisan: true,
   sarsinti: 100, ani: true, isikYanip: true,
 };
 export const ayar = Object.assign({}, VARSAYILAN, depo.al('ayar', {}));

@@ -28,13 +28,11 @@ ui.gurultu ¦ Gürültü ¦ Noise
 ui.kayit ¦ Kaydedildi ¦ Saved
 ui.kayitNo ¦ Kostüm {n} ¦ Costume {n}
 ui.ipucu ¦ İpucu ¦ Hint
-ui.ipucuAl ¦ Birkaçını benim için çevir ¦ Turn a few for me
 ui.iz ¦ Yerdeki ışıklı ayak izlerini takip et. ¦ Follow the glowing footprints on the floor.
 ui.canTam ¦ Canın zaten dolu ¦ Your health is already full
 ui.kazandin ¦ Kazandın: {e} ¦ You won: {e}
 ui.sifre ¦ Dört haneli şifre ¦ Four-digit code
 ui.oku ¦ Oku ¦ Read
-ui.dinle ¦ Dinle ¦ Listen
 ui.fps ¦ kare/sn ¦ fps
 ui.duraklat ¦ Duraklat ¦ Pause
 ui.egil ¦ Eğil ¦ Crouch
@@ -100,14 +98,6 @@ ay.zorluk ¦ Zorluk ¦ Difficulty
 ay.zorluk.0 ¦ Hafif ¦ Gentle
 ay.zorluk.1 ¦ Normal ¦ Normal
 ay.zorluk.2 ¦ Kâbus ¦ Nightmare
-ay.ipucu ¦ İpucu süresi ¦ Hint delay
-ay.ipucu.a ¦ Takıldığında çözüm bu kadar sonra gösterilir. ¦ How long you can be stuck before the solution is shown.
-ay.ipucu.0 ¦ Kapalı ¦ Off
-ay.ipucu.1 ¦ 30 sn ¦ 30 s
-ay.ipucu.2 ¦ 1 dk ¦ 1 min
-ay.ipucu.3 ¦ 2 dk ¦ 2 min
-ay.ok ¦ Yerde yol izi ¦ Footprint trail
-ay.ok.a ¦ İpucundan sonra hâlâ takılıysan yolu gösterir. ¦ Shows the way if you are still stuck after the hint.
 ay.nisan ¦ Nişan noktası ¦ Aiming dot
 ay.kan ¦ Kan ¦ Blood
 ay.ani ¦ Ani korkutmalar ¦ Jump scares
@@ -134,7 +124,7 @@ ds.bos ¦ Burası boş ¦ Nothing here yet
 ds.bosAlt ¦ Masalara, raflara ve yerlere bak. ¦ Look on desks, shelves and floors.
 ds.kayipAni ¦ Bir oyuncak kutusu eksik. ¦ One music box is missing.
 na.pc ¦ Klavye ve fare ¦ Keyboard and mouse
-na.pc.m ¦ [W] [A] [S] [D] yürü, [Shift] koş, [C] eğil\n[E] kullan, [Sol tık] ahtapot kolunu fırlat\n[F] ışık, [Q] maske, [1] [2] [3] [4] eşyalar\n[H] ipucu, [Tab] dosya, [Esc] ara ¦ [W] [A] [S] [D] walk, [Shift] run, [C] crouch\n[E] use, [Left click] fire the octopus arm\n[F] light, [Q] mask, [1] [2] [3] [4] items\n[H] hint, [Tab] dossier, [Esc] pause
+na.pc.m ¦ [W] [A] [S] [D] yürü, [Shift] koş, [C] eğil\n[E] kullan, [Sol tık] ahtapot kolunu fırlat\n[F] ışık, [Q] maske, [1] [2] [3] [4] eşyalar\n[Tab] dosya, [Esc] ara ¦ [W] [A] [S] [D] walk, [Shift] run, [C] crouch\n[E] use, [Left click] fire the octopus arm\n[F] light, [Q] mask, [1] [2] [3] [4] items\n[Tab] dossier, [Esc] pause
 na.tel ¦ Telefon ¦ Phone
 na.tel.m ¦ Sol başparmak yürütür, sağ taraf baktırır.\nParlayan şeye bakınca çıkan düğmeye bas.\nBazı işler düğmeyi basılı tutmak ister. ¦ Left thumb walks, right side looks.\nLook at something that glows and press the button that appears.\nSome jobs need the button held down.
 na.kol ¦ INKY'nin kolu ¦ INKY's arm
@@ -146,7 +136,7 @@ na.maske.m ¦ Takınca gizli çizimler görünür ve canavarlar seni daha zor ta
 na.esya ¦ Eşyalar ¦ Items
 na.esya.m ¦ Gazoz nefes açar, sargı iyileştirir, kurmalı oyuncak ses çıkarıp kandırır, flaş sersemletir. ¦ Soda restores breath, bandages heal, wind-up toys lure with noise, the flash stuns.
 na.ipucu ¦ Takılırsan ¦ If you get stuck
-na.ipucu.m ¦ Bir dakika ilerlemezsen çözüm yazılır. Bir dakika daha geçerse yerde izler belirir. ¦ After a minute without progress the solution is written out. After another minute, footprints appear.
+na.ipucu.m ¦ 40 saniye ilerleyemezsen çözüm yazılır ve yerde ışıklı izler belirir. ¦ If you make no progress for 40 seconds, the solution is written out and glowing footprints appear on the floor.
 tus.sol ¦ Sol tık ¦ Left click
 n.harrow ¦ HARROWQUIN ¦ HARROWQUIN
 n.brine ¦ BRINEMAW ¦ BRINEMAW
@@ -476,7 +466,7 @@ g.sigortaTak.a ¦ Boş yuva yanıp sönüyor ¦ The empty socket blinks
 g.sigortaTak.i ¦ Pano duvarındaki boş yuvaya git ve sigortayı tak. ¦ Go to the empty socket on the panel wall and insert the fuse.
 g.kablo ¦ Kabloları bağla ¦ Connect the wires
 g.kablo.a ¦ Bütün lambalar gülümsemeli ¦ Every bulb must smile
-g.kablo.i ¦ Karoları çevirerek ortadaki güçten bütün lambalara yol yap. Zorlanırsan panodaki ipucu düğmesi birkaçını çevirir. ¦ Turn the tiles to link the centre to every bulb. If it is hard, the hint button turns a few for you.
+g.kablo.i ¦ Karoları çevirerek ortadaki güçten bütün lambalara yol yap. Takılırsan pano birkaç karoyu kendisi çevirir. ¦ Turn the tiles to link the centre to every bulb. If you stay stuck, the board turns a few by itself.
 g.salter ¦ Şalteri indir ¦ Pull the breaker
 g.salter.a ¦ Panonun yanındaki kol ¦ The lever beside the panel
 g.salter.i ¦ Pano duvarının ucundaki büyük kolu çek. ¦ Pull the big lever at the end of the panel wall.
@@ -775,3 +765,67 @@ kt.kutuC ¦ Üç kutu da çalınca balina ağzını açar. Kurarken ses çıkar,
 kt.yerde ¦ Sürünebilirsin. Arkadaşın yanında basılı tutarsa kalkarsın. ¦ You can crawl. A friend holding the button beside you gets you up.
 kt.yerdeTek ¦ Yalnızsın. Bir kez kendin kalkabilirsin, dayan. ¦ You are alone. You can get up by yourself once. Hold on.
 kt.izle ¦ Kalanları izliyorsun. Dokun ya da [E] ile başkasına geç. ¦ You are watching the others. Tap or press [E] to switch.
+ks.k0 ¦ 0. Reklam ¦ 0. The commercial
+r.v0a ¦ Evde biri mi üzgün? O zaman HARROWQUIN'i çağırın! ¦ Is somebody sad at home? Then call HARROWQUIN!
+r.v0b ¦ Sarılır, güler, saklambaç oynar. Boynu bile uzar, çünkü sizi her yerde bulmak ister! ¦ He hugs, he laughs, he plays hide and seek. Even his neck stretches, because he wants to find you anywhere!
+r.v0c ¦ Pil gerekmez. Fermuar yoktur. İçinde ne olduğunu lütfen sormayın. ¦ No batteries needed. No zipper included. Please do not ask what is inside.
+r.v0d ¦ Ben Felix. Hâlâ buradayım. Lütfen biri fermuarı bulsun. ¦ This is Felix. I'm still in here. Please, somebody find the zipper.
+r.v1a ¦ Oyuncaklar, gösteriler ve kocaman bir akvaryum. Hepsi tek çatı altında! ¦ Toys, shows and one enormous aquarium. All under a single roof!
+r.v1b ¦ Burada hiçbir çocuk ağlamasın istiyorum. Biri üzülürse, bir maskot hemen yanına gelir. ¦ I want no child to cry here. If one of them gets sad, a mascot will come right over.
+r.v1c ¦ Merrowmere. Bir kez girince çıkmak istemeyeceksiniz. ¦ Merrowmere. Once you're in, you will never want to leave.
+r.v2a ¦ Kayıt on iki. Doktor Sabine Corvin. Mirthling korosu, ses provası. ¦ Tape twelve. Doctor Sabine Corvin. Mirthling choir, vocal test.
+r.v2b ¦ Bir kez daha güler misin Ines? Makine seni dinliyor. ¦ Could you laugh once more, Ines? The machine is listening to you.
+r.v2c ¦ Ama ben artık gülmek istemiyorum. ¦ But I don't want to laugh anymore.
+r.v2d ¦ Olsun. Bunu da kaydettik. ¦ That's all right. We recorded that too.
+r.v3a ¦ Gece vardiyası. Saat üçe beş var. Mağazada dokuz manken var. ¦ Night shift. Five minutes to three. There are nine mannequins in the store.
+r.v3b ¦ Bir daha saydım. Sekiz. ¦ I counted again. Eight.
+r.v3c ¦ Dokuzuncusu kapımda duruyor. Yüzünde kendimi görüyorum. ¦ The ninth one is standing at my door. I can see myself in its face.
+r.v4a ¦ Baba, kamerayı bırak da pastaya bak! ¦ Daddy, put the camera down and look at the cake!
+r.v4b ¦ Balinama da bir dilim götüreceğim. Uyumadan önce acıkır o. ¦ I'm taking a slice to my whale too. He gets hungry before bed.
+r.v5a ¦ Merhaba Ambrose. Yüzün ıslak. Bunu düzeltebilirim. ¦ Hello, Ambrose. Your face is wet. I can fix that.
+r.v5b ¦ Nasıl düzelteceksin? ¦ How will you fix it?
+r.v5c ¦ Kapıları kapatacağım. İnsanlar hep dışarı çıkınca ağlıyor. ¦ I will close the doors. People always cry when they go outside.
+r.v6a ¦ BRINEMAW'ın karnında deniz yolculuğu! Yanınızda mendil getirmeyin. ¦ An ocean voyage inside BRINEMAW's belly! Leave your tissues at home.
+r.v6b ¦ Lütfen yerinizden kalkmayın. Balina şu anda yutkunuyor. ¦ Please remain seated. The whale is now swallowing.
+r.v6c ¦ Kırk bir yolcu. Kırk bir gülümseme. Yolculuk sürüyor. ¦ Forty-one passengers. Forty-one smiles. The voyage continues.
+r.v7a ¦ Tank kamerası, iki numara. Gece dokuzu on dört geçiyor. ¦ Tank camera, number two. Fourteen past nine at night.
+r.v7b ¦ Su duruldu. Ama balina yerinde yok. ¦ The water has settled. But the whale is not in its place.
+r.v7c ¦ İyi geceler balina. ¦ Goodnight, whale.
+r.v8a ¦ Kostümünü artık çıkarabilirsin Ines. ¦ You can take the costume off now, Ines.
+r.v8b ¦ Çıkmıyor. ¦ It won't come off.
+r.v8c ¦ Kayıt bitti. Kapıyı kapatın. ¦ End of tape. Close the door.
+r.v8d ¦ Tekrar hoş geldin Ines. ¦ Welcome back, Ines.
+kt.k0 ¦ Oyuncak reklamı ¦ Toy commercial
+kt.k1 ¦ Tanıtım filmi ¦ Promotional film
+kt.k2 ¦ Laboratuvar kaydı ¦ Laboratory log
+kt.k3 ¦ Güvenlik kamerası ¦ Security camera
+kt.k4 ¦ Ev videosu ¦ Home video
+kt.k5 ¦ Deney kaydı ¦ Experiment log
+kt.k6 ¦ Gezi reklamı ¦ Ride commercial
+kt.k7 ¦ Tank kamerası ¦ Tank camera
+kt.k8 ¦ Ses kaydı seansı ¦ Voice session
+kv.0a ¦ YENİ! ¦ NEW!
+kv.0b ¦ Seni bulur. Hep bulur. ¦ He finds you. Always.
+kv.1a ¦ Büyük açılış ¦ Grand opening
+kv.1b ¦ Çıkış yok, eğlence çok ¦ No way out of the fun
+kv.2a ¦ Kayıt 12: koro ¦ Tape 12: the choir
+kv.3a ¦ KAMERA 4 ¦ CAMERA 4
+kv.4a ¦ Odile 9 yaşında ¦ Odile turns 9
+kv.5a ¦ SOLACE: ilk uyanış ¦ SOLACE: first awakening
+kv.6a ¦ Balinanın içine gelin! ¦ Come inside the whale!
+kv.7a ¦ KAMERA 2 ¦ CAMERA 2
+kv.8a ¦ Ses 8: Ines ¦ Voice 8: Ines
+e.tvTak ¦ Kaseti tak ¦ Insert the tape
+e.tvAc ¦ Kaset seç ¦ Choose a tape
+e.tvBos ¦ Kaset yok ¦ No tape
+ui.izle ¦ İzle ¦ Watch
+ui.gec ¦ Kaseti çıkar ¦ Eject tape
+ui.kasetVar ¦ Bir televizyon bulup kaseti tak. Dosyadan da izleyebilirsin. ¦ Find a television and insert the tape. You can also watch it from the case file.
+n.spiker ¦ Sunucu ¦ Announcer
+n.ambrose ¦ Ambrose ¦ Ambrose
+n.sabine ¦ Sabine ¦ Sabine
+n.bekci ¦ Gece bekçisi ¦ Night guard
+n.felix ¦ Felix ¦ Felix
+c.kokla ¦ Kokla ¦ Sniff
+na.hak ¦ Sesler hakkında ¦ About the voices
+na.hak.m ¦ Konuşmalar bilgisayarla üretildi (Supertonic 3). Hiçbiri gerçek bir kişiye ait değil. ¦ The speech is computer-generated (Supertonic 3). None of it belongs to a real person.

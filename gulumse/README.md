@@ -23,9 +23,17 @@ Sonra `http://localhost:8080` adresini aç. Betik aynı ağdaki telefonların ku
 | Işık, maske | F, Q | Düğmeler |
 | Eşyalar | 1, 2, 3, 4 | Simgeler |
 | Seslen (çok oyunculu) | 5, 6, 7, 8 | Konuşma balonu |
-| İpucu, dosya, ara | H, Tab, Esc | Düğmeler |
+| Dosya, ara | Tab, Esc | Düğmeler |
 
-Oyun kolu da desteklenir. Bir bulmacada 60 saniye ilerlemezsen çözüm yazılır, 60 saniye daha geçerse yerde yolu gösteren izler çıkar. Süre Ayarlar'dan değişir.
+Oyun kolu da desteklenir. İpucu düğmesi yoktur: 40 saniye ilerlemezsen çözüm kendiliğinden yazılır ve yerde yolu gösteren izler çıkar.
+
+## Kasetler
+
+Dokuz VHS kaset vardır: reklam, açılış filmi, deney kaydı, güvenlik kamerası, doğum günü çekimi ve benzerleri. Bulunan kaset odalardaki televizyonlara takılır ya da dosyadan izlenir. Görüntü `film/`, fon sesi `ses/f_k*.mp3` içindedir; konuşma, altyazı ve başlıklar seçili dilde üstüne biner.
+
+## Yönetici menüsü
+
+Ana menüde ve ara menüsünde "Admin", oyunda F2. claude.ai'da yalnız sayfanın sahibine, bilgisayarda yalnız `localhost` adresinden açana görünür. Çok oyunculu maçta kapalıdır. Ölümsüzlük, uçma, bölüm ve oda seçme, canavar çağırma, eşya, kasetler (`js/admin.js`).
 
 ## Çok oyunculu: Uzun Matine
 
@@ -43,15 +51,16 @@ Odayı en eski oyuncu yönetir; o çıkarsa sıradaki devralır.
 
 Türkçe, İngilizce, İspanyolca, Portekizce, Fransızca, Almanca, Rusça ve Arapça. Arayüz, altyazı, konuşmalar ve duvardaki yazılar birlikte değişir. Başka bir dil için Ayarlar > Dil bölümünden şablonu indirip çevir ve yükle. Bilgisayardaki Chrome'da tarayıcının çevirmeni de kullanılabilir.
 
-Depoya dil eklemek için `uretim/ceviri/<kod>.txt` yaz, `python diller.py` ve `python soz.py` çalıştır, `js/dil.js` içindeki `DILLER` listesine ekle.
+Depoya dil eklemek için `uretim/ceviri/<kod>.txt` yaz, `python diller.py` ve `SESMODEL=<model klasörü> python soz.py` çalıştır, `js/dil.js` içindeki `DILLER` listesine ekle.
 
 ## Klasörler
 
 | Klasör | İçerik |
 |---|---|
-| `js/` | Oyun kodu. `hikaye.js` olay akışı, `bolum1-4.js` bölümler, `yan.js` yan oyunlar, `cok.js` çok oyunculu, `canavar.js` canavarlar |
+| `js/` | Oyun kodu. `hikaye.js` olay akışı, `bolum1-4.js` bölümler, `yan.js` yan oyunlar, `cok.js` çok oyunculu, `canavar.js` canavarlar, `bant.js` kaset oynatıcı ve televizyonlar, `admin.js` yönetici menüsü |
 | `harita/`, `isik/` | Odalar, pişmiş ışık haritaları, yansımalar |
+| `film/` | Kasetlerin görüntüleri (mp4 ve webm) |
 | `model/`, `doku/`, `ses/`, `yazi/`, `dil/` | Canavarlar, dokular ve çizimler, sesler, yazı tipleri, metinler |
 | `uretim/` | Bunları üreten Python ve C++ betikleri. Oyunu oynamak için gerekmez |
 
-Modeller, dokular, çizimler, müzik ve efektler bu depodaki betiklerle üretildi. Dışarıdan gelenler: three.js (MIT), yazı tipleri (Figtree, Grandstander, Rubik Wet Paint, Pangolin, Nunito, Baloo Bhaijaan 2; hepsi SIL OFL 1.1) ve replikleri okuyan eSpeak NG sentezleyicisi. Lisans metinleri `js/vendor` ve `yazi` klasörlerinde.
+Modeller, dokular, çizimler, müzik ve efektler bu depodaki betiklerle üretildi. Dışarıdan gelenler: three.js (MIT), yazı tipleri (Figtree, Grandstander, Rubik Wet Paint, Pangolin, Nunito, Baloo Bhaijaan 2; hepsi SIL OFL 1.1) ve replikleri okuyan Supertonic 3 ses modeli (OpenRAIL-M; model depoda yoktur). Konuşmaların tamamı bilgisayarla üretilmiştir, hiçbiri gerçek bir kişinin sesi değildir. Lisans metinleri `js/vendor` ve `yazi` klasörlerinde.

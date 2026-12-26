@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>HOLLOWGRIN</title>
-<meta name="claude:search" content="HOLLOWGRIN (eski adı Gülümse): terk edilmiş Merrowmere alışveriş merkezi ve akvaryumunda geçen, tarayıcıda oynanan 3B birinci şahıs maskot korku oyunu. Oyuncu ahtapot koluyla bulmaca ve mini oyun çözer; HARROWQUIN, BRINEMAW, MADAME TALLOW, THE POISED ve MIRTHLING'lerden kaçar, hepsini yöneten yapay zekâ SOLACE ile yüzleşir. 1-6 kişilik çevrimiçi çok oyunculu modu (Uzun Matine) ve sekiz dili var; telefonda ve bilgisayarda çalışır.">
+<meta name="claude:search" content="HOLLOWGRIN (eski adı Gülümse): terk edilmiş Merrowmere alışveriş merkezi ve akvaryumunda geçen, tarayıcıda oynanan 3B birinci şahıs maskot korku oyunu. Oyuncu ahtapot koluyla bulmaca ve mini oyun çözer; HARROWQUIN, BRINEMAW, MADAME TALLOW, THE POISED ve MIRTHLING'lerden kaçar, hepsini yöneten yapay zekâ SOLACE ile yüzleşir. 1-6 kişilik çevrimiçi çok oyunculu modu (Uzun Matine), televizyonda izlenen dokuz VHS kaseti ve sekiz dili var; telefonda ve bilgisayarda çalışır.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#0a0c12">
 <link rel="stylesheet" href="css/oyun.css">
@@ -33,7 +33,7 @@
 <div id="dokun" hidden>
   <div id="joy"><i id="joyT"></i></div>
   <button id="dDur" data-ta="ui.duraklat"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
-  <button id="dIpucu" data-ta="ui.ipucu"><svg viewBox="0 0 24 24"><path d="M8.5 9a3.5 3.5 0 1 1 5 3.200c-1 .5-1.500 1.100-1.500 2.300M12 18.200v.1"/></svg></button>
+  <button id="dKokla" data-ta="c.kokla"><svg viewBox="0 0 24 24"><path d="M8.5 9a3.5 3.5 0 1 1 5 3.200c-1 .5-1.500 1.100-1.500 2.300M12 18.200v.1"/></svg></button>
   <button id="dDosya" data-ta="ui.dosya"><svg viewBox="0 0 24 24"><path d="M4 6h6l2 2h8v11H4ZM8 13h8"/></svg></button>
   <button id="dEl" data-ta="ui.el"><svg viewBox="0 0 24 24"><path d="M7 12V6.500a1.500 1.500 0 0 1 3 0V11V4.500a1.500 1.500 0 0 1 3 0V11V5.500a1.500 1.500 0 0 1 3 0V12V8.500a1.500 1.500 0 0 1 3 0V15a6 6 0 0 1-6 6h-1.500a6 6 0 0 1-4.800-2.400L4 14.200a1.500 1.500 0 0 1 2.300-1.900L7 13"/></svg></button>
   <button id="dKos" data-ta="ui.kos"><svg viewBox="0 0 24 24"><path d="m5 6 6 6-6 6M12 6l6 6-6 6"/></svg></button>
@@ -44,15 +44,16 @@
 </div>
 
 <section id="pano" class="pano" hidden><div class="kutu" id="panoK"><header><h2 id="panoAd"></h2><button class="carpi" id="panoX" data-ta="ui.kapat">×</button></header><div id="panoIc"></div><footer id="panoAlt"></footer></div></section>
+<section id="bant" hidden><button id="bantCik" data-t="ui.gec"></button></section>
 <section id="dosya" class="pano" hidden><div class="kutu genis"><header><h2 data-t="ui.dosya"></h2><button class="carpi" id="dosyaX" data-ta="ui.kapat">×</button></header><div id="dosyaS" role="tablist"></div><div id="dosyaIc"></div></div></section>
 
 <section id="menu" class="ekran" hidden>
   <button id="mDil" class="dilD"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span></span></button>
   <div class="sol"><h1 class="logo" aria-label="HOLLOWGRIN">H<i class="yuz"></i>LL<i class="yuz ters"></i>W<em>GRIN</em></h1><p class="alt" data-t="ui.alt"></p>
-  <nav><button id="mDevam" class="bilet"></button><button id="mYeni" class="bilet" data-t="ui.yeni"></button><button id="mCok" class="bilet" data-t="ui.cok"></button><button id="mBolum" class="bilet" data-t="ui.bolumSec"></button><button id="mDosya" class="bilet" data-t="ui.dosya"></button><button id="mAyar" class="bilet" data-t="ui.ayarlar"></button><button id="mNasil" class="bilet" data-t="ui.nasil"></button></nav></div>
+  <nav><button id="mDevam" class="bilet"></button><button id="mYeni" class="bilet" data-t="ui.yeni"></button><button id="mCok" class="bilet" data-t="ui.cok"></button><button id="mBolum" class="bilet" data-t="ui.bolumSec"></button><button id="mDosya" class="bilet" data-t="ui.dosya"></button><button id="mAyar" class="bilet" data-t="ui.ayarlar"></button><button id="mNasil" class="bilet" data-t="ui.nasil"></button><button id="mAdmin" class="bilet" hidden>Admin</button></nav></div>
   <p class="dip" data-t="ui.dip"></p>
 </section>
-<section id="duraklat" class="ekran" hidden><div class="sol"><h2 data-t="ui.duraklatildi"></h2><p class="alt" id="durHedef"></p><nav><button id="pDevam" class="bilet" data-t="ui.devam"></button><button id="pDosya" class="bilet" data-t="ui.dosya"></button><button id="pSon" class="bilet" data-t="ui.sonKayit"></button><button id="pAyar" class="bilet" data-t="ui.ayarlar"></button><button id="pNasil" class="bilet" data-t="ui.nasil"></button><button id="pMenu" class="bilet" data-t="ui.anaMenu"></button></nav></div></section>
+<section id="duraklat" class="ekran" hidden><div class="sol"><h2 data-t="ui.duraklatildi"></h2><p class="alt" id="durHedef"></p><nav><button id="pDevam" class="bilet" data-t="ui.devam"></button><button id="pDosya" class="bilet" data-t="ui.dosya"></button><button id="pSon" class="bilet" data-t="ui.sonKayit"></button><button id="pAyar" class="bilet" data-t="ui.ayarlar"></button><button id="pNasil" class="bilet" data-t="ui.nasil"></button><button id="pMenu" class="bilet" data-t="ui.anaMenu"></button><button id="pAdmin" class="bilet" hidden>Admin</button></nav></div></section>
 <section id="ayarlar" class="ekran genis" hidden><div class="cerceve"><header><h2 data-t="ui.ayarlar"></h2><button class="ikinci" id="aKapat" data-t="ui.kapat"></button></header><div id="aSekme" role="tablist"></div><div id="aIc"></div><footer><button class="ikinci" id="aSifir" data-t="ui.varsayilan"></button><small id="aNot"></small></footer></div></section>
 <section id="nasil" class="ekran genis" hidden><div class="cerceve"><header><h2 data-t="ui.nasil"></h2><button class="ikinci" id="nKapat" data-t="ui.kapat"></button></header><div class="kay" id="nIc"></div></div></section>
 <section id="bolumler" class="ekran genis" hidden><div class="cerceve"><header><h2 data-t="ui.bolumSec"></h2><button class="ikinci" id="bKapat" data-t="ui.kapat"></button></header><p class="kucuk" data-t="ui.bolumAlt"></p><div class="kay" id="bIc"></div></div></section>
@@ -60,6 +61,8 @@
 <section id="cok" class="ekran genis" hidden><div class="cerceve"><header><h2 data-t="ui.cok"></h2><button class="ikinci" id="cGeri" data-t="ui.anaMenu"></button></header>
  <div class="kay" id="cGir"><p data-t="c.tanit"></p><div class="cSat"><label for="cAd" data-t="c.ad"></label><input id="cAd" maxlength="14" autocomplete="off" spellcheck="false"><div id="cRenk"></div></div><div class="cSat"><button id="cKur" data-t="c.kur"></button><span data-t="c.yada"></span><input id="cKodG" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" data-ta="c.odaKod" placeholder="ABCD"><button class="ikinci" id="cGirB" data-t="c.katil"></button></div><p class="uyariM" id="cGirD" role="status"></p><p class="kucuk" id="cYol"></p></div>
  <div class="kay" id="cLobi" hidden><div id="cSon" hidden></div><div class="cSat"><span data-t="c.odaKod"></span><b id="cKod"></b><button class="ikinci" id="cKopya" data-t="c.kopya"></button></div><div id="cKisi"></div><div class="secenek"><button id="cMod0" data-t="c.mod0"></button><button id="cMod1" data-t="c.mod1"></button></div><p id="cModA"></p><button class="ikinci" id="cIster" data-t="c.isterim"></button><p class="uyariM" id="cUyari"></p><div class="cSat alta"><button id="cBas" data-t="c.basla"></button><span id="cBekle"></span><button class="ikinci" id="cCik" data-t="c.cik"></button></div><p class="uyariM" id="cDurum" role="status"></p></div></div></section>
+<section id="admin" class="ekran genis" hidden><div class="cerceve"><header><h2 id="adBas"></h2><button class="ikinci" id="adKapat" data-t="ui.kapat"></button></header><div id="adSek" role="tablist"></div><div class="kay" id="adIc"></div><small id="adNot"></small></div></section>
+<div id="adKonum" hidden></div>
 <section id="uyari" class="ekran orta" hidden><div><h2 data-t="ui.once"></h2><p data-t="ui.uyari"></p><div class="secim"><button id="uTam" data-t="ui.oldugu"></button><button class="ikinci" id="uHafif" data-t="ui.yumusak"></button></div><p class="kucuk" data-t="ui.yumusakAlt"></p></div></section>
 <section id="olum" class="ekran orta" hidden><div><small id="olumNo"></small><h2 id="olumAd"></h2><p id="olumM"></p><button id="oTekrar" data-t="ui.uyan"></button><button class="ikinci" id="oMenu" data-t="ui.anaMenu"></button></div></section>
 <section id="son" class="ekran orta" hidden><div><small data-t="ui.sonB"></small><h2 id="sonAd"></h2><p id="sonM"></p><dl id="sonL"></dl><button id="sTekrar" data-t="ui.digerSon"></button><button class="ikinci" id="sMenu" data-t="ui.anaMenu"></button></div></section>

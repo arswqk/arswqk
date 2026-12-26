@@ -28,7 +28,7 @@ Her şey özgün. Poppy Playtime yalnızca nitelik ve hava için örnek; karakte
 
 Yan işler: atari dolabı, falcı makinesi, fotoğraf kabini, ankesörlü telefon, pençe makinesi, atlıkarınca.
 Eşyalar: gazoz (güç), sargı (can), kurmalı oyuncak (ses tuzağı), flaş (sersemletir).
-İpucu: 60 sn çözüm, +60 sn yerde iz. Fenerin gövdesi görünmez, yalnız ışığı var.
+Yardım: 40 sn ilerleme yoksa çözüm yazısı ve yerde iz, elle istenen ipucu yok. Kasetler: `film_sahne.js` çekimler, `film.js` kayıt, `vhs.py` bant görüntüsü ve fon sesi. Fenerin gövdesi görünmez, yalnız ışığı var.
 
 ## Dil
 `dil/*.json` sözlük; duvar yazıları dahil her yazı çalışırken tuvale çizilir (`doku/yazi.json` yerleri tutar). Oyuncu kendi çeviri dosyasını yükleyebilir.
