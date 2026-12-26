@@ -1,52 +1,57 @@
-# Gülümse
+# HOLLOWGRIN
 
-Terk edilmiş Mercan AVM ve Akvaryum'da geçen, tarayıcıda çalışan 3B korku oyunu. Telefonda ve bilgisayarda aynı dosyalarla oynanır, kurulum istemez.
+Terk edilmiş Merrowmere alışveriş merkezinde ve akvaryumunda geçen, tarayıcıda çalışan 3B korku oyunu. Telefonda ve bilgisayarda aynı dosyalarla oynanır, kurulum istemez. İlk sürümün adı "Gülümse" idi.
 
-Altı yıl önce AVM'yi "herkes mutlu olsun" diye TEBESSÜM adlı bir yapay zekâya verdiler. O günden beri içerideki kimse gülümsemeyi bırakamadı. Kardeşin Deniz de içeride.
+31 Ekim 1998 gecesi "Uzun Matine" başladı ve kapılar bir daha açılmadı. Binayı yöneten yapay zekâ SOLACE'a tek bir emir verilmişti: kimse üzgün ayrılmasın. Ines Harker on yıl sonra kardeşi Tobin'in sesini duyup içeri girdiğini sanıyor.
 
 ## Çalıştırma
 
-Klasörü herhangi bir web sunucusundan aç:
-
 ```
-cd gulumse && python3 -m http.server 8000
+cd gulumse && node sunucu.mjs
 ```
 
-Sonra `http://localhost:8000` adresine git. Dosyayı çift tıklayarak açmak çalışmaz, tarayıcı modülleri engeller.
+Sonra `http://localhost:8080` adresini aç. Betik aynı ağdaki telefonların kullanacağı adresi de yazar. Node 18 ya da üstü yeter, ek paket gerekmez. Çok oyunculu mod gerekmiyorsa herhangi bir web sunucusu da olur (`python3 -m http.server`). Dosyayı çift tıklayarak açmak çalışmaz, tarayıcı modülleri engeller.
 
 ## Kontroller
 
 | | Bilgisayar | Telefon |
 |---|---|---|
 | Yürü, bak | WASD, fare | Solda sürükle, sağda sürükle |
-| Koş, eğil | Shift, C | Çubuğu sonuna kadar it, eğil düğmesi |
-| Al, kullan | E | El düğmesi ya da ekrana dokun |
-| Ahtapot Kol | Sol tık | El düğmesi |
-| Fener, maske | F, Q | Düğmeler |
-| İpucu | H | Soru işareti |
-| Duraklat | Esc | Çift çizgi |
+| Koş, eğil | Shift, C | Düğmeler |
+| Al, kullan | E | El düğmesi |
+| INKY'nin kolu | Sol tık | El düğmesi |
+| Işık, maske | F, Q | Düğmeler |
+| Eşyalar | 1, 2, 3, 4 | Simgeler |
+| Seslen (çok oyunculu) | 5, 6, 7, 8 | Konuşma balonu |
+| İpucu, dosya, ara | H, Tab, Esc | Düğmeler |
 
-Oyun kolu da desteklenir.
+Oyun kolu da desteklenir. Bir bulmacada 60 saniye ilerlemezsen çözüm yazılır, 60 saniye daha geçerse yerde yolu gösteren izler çıkar. Süre Ayarlar'dan değişir.
 
-## Bölümler
+## Çok oyunculu: Uzun Matine
 
-1. **Güvenlik odası:** öğretici, çizimlerden kapı şifresi
-2. **Pano odası:** Ahtapot Kol, sigorta, ana şalter
-3. **AVM meydanı:** Kıkır Kutusu, Vitrin Moda, Doğum Günü, Resim Atölyesi, Fotomatik ve sahnedeki Gıdık
-4. **Akvaryum:** cam tünel ve Balina
-5. **Derin Havuz:** üç vana, su baskını, kaçış
-6. **Kostüm deposu**
-7. **Çekirdek:** TEBESSÜM ve iki farklı son
+1 ile 6 kişi. Kayıp bantları toplayın, üç müzik kutusunu kurun, balinanın ağzından kaçın. HARROWQUIN'i SOLACE ya da içinizden biri oynatır. Hikâye kaydına dokunmaz.
 
-Bir bulmacada 60 saniye ilerlemezsen çözüm kartı çıkar. 60 saniye daha geçerse yerde yolu gösteren iz belirir. Süre Ayarlar'dan 30, 60, 120 saniye ya da kapalı seçilir.
+Bağlantı üç yoldan kurulur, oyun uygun olanı kendi seçer (`js/ag.js`):
+
+1. **claude.ai sayfası:** `room` yetkisi. Sayfayı açabilen ve oturum açmış kişiler katılır.
+2. **`sunucu.mjs`:** aynı adresi açan herkes katılır.
+3. **Sekmeler:** ikisi de yoksa aynı tarayıcının sekmeleri.
+
+Odayı en eski oyuncu yönetir; o çıkarsa sıradaki devralır.
+
+## Diller
+
+Türkçe, İngilizce, İspanyolca, Portekizce, Fransızca, Almanca, Rusça ve Arapça. Arayüz, altyazı, konuşmalar ve duvardaki yazılar birlikte değişir. Başka bir dil için Ayarlar > Dil bölümünden şablonu indirip çevir ve yükle. Bilgisayardaki Chrome'da tarayıcının çevirmeni de kullanılabilir.
+
+Depoya dil eklemek için `uretim/ceviri/<kod>.txt` yaz, `python diller.py` ve `python soz.py` çalıştır, `js/dil.js` içindeki `DILLER` listesine ekle.
 
 ## Klasörler
 
 | Klasör | İçerik |
 |---|---|
-| `js/` | Oyun kodu. `hikaye.js` olay akışı, `dunya.js` harita ve ışık, `canavar.js` yaratıklar |
+| `js/` | Oyun kodu. `hikaye.js` olay akışı, `bolum1-4.js` bölümler, `yan.js` yan oyunlar, `cok.js` çok oyunculu, `canavar.js` canavarlar |
 | `harita/`, `isik/` | Odalar, pişmiş ışık haritaları, yansımalar |
-| `model/`, `doku/`, `ses/`, `yazi/` | Yaratıklar, dokular ve çizimler, sesler ve replikler, yazı tipleri |
-| `uretim/` | Bunların hepsini üreten Python ve C++ betikleri. Oyunu oynamak için gerekmez |
+| `model/`, `doku/`, `ses/`, `yazi/`, `dil/` | Canavarlar, dokular ve çizimler, sesler, yazı tipleri, metinler |
+| `uretim/` | Bunları üreten Python ve C++ betikleri. Oyunu oynamak için gerekmez |
 
-Modeller, dokular, çizimler, müzik ve efektler bu depodaki betiklerle üretildi. Dışarıdan gelenler: three.js (MIT), yazı tipleri (Figtree, Grandstander, Rubik Wet Paint, SIL OFL 1.1) ve replikleri okuyan eSpeak NG sentezleyicisi. Lisans metinleri `js/vendor` ve `yazi` klasörlerinde.
+Modeller, dokular, çizimler, müzik ve efektler bu depodaki betiklerle üretildi. Dışarıdan gelenler: three.js (MIT), yazı tipleri (Figtree, Grandstander, Rubik Wet Paint, Pangolin, Nunito, Baloo Bhaijaan 2; hepsi SIL OFL 1.1) ve replikleri okuyan eSpeak NG sentezleyicisi. Lisans metinleri `js/vendor` ve `yazi` klasörlerinde.

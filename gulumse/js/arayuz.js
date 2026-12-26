@@ -9,7 +9,7 @@ export const U = { acik: null, geri: null, pano: null };
 export const yap = (e, k, ...c) => { const q = document.createElement(e); if (k) q.className = k; q.append(...c); return q; };
 const dug = (m, f, k) => { const b = yap('button', k); b.textContent = m; b.onclick = f; return b; };
 const EK = ['menu', 'duraklat', 'ayarlar', 'nasil', 'bolumler', 'dilSec', 'uyari', 'olum', 'son', 'yukle', 'cok'];
-export function ekran(ad) { for (const e of EK) $(e).hidden = e !== ad; U.acik = ad; const oyun = !ad; $('hud').hidden = !oyun; $('dokun').hidden = !(oyun && G.dokun); G.etkin = oyun && !U.pano; if (ad) birak(); bosalt(); if (ad && ad !== 'yukle') $(ad).querySelector('button:not(:disabled):not([hidden])')?.focus({ preventScroll: true }); }
+export function ekran(ad) { for (const e of EK) $(e).hidden = e !== ad; U.acik = ad; const oyun = !ad; $('hud').hidden = !oyun; $('dokun').hidden = !(oyun && G.dokun); G.etkin = oyun && !U.pano; if (ad) birak(); bosalt(); if (ad && ad !== 'yukle') $(ad).querySelector('button:not(:disabled):not([hidden]):not(#mDil)')?.focus({ preventScroll: true }); }
 export function dokunDurum() { document.body.classList.toggle('dk', G.dokun); document.body.classList.toggle('dik', innerHeight > innerWidth); $('dokun').hidden = !(U.acik === null && G.dokun && !U.pano); }
 addEventListener('resize', dokunDurum);
 export const T = k => t(k + (G.dokun ? '.m' : '')) === k + '.m' ? t(k) : t(k + (G.dokun ? '.m' : ''));   // telefonda farkli yazilan ipuclari
