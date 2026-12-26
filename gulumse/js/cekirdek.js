@@ -16,7 +16,7 @@ export const depo = {
   sil(k) { try { localStorage.removeItem(ANA + k); } catch { /* */ } },
 };
 export const VARSAYILAN = {
-  kalite: dokunmatik ? 1 : 2, olcek: 100, golge: dokunmatik ? 0 : 2, isilti: true, kum: true, sapma: true, toz: !dokunmatik || true, fov: dokunmatik ? 72 : 75, parlak: 100, fps: 0, fpsGoster: false, otoOlcek: true,
+  kalite: dokunmatik ? 1 : 2, olcek: 100, golge: dokunmatik ? 0 : 2, isilti: true, kum: true, sapma: true, toz: true, fov: dokunmatik ? 72 : 75, parlak: 100, fps: 0, fpsGoster: false, otoOlcek: true,
   ana: 90, muzik: 70, efekt: 100, konusma: 100, titresim: true,
   hassas: 100, tersY: false, dugme: 100, solak: false, kosuKilit: false, dokunHassas: 100,
   zorluk: 1, ipucu: 60, kan: true, altyazi: true, altyaziBoy: 100, nisan: true, ok: true,
@@ -27,10 +27,10 @@ const din = [];
 export const ayarDinle = f => din.push(f);
 export const ayarYaz = (k, v) => { ayar[k] = v; depo.koy('ayar', ayar); din.forEach(f => f(k, v)); };
 export const KALITE = [
-  { ad: 'Düşük', k: true, dpr: 1, post: false, msaa: 0, env: false },
-  { ad: 'Orta', k: true, dpr: 1.3, post: true, msaa: 0, env: true },
-  { ad: 'Yüksek', k: false, dpr: 1.5, post: true, msaa: 4, env: true },
-  { ad: 'Ultra', k: false, dpr: 2, post: true, msaa: 4, env: true },
+  { k: true, dpr: 1, post: false, msaa: 0, env: false },
+  { k: true, dpr: 1.3, post: true, msaa: 0, env: true },
+  { k: false, dpr: 1.5, post: true, msaa: 4, env: true },
+  { k: false, dpr: 2, post: true, msaa: 4, env: true },
 ];
 export const kalite = () => KALITE[ayar.kalite];
 // sahne zamani: duraklatinca durur

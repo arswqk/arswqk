@@ -2,9 +2,9 @@
 import math,json,struct,io,numpy as np
 from numba import njit,prange
 from PIL import Image
-EL,KAP,TOR,KUT,SIL,FIR,GUL,DUZ=range(8)   # elipsoit, kapsul, halka, kutu, silindir, firfir halka, gulus yuzeyi, duzlem
+EL,KAP,TOR,KUT,SIL,FIR,GUL,DUZ,ROM=range(9)   # elipsoit, kapsul, halka, kutu, silindir, firfir halka, gulus yuzeyi, duzlem
 ART,EKS,KES,BOYA=range(4)
-PLA,PEL,DERI,DIS,MET,GOZ,KUM=range(7)     # malzeme
+PLA,PEL,DERI,DIS,MET,GOZ,KUM,AYN,MUM=range(9)     # malzeme
 N=44
 @njit(fastmath=True,cache=True)
 def ilkel(q,x,y,z):
@@ -24,6 +24,7 @@ def ilkel(q,x,y,z):
     if t==5:
         r=math.sqrt(a*a+c*c); th=math.atan2(c,a); e=(r-s0)/s1; dy=b-math.sin(th*s4)*s3*min(1.,max(0.,e+.9)); return max(abs(dy)-s2,abs(r-s0)-s1)*.55
     if t==6: g=2*s0*a+s3*(1 if a>0 else -1)*0; return (b-(s0*a*a+s1*c))/math.sqrt(1+(2*s0*a)**2+s1*s1)
+    if t==8: u=(abs(a)/s0+abs(b)/s1-1)*s0*s1/math.sqrt(s0*s0+s1*s1); return max(u,abs(c)-s2)
     return b
 @njit(fastmath=True,cache=True)
 def alan(P,x,y,z):
@@ -70,21 +71,22 @@ def ys(a,b,x): t=min(1.,max(0.,(x-a)/(b-a))); return t*t*(3-2*t)
 def ince(m,x,y,z,o):  # malzemeye gore ince yukseklik; o: olcek (1 = insan boyu)
     x=x/o;y=y/o;z=z/o
     if m==0: f1,f2=vor(x*3.1+fbm(x*9,y*9,z*9,3,3)*.8,y*3.1+fbm(x*9,y*9,z*9,5,3)*.8,z*3.1,11); c=1-ys(0.,.028,f2-f1); return (-c*.0035*ys(.46,.6,fbm(x*2,y*2,z*2,21,2))+fbm(x*30,y*30,z*30,2,3)*.0006)*o
-    if m==1: return (fbm(x*120,y*60,z*120,4,2)*.0013+fbm(x*22,y*16,z*22,6,3)*.0035)*o
-    if m==2: f1,f2=vor(x*46,y*46,z*46,8); r=fbm(x*7+y*2,y*26,z*7,9,3); return (ys(0,.4,f2-f1)*.0018+r*.0045+fbm(x*90,y*90,z*90,10,2)*.0007)*o
+    if m==1: return (fbm(x*120,y*60,z*120,4,2)*.0007+fbm(x*22,y*16,z*22,6,3)*.0012)*o
+    if m==2: f1,f2=vor(x*46,y*46,z*46,8); r=fbm(x*7+y*2,y*26,z*7,9,3); return (ys(0,.4,f2-f1)*.0002+r*.0020+fbm(x*90,y*90,z*90,10,2)*.0003)*o
     if m==3: return (fbm(x*70,y*9,z*70,12,3)*.0022)*o
-    if m==4: return (fbm(x*24,y*24,z*24,14,4)*.0035)*o
-    if m==6: return (fbm(x*170,y*170,z*170,15,2)*.0007+fbm(x*14,y*22,z*14,16,3)*.0045)*o
+    if m==4: return (fbm(x*24,y*24,z*24,14,4)*.0014)*o
+    if m==6: return (fbm(x*170,y*170,z*170,15,2)*.0006+fbm(x*14,y*22,z*14,16,3)*.0022)*o
+    if m==8: return (fbm(x*16,y*5,z*16,18,3)*.0050+fbm(x*60,y*40,z*60,19,2)*.0006)*o
     return 0.
 @njit(fastmath=True,cache=True)
-def renk(P,x,y,z,o):   # renk rgb, malzeme, puruz, isima, kan
-    d=1e9; r=g=b=0.; m=0; ru=.5; em=0.; kn=0.; en=1e9
+def renk(P,x,y,z,o):   # renk rgb, malzeme, puruz, isima, kan, tuy
+    d=1e9; r=g=b=0.; m=0; ru=.5; em=0.; kn=0.; en=1e9; ty=0.
     for i in range(P.shape[0]):
         q=P[i]; op=int(q[1])
         if op==1 or op==2:
             if op==1 and q[5]>=0:
                 e=ilkel(q,x,y,z); w=1-ys(0.,max(q[2],.004*o),abs(e)) if e<.02*o else 0.
-                if w>0: r+=(q[5]-r)*w;g+=(q[6]-g)*w;b+=(q[7]-b)*w;ru+=(q[31]-ru)*w
+                if w>0: r+=(q[5]-r)*w;g+=(q[6]-g)*w;b+=(q[7]-b)*w;ru+=(q[31]-ru)*w;ty*=1-w
             continue
         if op==0 and q[25]>0:
             u=math.sqrt((x-q[26])**2+(y-q[27])**2+(z-q[28])**2)-q[25]
@@ -103,13 +105,15 @@ def renk(P,x,y,z,o):   # renk rgb, malzeme, puruz, isima, kan
             if q[38]>0: kn+=(1-kn)*w*q[38]
             else: r+=(R-r)*w;g+=(G-g)*w;b+=(B-b)*w; ru+=(q[31]-ru)*w; em+=(q[39]-em)*w
             if w>.5 and q[4]>=0: m=int(q[4])
+            if q[38]<=0: ty+=((q[40] if q[40]>=0 else (1. if int(q[4])==1 else 0.))-ty)*w
+            else: ty*=1-.5*w
             continue
         if i==0 or d>1e8: h=1.
         else: h=min(1.,max(0.,.5+.5*(d-e)/max(k*.6,.002*o)))
-        r+=(R-r)*h;g+=(G-g)*h;b+=(B-b)*h;ru+=(q[31]-ru)*h;em+=(q[39]-em)*h
+        r+=(R-r)*h;g+=(G-g)*h;b+=(B-b)*h;ru+=(q[31]-ru)*h;em+=(q[39]-em)*h;ty+=((q[40] if q[40]>=0 else (1. if int(q[4])==1 else 0.))-ty)*h
         if h>.5: m=int(q[4])
         hh=max(k-abs(d-e),0.)/k; d=min(d,e)-hh*hh*k*.25
-    return r,g,b,m,ru,em,kn
+    return r,g,b,m,ru,em,kn,ty
 @njit(fastmath=True,cache=True)
 def egim(P,x,y,z,e):
     a=alan(P,x+e,y-e,z-e);b=alan(P,x-e,y-e,z+e);c=alan(P,x-e,y+e,z-e);d=alan(P,x+e,y+e,z+e); u=a-b-c+d;v=-a-b+c+d;w=-a+b-c+d; l=math.sqrt(u*u+v*v+w*w)+1e-20; return u/l,v/l,w/l
@@ -147,12 +151,12 @@ def agirlik(P,V,nk,s):
             if D[b]<1e8: W[i,b]=math.exp(-(D[b]-dm)/s)
     return W
 @njit(parallel=True,fastmath=True,cache=True)
-def pisir(Ps,PO,sahip,X,NN,T,B,o,ao_r):   # her texel: renk3, n2, puruz, kan, isima, ao
-    R=np.zeros((X.shape[0],9),np.float32)
+def pisir(Ps,PO,sahip,X,NN,T,B,o,ao_r,KIR):   # her texel: renk3, n2, puruz, kan, isima, ao
+    R=np.zeros((X.shape[0],10),np.float32)
     for i in prange(X.shape[0]):
         P=Ps[PO[sahip[i]]:PO[sahip[i]+1]]; x,y,z=X[i]; e=.0012*o
         for _ in range(3): d=alan(P,x,y,z);a,b,c=egim(P,x,y,z,e);d=max(-.03*o,min(.03*o,d));x-=a*d;y-=b*d;z-=c*d
-        nx,ny,nz=egim(P,x,y,z,e); r,g,bb,m,ru,em,kn=renk(P,x,y,z,o)
+        nx,ny,nz=egim(P,x,y,z,e); r,g,bb,m,ru,em,kn,ty=renk(P,x,y,z,o)
         h0=ince(m,x,y,z,o); q=.0011*o; hx=(ince(m,x+q,y,z,o)-h0)/q;hy=(ince(m,x,y+q,z,o)-h0)/q;hz=(ince(m,x,y,z+q,o)-h0)/q; dt=hx*nx+hy*ny+hz*nz
         mx=nx-(hx-dt*nx);my=ny-(hy-dt*ny);mz=nz-(hz-dt*nz); l=math.sqrt(mx*mx+my*my+mz*mz);mx/=l;my/=l;mz/=l
         ao=0.;w=1.;tw=0.
@@ -162,19 +166,19 @@ def pisir(Ps,PO,sahip,X,NN,T,B,o,ao_r):   # her texel: renk3, n2, puruz, kan, is
                 v=alan(Ps[PO[pp]:PO[pp+1]],x+nx*u,y+ny*u,z+nz*u); dd=min(dd,v)
             ao+=w*max(0.,u-max(dd,0.))/u;tw+=w;w*=.75
         ao=1-ao/tw; X_=x/o;Y_=y/o;Z_=z/o
-        kir=ys(.45,.8,fbm(X_*5,Y_*5,Z_*5,41,4)); kir=min(1.,kir*.55+(1-ao)*.75); kk=1.
+        kir=ys(.45,.8,fbm(X_*5,Y_*5,Z_*5,41,4)); kir=min(1.,kir*KIR+(1-ao)*.55); kk=1.
         if m==0: f1,f2=vor(X_*3.1+fbm(X_*9,Y_*9,Z_*9,3,3)*.8,Y_*3.1+fbm(X_*9,Y_*9,Z_*9,5,3)*.8,Z_*3.1,11); kk=1-.85*(1-ys(0.,.03,f2-f1))*ys(.46,.6,fbm(X_*2,Y_*2,Z_*2,21,2))
         elif m==1 or m==6: kk=.86+.28*fbm(X_*150,Y_*60,Z_*150,4,2)
-        elif m==2: f1,f2=vor(X_*46,Y_*46,Z_*46,8); kk=(.7+.3*ys(0,.3,f2-f1))*(.75+.5*fbm(X_*7+Y_*2,Y_*26,Z_*7,9,3))
+        elif m==2: f1,f2=vor(X_*46,Y_*46,Z_*46,8); kk=(.90+.10*ys(0,.3,f2-f1))*(.80+.40*fbm(X_*7+Y_*2,Y_*26,Z_*7,9,3))
         elif m==3: kk=.8+.3*fbm(X_*70,Y_*9,Z_*70,12,3)
         elif m==4: pas=ys(.5,.62,fbm(X_*6,Y_*6,Z_*6,17,5)); r+=(.30-r)*pas;g+=(.13-g)*pas;bb+=(.055-bb)*pas;ru+=(.85-ru)*pas
-        kv=0. if m==5 else kir*(.72 if m!=0 else .5); r=r*kk*(1-kv*.72);g=g*kk*(1-kv*.82);bb=bb*kk*(1-kv*.9)
+        kv=0. if m==5 or m==7 else kir*(.72 if m!=0 else .5); r=r*kk*(1-kv*.72);g=g*kk*(1-kv*.82);bb=bb*kk*(1-kv*.9)
         N0,N1,N2=NN[i]; # T,B,N tabaninda coz
         t0,t1,t2=T[i];b0,b1,b2=B[i]; A=t0*t0+t1*t1+t2*t2;Bq=t0*b0+t1*b1+t2*b2;C=b0*b0+b1*b1+b2*b2;mt=mx*t0+my*t1+mz*t2;mb=mx*b0+my*b1+mz*b2;de=A*C-Bq*Bq
         if abs(de)<1e-12: nt=0.;nb=0.
         else: nt=(mt*C-mb*Bq)/de;nb=(A*mb-Bq*mt)/de
         nn=max(.15,mx*N0+my*N1+mz*N2); l=math.sqrt(nt*nt+nb*nb+nn*nn)
-        R[i,0]=r;R[i,1]=g;R[i,2]=bb;R[i,3]=nt/l;R[i,4]=nb/l;R[i,5]=min(1.,ru+.25*kir*(m!=5));R[i,6]=kn*(1-ys(.35,.75,fbm(X_*14,Y_*14,Z_*14,51,4))*.8);R[i,7]=em;R[i,8]=max(0.,min(1.,ao))
+        R[i,0]=r;R[i,1]=g;R[i,2]=bb;R[i,3]=nt/l;R[i,4]=nb/l;R[i,5]=0. if m==7 else max(.09,min(1.,ru+.25*kir*(m!=5)));R[i,6]=kn*(1-ys(.35,.75,fbm(X_*14,Y_*14,Z_*14,51,4))*.8);R[i,7]=em;R[i,8]=max(0.,min(1.,ao));R[i,9]=ty
     return R
 @njit(parallel=True,fastmath=True,cache=True)
 def bak(Ps,PO,goz,sag,yuk,ile,w,h,fov,o,uz,kan):  # hizli onizleme
@@ -191,7 +195,7 @@ def bak(Ps,PO,goz,sag,yuk,ile,w,h,fov,o,uz,kan):  # hizli onizleme
                 t+=d*.9
                 if t>uz: break
             if vur<0: I[j,i]=(.05,.055,.07);continue
-            P=Ps[PO[vur]:PO[vur+1]]; nx,ny,nz=egim(P,x,y,z,.001*o); r,g,b,m,ru,em,kn=renk(P,x,y,z,o)
+            P=Ps[PO[vur]:PO[vur+1]]; nx,ny,nz=egim(P,x,y,z,.001*o); r,g,b,m,ru,em,kn,ty=renk(P,x,y,z,o)
             q=.0012*o;h0=ince(m,x,y,z,o);hx=(ince(m,x+q,y,z,o)-h0)/q;hy=(ince(m,x,y+q,z,o)-h0)/q;hz=(ince(m,x,y,z+q,o)-h0)/q;nx-=hx;ny-=hy;nz-=hz;l=math.sqrt(nx*nx+ny*ny+nz*nz);nx/=l;ny/=l;nz/=l
             kn*=kan; r+=(.2-r)*kn;g+=(.005-g)*kn;b+=(.01-b)*kn; ru+=(.15-ru)*kn
             ao=0.
@@ -200,8 +204,8 @@ def bak(Ps,PO,goz,sag,yuk,ile,w,h,fov,o,uz,kan):  # hizli onizleme
                 for p in range(PO.shape[0]-1): dd=min(dd,alan(Ps[PO[p]:PO[p+1]],x+nx*uu,y+ny*uu,z+nz*uu))
                 ao+=max(0.,uu-dd)/uu*.25
             ao=max(0.,1-ao)
-            for L in range(2):
-                lx,ly,lz,kr,kg,kb=(.55,.6,.58,2.3,2.1,1.8) if L==0 else (-.75,.15,-.6,.35,.6,1.0)
+            for L in range(3):
+                lx,ly,lz,kr,kg,kb=(.55,.6,.58,2.2,2.0,1.75) if L==0 else ((-.75,.25,-.6,.9,1.2,1.7) if L==1 else (-.6,.1,.75,.35,.4,.5))
                 lx2=lx*ile[2]*-1+lz*ile[0]*-1;lz2=lx*ile[0]*1+lz*ile[2]*-1; 
                 nl=max(0.,nx*lx2+ny*ly+nz*lz2); ha=lx2-dx;hb=ly-dy;hc=lz2-dz;l=math.sqrt(ha*ha+hb*hb+hc*hc);nh=max(0.,(nx*ha+ny*hb+nz*hc)/l);sp=nh**(2/(ru*ru+.02))*(.04+.25*(1-ru))
                 I[j,i,0]+=(r*nl+sp*nl)*kr;I[j,i,1]+=(g*nl+sp*nl)*kg;I[j,i,2]+=(b*nl+sp*nl)*kb
@@ -218,7 +222,7 @@ def hx(s):
     c=[int(s[i:i+2],16)/255 for i in(0,2,4)]; return [v**2.2 for v in c]
 class Parca:
     def __init__(s,ad,ucgen,ucgen2,adim,sinir=None): s.ad,s.u,s.u2,s.h,s.L,s.sinir=ad,ucgen,ucgen2,adim,[],sinir
-    def ekle(s,tip,c,boy,r='ffffff',kemik=0,k=.02,op=ART,R=None,mat=PLA,pu=.5,desen=0,r2=None,f=1,f2=1,em=0,kan=0,dag=0,olc=None):
+    def ekle(s,tip,c,boy,r='ffffff',kemik=0,k=.02,op=ART,R=None,mat=PLA,pu=.5,desen=0,r2=None,f=1,f2=1,em=0,kan=0,dag=0,olc=None,tuy=-1):
         q=np.zeros(N); q[0]=tip;q[1]=op;q[2]=k;q[3]=-1;q[4]=mat; q[5:8]=hx(r) if r is not None else -1; q[8:11]=c; R=np.eye(3) if R is None else np.array(R); q[11:20]=R.T.ravel(); q[20:20+len(boy)]=boy
         if op==ART:
             if tip==EL: q[25]=max(boy);q[26:29]=c
@@ -226,8 +230,9 @@ class Parca:
             elif tip==TOR: q[25]=boy[0]*max(boy[2:4])+boy[1];q[26:29]=c
             elif tip==KUT: q[25]=np.linalg.norm(boy[:3]);q[26:29]=c
             elif tip==SIL: q[25]=math.hypot(max(boy[0],boy[2]),boy[1]);q[26:29]=c
+            elif tip==ROM: q[25]=max(boy[:3])*1.2;q[26:29]=c
             elif tip==FIR: q[25]=boy[0]+boy[1]+boy[3];q[26:29]=c
-        q[30]=desen;q[31]=pu;q[32:35]=hx(r2) if r2 else 0;q[35]=f;q[36]=f2;q[37]=dag;q[38]=kan;q[39]=em; s.L.append((q,kemik)); return s
+        q[30]=desen;q[31]=pu;q[32:35]=hx(r2) if r2 else 0;q[35]=f;q[36]=f2;q[37]=dag;q[38]=kan;q[39]=em;q[40]=tuy; s.L.append((q,kemik)); return s
     def el(s,c,r,renk='ffffff',kemik=0,**k): return s.ekle(EL,c,[r]*3 if np.isscalar(r) else r,renk,kemik,**k)
     def kap(s,a,b,ra,rb,renk='ffffff',kemik=0,**k): return s.ekle(KAP,a,list(np.array(b,float)-np.array(a,float))+[ra,rb],renk,kemik,R=yone(np.array(b,float)-np.array(a,float)),**k)
     def zin(s,P,r,renk='ffffff',kemik=0,**k):
@@ -238,9 +243,10 @@ class Parca:
     def sil(s,c,r,h,renk='ffffff',kemik=0,r2_=None,yuv=.005,**k): return s.ekle(SIL,c,[r,h,r if r2_ is None else r2_,yuv],renk,kemik,**k)
     def fir(s,c,R_,g,kal,dal,n,renk='ffffff',kemik=0,**k): return s.ekle(FIR,c,[R_,g,kal,dal,n],renk,kemik,**k)
     def gul(s,c,eg,z,**k): return s.ekle(GUL,c,[eg,z],None,0,**k)
+    def rom(s,c,h,renk='ffffff',kemik=0,**k): return s.ekle(ROM,c,h,renk,kemik,**k)
     def duz(s,c,yon,**k): return s.ekle(DUZ,c,[0],None,0,R=yone(yon),**k)
 class Model:
-    def __init__(s,ad,olcek=1.): s.ad,s.o,s.P,s.K=ad,olcek,[],[]
+    def __init__(s,ad,olcek=1.,kir=.25): s.ad,s.o,s.P,s.K,s.kir=ad,olcek,[],[],kir
     def kemik(s,ad,ana,p): s.K.append((ad,ana,p))
     def parca(s,*a,**k): p=Parca(*a,**k); s.P.append(p); return p
     def derle(s,secim=None):
@@ -249,8 +255,19 @@ class Model:
             if secim and p.ad not in secim: continue
             A=np.array([q for q,_ in p.L]); A[:,3]=[kad.index(k) if isinstance(k,str) else k for _,k in p.L]; L.append(A);O.append(O[-1]+len(A))
         return np.ascontiguousarray(np.concatenate(L)),np.array(O)
-    def onizle(s,yol,acilar=((0,0),),hedef=(0,1.2,0),uzak=4,fov=.75,w=420,h=640,kan=1.,secim=None):
+    def pozla(s,P,O,poz,secim=None):   # onizleme icin iskelet pozu: {kemik:(rx,ry,rz[,olcek])}
+        kad=[k[0] for k in s.K]; G=[]
+        for i,(a,ana,p) in enumerate(s.K):
+            v=poz.get(a,(0,0,0)); ob=np.array(p,float); yr=ob-(np.array(s.K[kad.index(ana)][2],float) if ana else 0); R0,t0=G[kad.index(ana)] if ana else (np.eye(3),np.zeros(3)); kay=np.array(v[3],float) if len(v)>3 else 0; G.append((R0@rot(*v[:3]),t0+R0@(yr+kay)))
+        sir=[p for p in s.P if not secim or p.ad in secim]
+        for j,p in enumerate(sir):
+            ilk=next(kad.index(k) if isinstance(k,str) else k for (q,k) in p.L if q[1]==0)
+            for i in range(O[j],O[j+1]):
+                q=P[i]; b=int(q[3]) if q[1]==0 else (int(q[3]) if q[3]>0 else ilk); R,t=G[b]; o=np.array(s.K[b][2],float); q[8:11]=R@(q[8:11]-o)+t; q[26:29]=R@(q[26:29]-o)+t; q[11:20]=(R@q[11:20].reshape(3,3).T).T.ravel()
+                if q[0]==1: q[20:23]=R@q[20:23]
+    def onizle(s,yol,acilar=((0,0),),hedef=(0,1.2,0),uzak=4,fov=.75,w=420,h=640,kan=1.,secim=None,poz=None):
         P,O=s.derle(secim); im=[]
+        if poz: s.pozla(P,O,poz,secim)
         for ya,eg in acilar:
             a,b=math.radians(ya),math.radians(eg); ile=-np.array([math.sin(a)*math.cos(b),math.sin(b),math.cos(a)*math.cos(b)]); sag=np.array([math.cos(a),0,-math.sin(a)]); yuk=np.cross(sag,ile); goz=np.array(hedef,float)-ile*uzak
             I=bak(P,O,goz,sag,yuk,ile,w,h,fov,s.o,uzak*2.5,kan); im.append(I)
@@ -273,10 +290,11 @@ class Model:
         D=doku; ti,bc=raster(uv*D,F2,D); m=ti>=0; t=ti[m]; w=bc[m]; tr=F2[t]; X=(V[tr]*w[...,None]).sum(1); NN=(NR[tr]*w[...,None]).sum(1);NN/=np.linalg.norm(NN,axis=1,keepdims=True)+1e-12
         e1=V[tr[:,1]]-V[tr[:,0]];e2=V[tr[:,2]]-V[tr[:,0]];s1=uv[tr[:,1]]-uv[tr[:,0]];s2=uv[tr[:,2]]-uv[tr[:,0]]; ps=(np.cross(e1,e2)*NN).sum(1)<0; e1[ps],e2[ps]=e2[ps],e1[ps].copy(); s1[ps],s2[ps]=s2[ps],s1[ps].copy()
         q1=np.cross(e2,NN);q0=np.cross(NN,e1);T=q1*s1[:,:1]+q0*s2[:,:1];B=q1*s1[:,1:]+q0*s2[:,1:]; dt=np.sqrt(np.maximum((T*T).sum(1),(B*B).sum(1)))[:,None]+1e-20
-        R=pisir(Pt,O,S[tr[:,0]].astype(np.int64),X,NN,T/dt,B/dt,s.o,.16*s.o); A=np.zeros((D,D,9),np.float32);A[...,5]=.6;A[...,8]=1;A[m]=R; ix=distance_transform_edt(~m,return_distances=False,return_indices=True); A=A[ix[0],ix[1]]
-        c=np.clip(A[...,:3],0,1)**(1/2.2); nm=np.stack([A[...,3]*.5+.5,A[...,4]*.5+.5,np.clip(A[...,5],.04,1)],-1); mk=np.clip(A[...,6:9],0,1)
+        R=pisir(Pt,O,S[tr[:,0]].astype(np.int64),X,NN,T/dt,B/dt,s.o,.16*s.o,s.kir); A=np.zeros((D,D,10),np.float32);A[...,5]=.6;A[...,8]=1;A[m]=R; ix=distance_transform_edt(~m,return_distances=False,return_indices=True); A=A[ix[0],ix[1]]
+        c=np.clip(A[...,:3],0,1)**(1/2.2); nm=np.stack([A[...,3]*.5+.5,A[...,4]*.5+.5,np.clip(A[...,5],0,1)],-1); mk=np.clip(A[...,6:9],0,1)
         ek='_m' if seviye else ''
         for a,b in(('_c',c),('_n',nm),('_x',mk)): Image.fromarray((b*255+.5).astype(np.uint8)).save(f'{cik}/{s.ad}{ek}{a}.webp',quality=q,method=4)
+        if A[...,9].max()>.05: Image.fromarray((np.clip(A[...,9],0,1)*255+.5).astype(np.uint8)).resize((512,512),Image.BOX).save(f'{cik}/{s.ad}{ek}_k.webp',quality=90,method=4)
         kad=[k[0] for k in s.K]; J=W=None
         if s.K:
             W=np.zeros((len(V),len(s.K)),np.float32)

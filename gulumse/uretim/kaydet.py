@@ -70,6 +70,11 @@ def yaz(K,D,T):
     for o,od in K.odalar.items():
         x0,x1,z0,z1,h=od['k'];su=o in('tank','derin');ad=5. if su else 2.;nx=max(1,round((x1-x0)/ad));nz=max(1,round((z1-z0)/ad));xs=x0+(np.arange(nx)+.5)*(x1-x0)/nx;zs=z0+(np.arange(nz)+.5)*(z1-z0)/nz;Z,X=np.meshgrid(zs,xs,indexing='ij');P=np.stack([X.ravel(),np.full(X.size,4. if su else 1.3),Z.ravel()],1);SON[o]=(x0,z0,x1,z1,nx,nz,ekle(np.repeat(P,6,0),np.tile(E6,(len(P),1))))
     orn=np.concatenate(orn);isk=np.array(K.isik,np.float32)
+    KAZ=dict(avlu=1.75,fabrika=1.5,poised=1.75,parti=1.25,tiyatro=1.45,atari=1.4,akvaryum=1.5,izleme=1.8,bakim=2.,depo=2.3,arsiv=2.7,besik=1.4,guven=1.1,servis=1.2,pano=1.2,atolye=1.2)
+    for q in isk:
+        for o,od in K.odalar.items():
+            a=od['k']
+            if a[0]-.3<=q[0]<=a[1]+.3 and a[2]-.3<=q[2]<=a[3]+.3: q[4:7]*=KAZ.get(o,1.); break
     with open(f'{T}/g.bin','wb') as f: f.write(struct.pack('<iii',len(tri),len(isk),len(orn)));f.write(tri.tobytes());f.write(isk.tobytes());f.write(orn.tobytes())
     print(f'{len(tri)} ucgen, {len(isk)} isik, {len(orn)} ornek noktasi, kurulum {time.time()-t0:.1f}s',flush=True)
     if not os.path.exists(f'{T}/pisir') or os.path.getmtime(f'{T}/pisir')<os.path.getmtime('pisir.cpp'): subprocess.check_call(['g++','-O3','-march=native','-ffast-math','-o',f'{T}/pisir','pisir.cpp','-lembree4','-lpthread'])

@@ -19,7 +19,7 @@ function itDik(x, z, r, x0, z0, x1, z1) {
 export function it(p, r, boy, taban = 0) {
   let c = false; for (let k = 0; k < 3; k++) { let d = false; for (const b of hepsi()) if (b.y0 < taban + boy && b.y1 > taban + .32) d = itKutu(p, r, b) || d; for (const q of daire) if (q.y0 < boy && q.y1 > .3) { const dx = p.x - q.x, dz = p.z - q.z, u = Math.hypot(dx, dz); if (u < q.r + r) { const f = (q.r + r) / (u || 1); p.x = q.x + dx * f; p.z = q.z + dz * f; d = true; } } if (!d) break; c = true; } return c;
 }
-export function dolu(x, z, r, boy = 1.6) { const p = { x, z }; for (const b of hepsi()) if (b.y0 < boy && b.y1 > .32 && itKutu({ x: p.x, z: p.z }, r, b)) return true; for (const q of daire) if (q.y1 > .3 && Math.hypot(x - q.x, z - q.z) < q.r + r) return true; return false; }
+export function dolu(x, z, r, boy = 1.6, L = null) { const p = { x, z }; for (const b of L || hepsi()) if (b.y0 < boy && b.y1 > .32 && itKutu({ x: p.x, z: p.z }, r, b)) return true; for (const q of daire) if (q.y1 > .3 && Math.hypot(x - q.x, z - q.z) < q.r + r) return true; return false; }
 export function isin(o, dx, dy, dz, mx = 40) {
   let t = mx; for (const b of hepsi()) {
     let ox = o.x, oz = o.z, x = dx, z = dz, x0 = b.x0, x1 = b.x1, z0 = b.z0, z1 = b.z1; if (b.c !== undefined) { const u = o.x - b.cx, v = o.z - b.cz; ox = u * b.c - v * b.s; oz = u * b.s + v * b.c; x = dx * b.c - dz * b.s; z = dx * b.s + dz * b.c; x0 = -b.hx; x1 = b.hx; z0 = -b.hz; z1 = b.hz; }
@@ -31,9 +31,13 @@ export function gorur(a, b, pay = .2) { const dx = b.x - a.x, dy = b.y - a.y, dz
 const H = .4;
 class Ag {
   constructor(x0, z0, x1, z1) { Object.assign(this, { x0, z0, nx: Math.ceil((x1 - x0) / H), nz: Math.ceil((z1 - z0) / H) }); this.kur(); }
-  kur() { this.b = new Uint8Array(this.nx * this.nz); for (let j = 0; j < this.nz; j++) for (let i = 0; i < this.nx; i++) if (dolu(this.x0 + (i + .5) * H, this.z0 + (j + .5) * H, .4)) this.b[j * this.nx + i] = 1; this.surum = (this.surum || 0) + 1; }
+  kur() { // kutulari 4 m'lik gozlere dagitip yalniz yakindakileri sina
+    const Q = 4, ax = Math.ceil(this.nx * H / Q), az = Math.ceil(this.nz * H / Q), g = Array.from({ length: ax * az }, () => []); this.b = new Uint8Array(this.nx * this.nz);
+    for (const b of hepsi()) { let x0 = b.x0, x1 = b.x1, z0 = b.z0, z1 = b.z1; if (b.c !== undefined) { const u = Math.hypot(b.hx, b.hz); x0 = b.cx - u; x1 = b.cx + u; z0 = b.cz - u; z1 = b.cz + u; } const i0 = Math.max(0, Math.floor((x0 - .5 - this.x0) / Q)), i1 = Math.min(ax - 1, Math.floor((x1 + .5 - this.x0) / Q)), j0 = Math.max(0, Math.floor((z0 - .5 - this.z0) / Q)), j1 = Math.min(az - 1, Math.floor((z1 + .5 - this.z0) / Q)); for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) g[j * ax + i].push(b); }
+    for (let j = 0; j < this.nz; j++) for (let i = 0; i < this.nx; i++) if (dolu(this.x0 + (i + .5) * H, this.z0 + (j + .5) * H, .4, 1.6, g[Math.floor(j * H / Q) * ax + Math.floor(i * H / Q)])) this.b[j * this.nx + i] = 1; this.surum = (this.surum || 0) + 1;
+  }
   h(x, z) { const i = Math.floor((x - this.x0) / H), j = Math.floor((z - this.z0) / H); return i < 0 || j < 0 || i >= this.nx || j >= this.nz ? -1 : j * this.nx + i; }
-  bos(k) { if (k < 0) return -1; if (!this.b[k]) return k; const i0 = k % this.nx, j0 = (k / this.nx) | 0; for (let r = 1; r < 9; r++) { let e = 1e9, q = -1; for (let j = -r; j <= r; j++) for (let i = -r; i <= r; i++) { const a = i0 + i, c = j0 + j; if (a < 0 || c < 0 || a >= this.nx || c >= this.nz || this.b[c * this.nx + a]) continue; const d = i * i + j * j; if (d < e) { e = d; q = c * this.nx + a; } } if (q >= 0) return q; } return -1; }
+  bos(k) { if (k < 0) return -1; if (!this.b[k]) return k; const i0 = k % this.nx, j0 = (k / this.nx) | 0; for (let r = 1; r < 12; r++) { let e = 1e9, q = -1; for (let j = -r; j <= r; j++) for (let i = -r; i <= r; i++) { const a = i0 + i, c = j0 + j; if (a < 0 || c < 0 || a >= this.nx || c >= this.nz || this.b[c * this.nx + a]) continue; const d = i * i + j * j; if (d < e) { e = d; q = c * this.nx + a; } } if (q >= 0) return q; } return -1; }
   alan(x, z) {
     const s = this.bos(this.h(x, z)), n = this.nx * this.nz, d = new Uint16Array(n).fill(65535); if (s < 0) return d; const q = new Int32Array(n * 2); let a = 0, b = 0; q[b++] = s; d[s] = 0; const nx = this.nx, K = [1, -1, nx, -nx]; while (a < b) { const c = q[a++], e = d[c] + 1, i = c % nx; for (const k of K) { const m = c + k; if (m < 0 || m >= n || (k === 1 && i === nx - 1) || (k === -1 && i === 0) || this.b[m] || d[m] <= e) continue; d[m] = e; q[b++] = m; } } return d;
   }
@@ -42,6 +46,6 @@ class Ag {
     let k = this.bos(this.h(x, z)); if (k < 0 || d[k] === 65535) return null; let iyi = null; const nx = this.nx; for (let s = 0; s < 34 && d[k] > 0; s++) { let m = k, e = d[k]; for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]]) { const q = k + a + b * nx; if (q < 0 || q >= d.length || d[q] === 65535) continue; if (a && b && (this.b[k + a] || this.b[k + b * nx])) continue; if (d[q] < e) { e = d[q]; m = q; } } if (m === k) break; k = m; const px = this.x0 + (k % nx + .5) * H, pz = this.z0 + (((k / nx) | 0) + .5) * H; if (s < 2 || this.duz(x, z, px, pz)) iyi = { x: px, z: pz, u: d[k] }; else break; } return iyi;
   }
 }
-export let ag = null; let agAd = ''; const BOLGE = { akv: [-15, -81, 43.4, -20.6], avm: [-32.4, -30, 32.4, 38], cek: [83, -15.6, 131, 15.6] };
+export let ag = null; let agAd = ''; const BOLGE = { avm: [-56.4, -34, 62.4, 51.2], akv: [-20.4, -126.4, 65.6, -31.6], cek: [100.4, -18.8, 190.8, 18.8] };
 export function agSec(ad) { if (agAd !== ad || !ag) { agAd = ad; ag = new Ag(...BOLGE[ad]); } return ag; }
 export function agYenile() { ag?.kur(); }

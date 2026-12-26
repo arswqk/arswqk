@@ -153,5 +153,5 @@ def yumusat(Y,k):
 @njit(parallel=True,fastmath=True,cache=True)
 def toplu_renk(P,V,o):
     C=np.zeros((V.shape[0],3))
-    for i in prange(V.shape[0]): r,g,b,m,ru,em,kn=renk(P,V[i,0],V[i,1],V[i,2],o); C[i,0]=r+(.16-r)*kn;C[i,1]=g*(1-kn*.97);C[i,2]=b*(1-kn*.97)
+    for i in prange(V.shape[0]): r,g,b,m,ru,em,kn,_t=renk(P,V[i,0],V[i,1],V[i,2],o); C[i,0]=r+(.16-r)*kn;C[i,1]=g*(1-kn*.97);C[i,2]=b*(1-kn*.97)
     return C

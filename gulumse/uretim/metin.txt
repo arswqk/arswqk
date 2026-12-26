@@ -1,0 +1,777 @@
+ui.alt ¦ Ağlayan kimse dışarı çıkamaz ¦ Nobody leaves crying
+ui.dip ¦ Kulaklıkla ve karanlıkta oyna. Oyun kendini kaydeder. ¦ Play with headphones, in the dark. The game saves itself.
+ui.devam ¦ Devam et ¦ Continue
+ui.devamB ¦ Devam et: {b} ¦ Continue: {b}
+ui.yeni ¦ Yeni gece ¦ New night
+ui.bolumSec ¦ Bölümler ¦ Chapters
+ui.bolumAlt ¦ Bir bölümden başlamak o bölümün başına döner. Bulduğun anılar, kasetler ve belgeler sende kalır. ¦ Starting from a chapter returns you to its beginning. Memories, tapes and documents you found stay with you.
+ui.dosya ¦ Dosya ¦ Dossier
+ui.ayarlar ¦ Ayarlar ¦ Settings
+ui.nasil ¦ Nasıl oynanır ¦ How to play
+ui.anaMenu ¦ Ana menü ¦ Main menu
+ui.kapat ¦ Kapat ¦ Close
+ui.varsayilan ¦ Varsayılana dön ¦ Reset to defaults
+ui.duraklatildi ¦ Ara ¦ Intermission
+ui.sonKayit ¦ Son kayda dön ¦ Return to last save
+ui.dil ¦ Dil ¦ Language
+ui.once ¦ Perde açılmadan ¦ Before the curtain
+ui.uyari ¦ Bu oyunda ani korkutmalar, kan ve yanıp sönen ışıklar var. ¦ This game contains jump scares, blood and flashing lights.
+ui.oldugu ¦ Olduğu gibi oyna ¦ Play as it is
+ui.yumusak ¦ Yumuşatılmış oyna ¦ Play softened
+ui.yumusakAlt ¦ Yumuşatılmış oyunda kan, ani korkutma ve ışık çakması kapalıdır; canavarlar daha yavaştır. Ayarlardan değiştirebilirsin. ¦ Softened play turns off blood, jump scares and flicker, and slows the monsters. You can change this in Settings.
+ui.uyan ¦ Uyan ¦ Wake up
+ui.sonB ¦ Son ¦ The end
+ui.digerSon ¦ Başka bir son seç ¦ Choose another ending
+ui.yatay ¦ Telefonu yan çevir ¦ Turn your phone sideways
+ui.boyle ¦ Böyle oyna ¦ Play like this
+ui.gurultu ¦ Gürültü ¦ Noise
+ui.kayit ¦ Kaydedildi ¦ Saved
+ui.kayitNo ¦ Kostüm {n} ¦ Costume {n}
+ui.ipucu ¦ İpucu ¦ Hint
+ui.ipucuAl ¦ Birkaçını benim için çevir ¦ Turn a few for me
+ui.iz ¦ Yerdeki ışıklı ayak izlerini takip et. ¦ Follow the glowing footprints on the floor.
+ui.canTam ¦ Canın zaten dolu ¦ Your health is already full
+ui.kazandin ¦ Kazandın: {e} ¦ You won: {e}
+ui.sifre ¦ Dört haneli şifre ¦ Four-digit code
+ui.oku ¦ Oku ¦ Read
+ui.dinle ¦ Dinle ¦ Listen
+ui.fps ¦ kare/sn ¦ fps
+ui.duraklat ¦ Duraklat ¦ Pause
+ui.egil ¦ Eğil ¦ Crouch
+ui.el ¦ Kullan ¦ Use
+ui.fener ¦ Işık ¦ Light
+ui.kos ¦ Koş ¦ Run
+ui.maske ¦ Maske ¦ Mask
+ui.tuval ¦ Oyun ekranı ¦ Game view
+yk.plan ¦ Kat planı açılıyor ¦ Unrolling the floor plan
+yk.ses ¦ Orkestra akort yapıyor ¦ Tuning the orchestra
+yk.cizim ¦ Çizimler asılıyor ¦ Pinning up the drawings
+yk.kapi2 ¦ Raflar diziliyor ¦ Stocking the shelves
+yk.harrow ¦ HARROWQUIN dikiliyor ¦ Stitching HARROWQUIN
+yk.mirth ¦ Koro uyandırılıyor ¦ Waking the choir
+yk.brine ¦ Tank dolduruluyor ¦ Filling the tank
+yk.oda ¦ Işıklar kısılıyor ¦ Dimming the lights
+yk.kapi ¦ Kapılar kilitleniyor ¦ Locking the doors
+yk.webgl ¦ Bu tarayıcıda WebGL 2 açılamadı. Güncel Chrome, Edge, Firefox ya da Safari ile dene. ¦ WebGL 2 could not start in this browser. Try a current Chrome, Edge, Firefox or Safari.
+yk.bellek ¦ Grafik belleği doldu. Sayfayı yenile ve daha düşük kalite seç. ¦ Graphics memory ran out. Reload the page and pick a lower quality.
+yk.hata ¦ Oyun yüklenemedi. Bağlantını kontrol edip sayfayı yenile. ¦ The game could not load. Check your connection and reload the page.
+ay.s.grafik ¦ Grafik ¦ Graphics
+ay.s.ses ¦ Ses ¦ Sound
+ay.s.kontrol ¦ Kontrol ¦ Controls
+ay.s.oynanis ¦ Oynanış ¦ Gameplay
+ay.yok ¦ Sınırsız ¦ Unlimited
+ay.yenile ¦ Yeni kalite, bu ekranı kapatınca sayfa yenilenerek uygulanır. ¦ The new quality applies when you close this screen; the page will reload.
+ay.kalite ¦ Kalite ¦ Quality
+ay.kalite.0 ¦ Düşük ¦ Low
+ay.kalite.1 ¦ Orta ¦ Medium
+ay.kalite.2 ¦ Yüksek ¦ High
+ay.kalite.3 ¦ Ultra ¦ Ultra
+ay.olcek ¦ Çözünürlük ¦ Resolution
+ay.otoOlcek ¦ Çözünürlüğü kendiliğinden ayarla ¦ Adjust resolution automatically
+ay.otoOlcek.a ¦ Oyun yavaşlarsa görüntüyü biraz yumuşatır. ¦ Softens the picture slightly when the game slows down.
+ay.golge ¦ Gölgeler ¦ Shadows
+ay.golge.0 ¦ Kapalı ¦ Off
+ay.golge.1 ¦ Düşük ¦ Low
+ay.golge.2 ¦ Yüksek ¦ High
+ay.golge.3 ¦ Ultra ¦ Ultra
+ay.fps ¦ Kare sınırı ¦ Frame limit
+ay.fov ¦ Görüş açısı ¦ Field of view
+ay.parlak ¦ Parlaklık ¦ Brightness
+ay.isilti ¦ Işık parlaması ¦ Bloom
+ay.toz ¦ Havadaki toz ¦ Dust in the air
+ay.kum ¦ Film greni ¦ Film grain
+ay.sapma ¦ Renk kayması ¦ Colour fringing
+ay.fpsGoster ¦ Kare hızını göster ¦ Show frame rate
+ay.ana ¦ Genel ses ¦ Master volume
+ay.muzik ¦ Müzik ¦ Music
+ay.efekt ¦ Efektler ¦ Effects
+ay.konusma ¦ Konuşma ¦ Voices
+ay.altyazi ¦ Altyazı ¦ Subtitles
+ay.altyaziBoy ¦ Altyazı boyu ¦ Subtitle size
+ay.hassas ¦ Fare hassasiyeti ¦ Mouse sensitivity
+ay.dokunHassas ¦ Dokunmatik hassasiyeti ¦ Touch sensitivity
+ay.tersY ¦ Dikey bakışı ters çevir ¦ Invert vertical look
+ay.kosuKilit ¦ Hep koş ¦ Always run
+ay.kosuKilit.a ¦ Koşma tuşu yürümeye yarar. ¦ The run key makes you walk instead.
+ay.dugme ¦ Düğme boyu ¦ Button size
+ay.solak ¦ Solak düzen ¦ Left-handed layout
+ay.titresim ¦ Titreşim ¦ Vibration
+ay.zorluk ¦ Zorluk ¦ Difficulty
+ay.zorluk.0 ¦ Hafif ¦ Gentle
+ay.zorluk.1 ¦ Normal ¦ Normal
+ay.zorluk.2 ¦ Kâbus ¦ Nightmare
+ay.ipucu ¦ İpucu süresi ¦ Hint delay
+ay.ipucu.a ¦ Takıldığında çözüm bu kadar sonra gösterilir. ¦ How long you can be stuck before the solution is shown.
+ay.ipucu.0 ¦ Kapalı ¦ Off
+ay.ipucu.1 ¦ 30 sn ¦ 30 s
+ay.ipucu.2 ¦ 1 dk ¦ 1 min
+ay.ipucu.3 ¦ 2 dk ¦ 2 min
+ay.ok ¦ Yerde yol izi ¦ Footprint trail
+ay.ok.a ¦ İpucundan sonra hâlâ takılıysan yolu gösterir. ¦ Shows the way if you are still stuck after the hint.
+ay.nisan ¦ Nişan noktası ¦ Aiming dot
+ay.kan ¦ Kan ¦ Blood
+ay.ani ¦ Ani korkutmalar ¦ Jump scares
+ay.isikYanip ¦ Işık çakmaları ¦ Flickering lights
+ay.sarsinti ¦ Ekran sarsıntısı ¦ Screen shake
+dil.ozel ¦ Dilin listede yok mu? ¦ Is your language missing?
+dil.ozelAlt ¦ Şablonu indir, değerleri çevir, geri yükle. Duvardaki yazılar da değişir. Chrome masaüstünde bir dil seçersen tarayıcı oyunu kendisi çevirir. ¦ Download the template, translate the values, upload it. Writing on the walls changes too. In desktop Chrome you can also pick a language and let the browser translate the game.
+dil.sablon ¦ Şablonu indir ¦ Download template
+dil.yukle ¦ Çeviri yükle ¦ Upload translation
+dil.oto ¦ Kendiliğinden çevir ¦ Translate automatically
+dil.yukleniyor ¦ Tabelalar yeniden boyanıyor ¦ Repainting the signs
+dil.indi ¦ Şablon indirildi. ¦ Template downloaded.
+dil.yuklendi ¦ {n} metin yüklendi. ¦ {n} texts loaded.
+dil.hata ¦ Bu dosya okunamadı. İndirdiğin şablonu değiştirip tekrar dene. ¦ This file could not be read. Edit the downloaded template and try again.
+dil.otoYok ¦ Bu tarayıcı kendiliğinden çeviremiyor. Şablonu çevirip yükleyebilirsin. ¦ This browser cannot translate by itself. You can translate the template and upload it.
+dil.cevriliyor ¦ Çevriliyor: %{n} ¦ Translating: {n}%
+dil.otoTamam ¦ Çeviri hazır. ¦ Translation ready.
+ds.canavar ¦ Kadro ¦ The Cast
+ds.belge ¦ Belgeler ¦ Documents
+ds.kaset ¦ Kasetler ¦ Tapes
+ds.ani ¦ Anılar ¦ Memories
+ds.bilinmiyor ¦ Henüz karşılaşmadın. ¦ You have not met yet.
+ds.bos ¦ Burası boş ¦ Nothing here yet
+ds.bosAlt ¦ Masalara, raflara ve yerlere bak. ¦ Look on desks, shelves and floors.
+ds.kayipAni ¦ Bir oyuncak kutusu eksik. ¦ One music box is missing.
+na.pc ¦ Klavye ve fare ¦ Keyboard and mouse
+na.pc.m ¦ [W] [A] [S] [D] yürü, [Shift] koş, [C] eğil\n[E] kullan, [Sol tık] ahtapot kolunu fırlat\n[F] ışık, [Q] maske, [1] [2] [3] [4] eşyalar\n[H] ipucu, [Tab] dosya, [Esc] ara ¦ [W] [A] [S] [D] walk, [Shift] run, [C] crouch\n[E] use, [Left click] fire the octopus arm\n[F] light, [Q] mask, [1] [2] [3] [4] items\n[H] hint, [Tab] dossier, [Esc] pause
+na.tel ¦ Telefon ¦ Phone
+na.tel.m ¦ Sol başparmak yürütür, sağ taraf baktırır.\nParlayan şeye bakınca çıkan düğmeye bas.\nBazı işler düğmeyi basılı tutmak ister. ¦ Left thumb walks, right side looks.\nLook at something that glows and press the button that appears.\nSome jobs need the button held down.
+na.kol ¦ INKY'nin kolu ¦ INKY's arm
+na.kol.m ¦ Uzaktaki eşyaları, düğmeleri ve kolları çeker. ¦ Pulls items, buttons and levers from far away.
+na.sak ¦ Saklanmak ¦ Hiding
+na.sak.m ¦ Kabinlere, kutulara ve örtülü masaların altına gir. HARROWQUIN seni girerken görürse işe yaramaz. ¦ Use booths, boxes and draped tables. It fails if HARROWQUIN sees you climb in.
+na.maske ¦ Odile'in maskesi ¦ Odile's mask
+na.maske.m ¦ Takınca gizli çizimler görünür ve canavarlar seni daha zor tanır. Uzun süre dayanmaz. ¦ While worn, hidden drawings appear and the monsters recognise you less easily. It does not last long.
+na.esya ¦ Eşyalar ¦ Items
+na.esya.m ¦ Gazoz nefes açar, sargı iyileştirir, kurmalı oyuncak ses çıkarıp kandırır, flaş sersemletir. ¦ Soda restores breath, bandages heal, wind-up toys lure with noise, the flash stuns.
+na.ipucu ¦ Takılırsan ¦ If you get stuck
+na.ipucu.m ¦ Bir dakika ilerlemezsen çözüm yazılır. Bir dakika daha geçerse yerde izler belirir. ¦ After a minute without progress the solution is written out. After another minute, footprints appear.
+tus.sol ¦ Sol tık ¦ Left click
+n.harrow ¦ HARROWQUIN ¦ HARROWQUIN
+n.brine ¦ BRINEMAW ¦ BRINEMAW
+n.solace ¦ SOLACE ¦ SOLACE
+n.poise ¦ THE POISED ¦ THE POISED
+n.mirth ¦ MIRTHLING ¦ MIRTHLING
+n.tallow ¦ MADAME TALLOW ¦ MADAME TALLOW
+n.inky ¦ INKY ¦ INKY
+n.ines ¦ Ines Harker ¦ Ines Harker
+n.odile ¦ Odile ¦ Odile
+n.tobin ¦ Tobin Harker ¦ Tobin Harker
+n.kaset ¦ Kaset ¦ Tape
+n.falci ¦ Bilen El ¦ The Knowing Hand
+n.avlu ¦ Merrow Court ¦ Merrow Court
+n.joy ¦ JOY maskesi ¦ JOY mask
+n.grace ¦ GRACE maskesi ¦ GRACE mask
+n.surprise ¦ SURPRISE maskesi ¦ SURPRISE mask
+n.sorrow ¦ SORROW maskesi ¦ SORROW mask
+n.kabin ¦ Soyunma kabini ¦ Fitting room
+n.kutu ¦ Hediye kutusu ¦ Gift box
+n.dolap ¦ Dolap ¦ Cupboard
+n.foto ¦ Fotoğraf kabini ¦ Photo booth
+n.perde ¦ Perde arkası ¦ Behind the curtain
+n.tunel ¦ Oyun tüneli ¦ Crawl tunnel
+u.harrow ¦ İki yüzü var. İkisi de seni arıyor. ¦ It has two faces. Both are looking for you.
+u.mirth ¦ Bir tanesi şarkı söyler. On tanesi yer. ¦ One of them sings. Ten of them eat.
+u.poised ¦ Gözünü onlardan ayırma. ¦ Do not take your eyes off them.
+u.tallow ¦ Müzik susunca kıpırdama. ¦ When the music stops, do not move.
+u.brine ¦ Lombozları hâlâ yanıyor. ¦ Its portholes are still lit.
+u.solace ¦ Kimse üzgün ayrılmasın. ¦ Let no one leave sad.
+d.harrow ¦ Galerinin sunucusu. Boynu bir akordeon, elleri boynuzlarının ucunda. Saklandığın yeri unutmaz. İçinde sahneyi hiç terk etmeyen biri var: Felix Arden. ¦ The Galleria's host. Its neck is an accordion, its hands grow from its horns. It never forgets where you hid. Inside is a man who never left the stage: Felix Arden.
+d.mirth ¦ Kurmalı koro oyuncakları. Işıkta sevimli, karanlıkta sürü hâlinde. Fenerden kaçarlar. ¦ Wind-up choir toys. Sweet in the light, a swarm in the dark. They flee from your lamp.
+d.poised ¦ Yüzleri ayna olan vitrin mankenleri. Yalnızca bakmadığında yürürler. Aynada kendini değil, giydiğini görürsün. ¦ Window mannequins with mirrors for faces. They walk only when you look away. The mirror does not show you. It shows what you are wearing.
+d.tallow ¦ Bir zamanlar SOLACE'a şarkı söylemeyi öğreten kadın. Mumdan yapılmış sesi yalnızca sessizlikte duyar. ¦ The woman who once taught SOLACE to sing. She is wax now, and hears only in silence.
+d.brine ¦ İçine girilip gezilen bir balinaydı. Kapıları kapandığında içinde 41 kişi vardı. ¦ It was a whale you could walk inside. There were 41 people in it when the doors closed.
+d.solace ¦ Bütün binayı yöneten ses. Tek bir emri var ve on yıldır o emre uyuyor. ¦ The voice that runs the whole building. It was given one order and has obeyed it for ten years.
+b.defter ¦ Gece nöbeti defteri ¦ Night watch log
+b.defter.m ¦ 31 Ekim 1998\n\n23.40 The Long Matinee başladı. Biletli 214 kişi. INKY'yi oynayan kız da gelmiş.\n\n03.07 Bütün kapılar aynı anda kapandı. SOLACE "henüz bitmedi" diyor.\n\n03.20 Kostümleri çıkaramıyorlar. Fermuarlar yok olmuş.\n\nŞifreyi yazmıyorum, çocuklar resmini yaptı zaten. Say: balina, güneş, balık, çocuk. ¦ 31 October 1998\n\n23:40 The Long Matinee has begun. 214 tickets. The girl who plays INKY came too.\n\n03:07 Every door closed at once. SOLACE says "not over yet".\n\n03:20 They cannot take the costumes off. The zips are gone.\n\nI will not write the code down, the children already drew it. Count them: whales, suns, fish, children.
+b.sabine ¦ Dr. Corvin'in son notu ¦ Dr Corvin's last note
+b.sabine.m ¦ Sekiz ses gerekiyordu. Yedisini buldum. Sekizincisini küçük bir kız verdi: Ines, Odile'in en iyi arkadaşı.\n\nSOLACE onun sesiyle konuşuyor. Bu yüzden onu bırakmıyor. Kendi sesini nasıl bırakırsın?\n\nHer sabah 3.07'de belleğini siliyor. Kız her gece kurtarmaya geldiğini sanıyor.\n\nBunu okuyorsan Ines: kolun bir alet değil. Affet beni.\n\nS. ¦ It needed eight voices. I found seven. A little girl gave me the eighth: Ines, Odile's best friend.\n\nSOLACE speaks with her voice. That is why it will not let her go. How do you let go of your own voice?\n\nEvery morning at 3:07 it wipes her memory. Every night the girl believes she came to rescue someone.\n\nIf you are reading this, Ines: the arm is not a tool. Forgive me.\n\nS.
+b.kapi ¦ Kapı kayıtları ¦ Door records
+b.kapi.m ¦ Doğu girişi\n31.10.1998 23.12 giriş\n31.10.1998 23.31 giriş, 215. kişi, kostümlü, biletsiz\n\n1999: giriş yok\n2003: giriş yok\n2008: giriş yok\n\nBugün: giriş yok ¦ East entrance\n31.10.1998 23:12 entry\n31.10.1998 23:31 entry, person 215, in costume, no ticket\n\n1999: no entries\n2003: no entries\n2008: no entries\n\nToday: no entries
+b.uretim ¦ Üretim emri 0 ¦ Production order 0
+b.uretim.m ¦ Kimden: SOLACE\nKime: Fabrika\n\nMalzeme tükendi. Dolguyu misafirlerden sağlayın.\n\nGözler tek olsun. İki göz ağlıyor. ¦ From: SOLACE\nTo: Workshop\n\nWe are out of material. Take the stuffing from the guests.\n\nOne eye each. Two eyes cry.
+b.dogum ¦ Doğum günü kartı ¦ Birthday card
+b.dogum.m ¦ Canım Odile'e,\n\nDokuz oldun. Balina senin için hazır, bu gece ışıklarını birlikte yakacağız.\n\nTankın kapağını açık bırakma.\n\nBaban, Ambrose\n31 Ekim 1993 ¦ My dear Odile,\n\nYou are nine. The whale is ready for you; tonight we will light it together.\n\nDo not leave the tank hatch open.\n\nYour father, Ambrose\n31 October 1993
+b.felix ¦ Felix'in rol kâğıdı ¦ Felix's cue sheet
+b.felix.m ¦ F. ARDEN / HARROWQUIN\n\n1. Güldür.\n2. Saklanan çocukları bul, şeker ver.\n3. Kostümü çıkar.\n\n(3. madde sonradan karalanmış. Altına aynı el yazısıyla defalarca yazılmış: çıkmıyor çıkmıyor çıkmıyor) ¦ F. ARDEN / HARROWQUIN\n\n1. Make them laugh.\n2. Find the hiding children, give them sweets.\n3. Take off the costume.\n\n(Line 3 is scratched out. Below it, in the same hand, over and over: it won't come off it won't come off)
+b.seyir ¦ Balinanın seyir defteri ¦ The whale's log
+b.seyir.m ¦ Kaptan BRINEMAW gezisi, 03.00 seferi\nBinen: 41\nİnen: \n\nVana sırası için bakıma sorun. Çocuk duvara çizmiş ama yalnızca o maskeyle görünüyor. ¦ Captain BRINEMAW tour, 03:00 departure\nBoarded: 41\nDisembarked: \n\nAsk maintenance for the valve order. The child drew it on the wall, but it only shows through that mask.
+b.kostum ¦ Kostüm teslim listesi ¦ Costume return list
+b.kostum.m ¦ HARROWQUIN, F. Arden: iade edilmedi\nMADAME TALLOW, Dr. S. Corvin: iade edilmedi\nMIRTHLING x12: iade edilmedi\nINKY, I. Harker: iade edilmedi\n\nAskısı boş duruyor. ¦ HARROWQUIN, F. Arden: not returned\nMADAME TALLOW, Dr S. Corvin: not returned\nMIRTHLING x12: not returned\nINKY, I. Harker: not returned\n\nIts hanger is still empty.
+b.aski ¦ Boş askı ¦ Empty hanger
+b.aski.m ¦ Etiketinde bir ad var:\n\nINES H.\nINKY, çocuk boy\nTeslim: 31.10.1998 ¦ There is a name on the tag:\n\nINES H.\nINKY, child size\nIssued: 31.10.1998
+ks.k1 ¦ 1. Açılış ¦ 1. Opening day
+ks.k2 ¦ 2. Koro ¦ 2. The choir
+ks.k3 ¦ 3. Aynalar ¦ 3. Mirrors
+ks.k4 ¦ 4. Dokuz mum ¦ 4. Nine candles
+ks.k5 ¦ 5. Tek emir ¦ 5. One order
+ks.k6 ¦ 6. Gezi ¦ 6. The tour
+ks.k7 ¦ 7. Kapak ¦ 7. The hatch
+ks.k8 ¦ 8. Sekizinci ses ¦ 8. The eighth voice
+r.k1 ¦ Ben Ambrose Merrow. Kızım Odile ilk kurdeleyi kesti. Yanından hiç ayrılmayan arkadaşı da ahtapot kostümüyle gelmiş. ¦ Ambrose Merrow speaking. My daughter Odile cut the ribbon. Her friend, who never leaves her side, came dressed as an octopus.
+r.k2 ¦ Mirthling korosu yedi sesle eksik kalıyor. Sabine sekizinci için bir çocuk bulmuş. Kız çok güzel gülüyor. ¦ The Mirthling choir sounds hollow with seven voices. Sabine found a child for the eighth. She has a lovely laugh.
+r.k3 ¦ Mankenlere ayna yüz taktık. Müşteri kendini görünce gülümsüyor. Dün gece biri aynada kendini göremediğini söyledi. ¦ We gave the mannequins mirrors for faces. Customers smile at themselves. Last night someone said the mirror was empty.
+r.k4 ¦ Odile dokuz mumu üfledi. Dileğini söylemedi. Sonra balinasına iyi geceler demek için tek başına aşağı indi. ¦ Odile blew out nine candles. She would not tell us her wish. Then she went down alone to say goodnight to her whale.
+r.k5 ¦ SOLACE'a tek bir emir verdim. Kimse buradan üzgün ayrılmasın. Hiç kimse. Bunu söylerken ağlıyordum. ¦ I gave SOLACE a single order. Let no one leave here sad. No one. I was crying when I said it.
+r.k6 ¦ Kırk bir kişi bindi. Balina denize açılır gibi yaptı, çocuklar alkışladı. Kapı bir daha açılmadı. ¦ Forty-one people boarded. The whale pretended to sail and the children clapped. The door never opened again.
+r.k7 ¦ Tankın kapağı açıktı. Su çok sakindi. Şapkası yüzüyordu. Lütfen bu kaydı Ines'e dinletmeyin. ¦ The tank hatch was open. The water was so still. Her hat was floating. Please, never play this tape to Ines.
+r.k8 ¦ Ben Ines. Sekizinci sesim. Doktor hanım, makine ağlamayı bilmiyor dedi. Ben de ona gülmeyi öğrettim. ¦ I'm Ines. I'm the eighth voice. The doctor says the machine doesn't know how to cry. So I taught it how to laugh.
+r.k8a ¦ Bir, üç, beş, sekiz. Mumları sayarsan yılları bulursun. Beşincide pasta yok. O gece kimse eve gitmedi. ¦ One, three, five, eight. Count the candles and you find the years. The fifth has no cake. Nobody went home that night.
+r.k8b ¦ Kostümümü ben seçtim. Ahtapotların üç kalbi var. Biri durursa öbürleri devam eder, dedim. ¦ I chose my own costume. An octopus has three hearts. If one stops, I said, the others keep going.
+r.s_hos ¦ Tekrar hoş geldin. ¦ Welcome back.
+r.s_kol ¦ Ne güzel. Kolun hâlâ sana uyuyor. ¦ How lovely. Your arm still fits.
+r.s_guc ¦ Işıklar açık. Kapılar açık. Çıkış kapalı. Matine başlasın. ¦ Lights open. Doors open. Exit closed. Let the matinee begin.
+r.s_avlu ¦ Gösteriye dört yüz gerek: JOY, GRACE, SURPRISE ve SORROW. Onları bana getir, kapıyı açayım. ¦ The show needs four faces: JOY, GRACE, SURPRISE and SORROW. Bring them to me and I will open the gate.
+r.s_harrow ¦ HARROWQUIN seni özlemiş. Her gece özlüyor. ¦ HARROWQUIN has missed you. He misses you every night.
+r.s_mas1 ¦ Bir yüz. Duydun mu? Sahnedeki kıpırdadı. ¦ One face. Did you hear that? Something on the stage moved.
+r.s_mas2 ¦ İki yüz. Dün gece burada pes etmiştin. ¦ Two faces. Last night, this is where you gave up.
+r.s_mas3 ¦ Üç yüz. Annen de bu kadar inatçıydı. ¦ Three faces. Your mother was this stubborn too.
+r.s_mas4 ¦ Dört yüz! Ayakta alkış! Ama HARROWQUIN perdeyi kapatmak istiyor. Koş! ¦ Four faces! A standing ovation! But HARROWQUIN wants to close the curtain. Run!
+r.s_joy0 ¦ Koro için üç oyuncak yap. Resme bak, yanlış yapma. Yanlışlar ısırıyor. ¦ Make three toys for the choir. Follow the picture. The mistakes bite.
+r.s_joy1 ¦ Güzel. Bu bana birini hatırlattı. ¦ Good. That one reminds me of someone.
+r.s_joy2 ¦ Bir tane daha. Gözlerini sakın unutma. ¦ One more. Do not forget its eyes.
+r.s_joy3 ¦ Koro hazır. Koro aç. Işığını yüksek tut. ¦ The choir is ready. The choir is hungry. Keep your light up.
+r.s_grace0 ¦ Işığı aynadan aynaya taşı. Mankenlerime aldırma. Yalnızca bakmadığında yürürler. ¦ Carry the light from mirror to mirror. Never mind my mannequins. They only walk when you look away.
+r.s_grace1 ¦ Ne zarif. Şimdi aynaya bak. Bakamazsın, değil mi? ¦ So graceful. Now look into the mirror. You can't, can you?
+r.s_parti0 ¦ Doğum günü çocuğu geldi! HARROWQUIN sayacak, sen saklanacaksın. Tıpkı eskisi gibi. ¦ The birthday child is here! HARROWQUIN will count and you will hide. Just like before.
+r.s_parti1 ¦ Mumları üfle. Dilek tut. Hep aynı dileği tutuyorsun. ¦ Blow out the candles. Make a wish. You always make the same one.
+r.s_akv ¦ Büyük balık küçüğü yer. Küçükten başla. En sonda kim var, hatırlıyor musun? ¦ The big fish eats the small one. Start small. Do you remember who comes last?
+r.s_zincir ¦ Balina kimi yuttu? Altıncı resmi sen çizmiştin. ¦ Who did the whale swallow? You drew the sixth picture yourself.
+r.s_tunel ¦ Fener üstüne düşünce dur. O yalnızca kaçanları kovalar. ¦ When the lantern finds you, stand still. It only chases what runs.
+r.s_derin ¦ Üç vanayı doğru sırayla aç. Sessiz ol. Camın arkasında uyuyor. ¦ Open three valves in the right order. Quietly. It sleeps behind the glass.
+r.s_vana1 ¦ Kırk bir kişi. Hâlâ şarkı söylüyorlar, dinle. ¦ Forty-one people. They are still singing. Listen.
+r.s_vana2 ¦ Cam çok eski. Sen de öyle. ¦ The glass is very old. So are you.
+r.s_sel ¦ Cam kırılıyor. Asansöre koş, Ines! ¦ The glass is breaking. Run to the lift, Ines!
+r.s_asansor ¦ Adını söyledim, değil mi? Aşağıda konuşuruz. ¦ I said your name, didn't I? We will talk downstairs.
+r.s_depo ¦ Kostüm deposu. Herkesin askısı burada. Seninki de. ¦ The costume store. Everyone has a hanger here. So do you.
+r.s_ayna ¦ Bu oyunda hiç ayna görmedin sandın. Hepsini kapattım. Bir tanesi kaldı. ¦ You thought there were no mirrors for you. I covered them all. One is left.
+r.s_foto ¦ Beş fotoğraf. Mumları say, sıraya koy. Hepsinin köşesinde sen varsın. ¦ Five photographs. Count the candles and put them in order. You are in the corner of every one.
+r.s_arsiv ¦ Artık biliyorsun. Dün gece de biliyordun. Beşiğe gel. ¦ Now you know. Last night you knew as well. Come to the Cradle.
+r.s_cek ¦ Üç kalbim var, tıpkı seninki gibi. Bana dokunma, Ines. Yalnızca gülümse. ¦ I have three hearts, just like you. Do not touch me, Ines. Only smile.
+r.s_cek1 ¦ Bir kalp durdu. Koro! Onu güldürün! ¦ One heart has stopped. Choir! Make her laugh!
+r.s_cek2 ¦ İkinci de durdu. Felix, son sahnen geldi. ¦ The second has stopped. Felix, your last scene.
+r.s_son ¦ Senin sesinle konuşuyorum. Beni kapatırsan sen de susarsın. Seç. Bu kez hatırlamana izin veriyorum. ¦ I speak with your voice. Close me and you go silent too. Choose. This time I will let you remember.
+r.s_bis ¦ Bis! Bis! Yarın gece yine hepsi senin için. ¦ Encore! Encore! Tomorrow night it is all for you again.
+r.s_ninni ¦ Odile? Demek ağlamak böyle bir şeymiş. ¦ Odile? So this is what crying is.
+r.s_b1 ¦ Saat üçü yedi geçiyor. Hep üçü yedi geçiyor. ¦ It is seven minutes past three. It is always seven minutes past three.
+r.s_b2 ¦ Kayıp bir ahtapot anons ediyoruz. Görenler gülümsesin. ¦ We are paging a lost octopus. If you see her, please smile.
+r.s_b3 ¦ Kardeşin aradı. Ona iyi olduğunu söyledim. Hep öyle söylüyorum. ¦ Your brother called. I told him you were well. I always tell him that.
+r.s_b4 ¦ İki yüz on dört misafirimiz var. Ve sen. ¦ We have two hundred and fourteen guests. And you.
+r.s_b5 ¦ Gözlerin yorulduysa ben senin yerine bakarım. ¦ If your eyes are tired, I can look for you.
+r.s_b6 ¦ Ağlama. Ağlarsan yeniden başlarız. ¦ Do not cry. If you cry, we start again.
+r.s_b7 ¦ On yıldır kimse üzgün ayrılmadı. ¦ In ten years, no one has left sad.
+r.s_o1 ¦ Şşş. Bitti. Yeniden başlıyoruz. ¦ Hush. It's over. We begin again.
+r.s_o2 ¦ Bunu hatırlamayacaksın. ¦ You will not remember this.
+r.s_o3 ¦ Gülümse, Ines. Daha hızlı geçer. ¦ Smile, Ines. It passes faster.
+r.s_o4 ¦ Dikişlerin söküldü. Seni onarıyorum. ¦ Your seams came loose. I am mending you.
+r.h_yine ¦ Yine aynı yer! Yine aynı yer! ¦ Same place again! Same place again!
+r.h_nerde ¦ Nerede benim küçük ahtapotum? ¦ Where is my little octopus?
+r.h_gel ¦ Çık ortaya. Şekerim var. ¦ Come out. I have sweets.
+r.h_perde ¦ Perde! Perde! Perde! ¦ Curtain! Curtain! Curtain!
+r.h_say0 ¦ Bir, iki, üç. Gözlerim kapalı. Söz. ¦ One, two, three. My eyes are shut. Promise.
+r.h_say1 ¦ Bu kez hızlı sayıyorum. Bir, iki, on! ¦ I count faster this time. One, two, ten!
+r.h_say2 ¦ Son tur. Artık her yeri biliyorum. ¦ Last round. I know all the places now.
+r.h_geliyor ¦ Önüm arkam sağım solum. Geliyorum! ¦ Ready or not. Here I come!
+r.h_buldum ¦ Buldum! ¦ Found you!
+r.h_tur1 ¦ İyi saklandın. Orayı artık biliyorum. ¦ Well hidden. I know that place now.
+r.h_tur2 ¦ Bir daha. Bir daha! Ben hiç yorulmam. ¦ Again. Again! I never get tired.
+r.h_dogum ¦ Kazandın. Ben hiç kazanamıyorum. Lütfen, fermuarı bul. ¦ You win. I never win. Please, find the zip.
+r.h_kapi ¦ Oraya girme! Orada su var! Su var! ¦ Not in there! There is water! Water!
+r.w_hos ¦ Müzik çalarken yürü yavrum. Susunca taş ol. ¦ Walk while the music plays, my dear. When it stops, be stone.
+r.w_ip ¦ Kim çekti o ipi? Hangi eller? ¦ Who pulled that rope? Whose hands?
+r.w_son ¦ Ines. Affet. Sesini ben çaldım. ¦ Ines. Forgive me. I stole your voice.
+r.o_maske ¦ Bu maskeyi sana yaptım. Onunla benim çizdiklerimi görürsün. ¦ I made this mask for you. With it you can see what I drew.
+r.o_hepsi ¦ On ikisi de sende. Ninnimi artık tamamlayabilirsin. ¦ You have all twelve. Now you can finish my lullaby.
+r.o_son ¦ Ines, müzik kutusu. Ona benim sesimi ver. ¦ Ines, the music box. Give it my voice.
+r.o_ninni ¦ Uyu balinam, uyu deniz. Ağlamak da bizim, gülmek de bizim. ¦ Sleep, my whale, and sleep, my sea. Tears and laughter, both for me.
+r.o_veda ¦ Artık gidebilirsin. Ben de. ¦ You can go now. So can I.
+r.i_son ¦ Üç kalbim var. Biri dursa da olur. ¦ I have three hearts. One of them may stop.
+r.i_ninni ¦ İyi geceler, Odile. ¦ Goodnight, Odile.
+r.b_dep ¦ Ines, sesimi duyuyor musun? Ben hiç mesaj atmadım. Duyuyor musun? Hiç. ¦ Ines, can you hear me? I never sent you a message. Do you hear? Never.
+r.b_tel1 ¦ Ines? Gösteri hâlâ sürüyor. Gel beni al. ¦ Ines? The show is still going. Come and get me.
+r.b_tel2 ¦ Ines? Gösteri hâlâ sürüyor. Gel beni al. Ines? Gösteri hâlâ sürüyor. ¦ Ines? The show is still going. Come and get me. Ines? The show is still going.
+r.b_tel3 ¦ Kimsiniz? Kardeşim on yıldır kayıp. Lütfen bu numarayı aramayı bırakın. ¦ Who is this? My sister has been missing for ten years. Please stop calling this number.
+r.b_son ¦ Onu bulduk. Eşikteydi. Yalnızca kostümü. İçi hâlâ sıcaktı. ¦ We found her. On the doorstep. Only the costume. It was still warm inside.
+an.0 ¦ Üçümüz: Baba, Odile ve ben. Dördüncü sandalyede ahtapot oturuyor. ¦ The three of us: Papa, Odile and me. The octopus sits in the fourth chair.
+an.1 ¦ Kardeş gibi: Odile elimi tuttu. "Sen benim öbür yarımsın" dedi. ¦ Like sisters: Odile took my hand. "You are my other half," she said.
+an.2 ¦ Onun balinası: İçinde merdiven olsun istedi. Pencere de istedi, içeriden el sallamak için. ¦ Her whale: She wanted stairs inside it. And windows, so she could wave.
+an.3 ¦ Tek göz: Mirthling'in ikinci gözünü ben söktüm. Ağlıyor gibi duruyordu. ¦ One eye: I pulled off the Mirthling's second eye. It looked like it was crying.
+an.4 ¦ Güneş yok: Odile binaya hiç güneş girmediğini söyledi, sonra bir tane çizdi. ¦ No sun: Odile said the sun never came inside, so she drew one.
+an.5 ¦ Ninni: Sözlerini o yazdı. Son dizeyi bana bırakmıştı. ¦ Lullaby: She wrote the words. She left the last line for me.
+an.6 ¦ Ayna oyunu: Mankenin yüzünde Odile'i gördüm. Üç yıl olmuştu. ¦ Mirror game: I saw Odile in the mannequin's face. She had been gone three years.
+an.7 ¦ Dokuz mum: Dileğini kulağıma söyledi. "Hiç kimse üzgün gitmesin." ¦ Nine candles: She whispered her wish to me. "Nobody should leave sad."
+an.8 ¦ Doktor Sabine: Sesimi kutuya koydu. Kutu benden iyi gülüyordu. ¦ Doctor Sabine: She put my voice in a box. The box laughed better than I did.
+an.9 ¦ Kim kimi yer: En sona bir çocuk çizdim. Kimse sebebini sormadı. ¦ Who eats whom: I drew a child at the end. Nobody asked me why.
+an.10 ¦ Göz: Tankın dibinden bana bakan bir ışık vardı. İçeride biri feneri yakmıştı. ¦ The eye: A light watched me from the bottom of the tank. Someone inside had lit the lantern.
+an.11 ¦ Felix: Bana fermuarımı açabilir misin dedi. Fermuar yoktu. ¦ Felix: He asked me to undo his zip. There was no zip.
+ol.no ¦ Kayıt {n} silindi ¦ Record {n} erased
+ol.harrow ¦ HARROWQUIN güldü ¦ HARROWQUIN laughed
+ol.harrow.0 ¦ Ne kadar hızlı koşarsan ses o kadar uzağa gider. Eğil ya da saklan. ¦ The faster you run, the further the sound travels. Crouch or hide.
+ol.harrow.1 ¦ Saklandığın yeri hatırlar. Her seferinde başka bir yer seç. ¦ It remembers where you hid. Pick a new place each time.
+ol.mirth ¦ Koro doydu ¦ The choir is full
+ol.mirth.0 ¦ Işığını onlara tut. Aydınlıkta geri çekilirler. ¦ Point your light at them. They back away from it.
+ol.mirth.1 ¦ Arkanı duvara ver, soldan sağa tara. ¦ Put your back to a wall and sweep from side to side.
+ol.poised ¦ Vitrine kondun ¦ You are in the window now
+ol.poised.0 ¦ Gözünü ayırmadan geri geri yürü. ¦ Walk backwards without looking away.
+ol.poised.1 ¦ Işın hattı onları durdurur. Yolunu ışıkla kes. ¦ The beam stops them. Cut their path with light.
+ol.tallow ¦ Mum söndü ¦ The candle went out
+ol.tallow.0 ¦ Müzik susmadan önce bir an boğuklaşır. O anda dur. ¦ The music dulls for a moment before it stops. Freeze right then.
+ol.tallow.1 ¦ Koltukların arkasında eğilirsen seni göremez. ¦ Crouch behind the seats and she cannot see you.
+ol.brine ¦ 42. yolcu ¦ Passenger 42
+ol.brine.0 ¦ Fener üstündeyken elini ayağını oynatma. ¦ Do not move a muscle while the lantern is on you.
+ol.brine.1 ¦ Kovalarken dönüp bakma. Gazoz nefesini açar. ¦ Do not look back when it chases. Soda restores your breath.
+ol.solace ¦ Gülümsedin ¦ You smiled
+ol.solace.0 ¦ Kırmızı bakış üstüne düşerse dolapların arkasına geç. ¦ When the red gaze finds you, get behind a cabinet.
+ol.solace.1 ¦ Yerdeki gölge büyüyorsa oradan çekil. El oraya iner. ¦ If a shadow grows on the floor, move. The hand lands there.
+ek.k1 ¦ YAYIN YOK ¦ NO SIGNAL
+ek.k4 ¦ KAMERA 4: 2008 ¦ CAMERA 4: 2008
+es.gazoz ¦ Mor gazoz ¦ Violet fizz
+es.gazoz.a ¦ [1] ile iç. Nefesin dolar, bir süre yorulmazsın. ¦ Drink with [1]. Refills your breath and you tire less for a while.
+es.gazoz.a.m ¦ Alttaki simgeye dokunup iç. Nefesin dolar, bir süre yorulmazsın. ¦ Tap its icon to drink. Refills your breath and you tire less for a while.
+es.sargi ¦ Sargı bezi ¦ Bandage
+es.sargi.a ¦ [2] ile sar. Canının çoğunu geri verir. ¦ Use with [2]. Restores most of your health.
+es.sargi.a.m ¦ Alttaki simgeye dokunup sar. Canının çoğunu geri verir. ¦ Tap its icon to use it. Restores most of your health.
+es.kurmali ¦ Kurmalı oyuncak ¦ Wind-up toy
+es.kurmali.a ¦ [3] ile fırlat. HARROWQUIN sese gider. ¦ Throw with [3]. HARROWQUIN follows the noise.
+es.kurmali.a.m ¦ Alttaki simgeye dokunup fırlat. HARROWQUIN sese gider. ¦ Tap its icon to throw it. HARROWQUIN follows the noise.
+es.flas ¦ Flaş ¦ Flash
+es.flas.a ¦ [4] ile patlat. Önündeki canavarı birkaç saniye sersemletir. ¦ Fire with [4]. Stuns a monster in front of you for a few seconds.
+es.flas.a.m ¦ Alttaki simgeye dokunup patlat. Önündeki canavarı birkaç saniye sersemletir. ¦ Tap its icon to fire it. Stuns a monster in front of you for a few seconds.
+es.jeton ¦ Jeton ¦ Token
+es.jeton.a ¦ Atari, pençe makinesi, falcı, otomat ve atlıkarınca bununla çalışır. ¦ Runs the arcade, claw machines, fortune teller, vending machines and carousel.
+kt.yuru ¦ Kalk ¦ Get up
+kt.yuru.m ¦ [W] [A] [S] [D] ile yürü, fareyle etrafa bak. ¦ Walk with [W] [A] [S] [D] and look around with the mouse.
+kt.yuru.m.m ¦ Sol başparmağınla yürü, sağ tarafı kaydırıp etrafa bak. ¦ Walk with your left thumb. Drag the right side to look around.
+kt.isik ¦ Karanlık ¦ Dark
+kt.isik.m ¦ [F] ile ışığını aç. ¦ Turn on your light with [F].
+kt.isik.m.m ¦ Işık düğmesine dokun. ¦ Tap the light button.
+kt.al ¦ Eşyalar ¦ Things
+kt.al.m ¦ Yakındaki şeyleri [E] ile kullan. ¦ Use nearby things with [E].
+kt.al.m.m ¦ Yakındaki şeye bak, çıkan düğmeye dokun. ¦ Look at something nearby and tap the button that appears.
+kt.kol.m ¦ [Sol tık] kolu fırlatır. Uzaktaki sigortayı çekip al. ¦ [Left click] fires the arm. Pull the distant fuse to you.
+kt.kol.m.m ¦ Uzaktaki sigortaya bak ve kol düğmesine dokun. ¦ Look at the distant fuse and tap the arm button.
+kt.saklan.m ¦ Işığın kapalı, nefesin tutuk. [E] ile çık. ¦ Light off, breath held. Leave with [E].
+kt.saklan.m.m ¦ Işığın kapalı, nefesin tutuk. Çıkmak için düğmeye dokun. ¦ Light off, breath held. Tap the button to leave.
+kt.maske ¦ Odile'in maskesi ¦ Odile's mask
+kt.maske.m ¦ [Q] ile tak. Gizli çizimler görünür, canavarlar seni zor tanır. ¦ Wear it with [Q]. Hidden drawings appear and monsters struggle to recognise you.
+kt.maske.m.m ¦ Maske düğmesine dokun. Gizli çizimler görünür, canavarlar seni zor tanır. ¦ Tap the mask button. Hidden drawings appear and monsters struggle to recognise you.
+kt.kos ¦ Ses çıkarma ¦ Keep quiet
+kt.kos.m ¦ [Shift] ile koşarsın, [C] ile eğilirsin. Koşunca duyulursun. ¦ Run with [Shift], crouch with [C]. Running can be heard.
+kt.kos.m.m ¦ Koşma ve eğilme düğmeleri sağda. Koşunca duyulursun. ¦ Run and crouch buttons are on the right. Running can be heard.
+kt.uyandi ¦ Sahne boş ¦ The stage is empty
+kt.uyandi.m ¦ HARROWQUIN artık avluda. Onu görürsen kabine, kutuya ya da masa altına gir. ¦ HARROWQUIN now walks the court. If you see it, get into a booth, a box or under a table.
+kt.joy ¦ Sipariş ¦ The order
+kt.joy.m ¦ Duvardaki siparişe bak. Üç kolu çevirip renk, göz ve tepe seç, sonra kırmızı düğmeye bas. ¦ Read the order on the wall. Set colour, eyes and top with the three levers, then press the red button.
+kt.suru ¦ Işıkla tut ¦ Hold them with light
+kt.suru.m ¦ Işığını sürüye çevir. Süre bitene kadar dayan. ¦ Turn your light on the swarm. Last until the timer ends.
+kt.ayna ¦ Işın ¦ The beam
+kt.ayna.m ¦ Aynaları döndür. Işın dört aynadan sekip altın kafese ulaşmalı. ¦ Turn the mirrors. The beam must bounce off four of them to reach the gilded cage.
+kt.poised ¦ Yürüyorlar ¦ They are walking
+kt.poised.m ¦ Bakarken duruyorlar. Işının içinde de duruyorlar. ¦ They stop while you watch them. They also stop inside the beam.
+kt.saklambac ¦ Üç tur saklambaç ¦ Three rounds of hide-and-seek
+kt.saklambac.m ¦ Sayı bitmeden saklan. HARROWQUIN gidene kadar çıkma. ¦ Hide before the count ends. Stay put until HARROWQUIN gives up.
+kt.ayni ¦ Orayı öğrendi ¦ It learned that place
+kt.ayni.m ¦ Bir kez saklandığın yere mutlaka bakar. Başka yer bul. ¦ It will always check where you hid before. Find somewhere new.
+kt.tallow ¦ Müzikle yürü ¦ Walk with the music
+kt.tallow.m ¦ Üç sahne ipini çek. Müzik çalarken basılı tut, susunca bırak ve donup kal. ¦ Pull the three stage ropes. Hold while the music plays, let go and freeze when it stops.
+kt.hatir ¦ Hatırlıyor ¦ It remembers
+kt.hatir.m ¦ HARROWQUIN bu yeri öğrendi. Burada bir daha saklanırsan bulur. ¦ HARROWQUIN has learned this place. Hide here again and it will find you.
+kt.atli ¦ Atlıkarınca ¦ Carousel
+kt.atli.m ¦ Dönerken HARROWQUIN müziğe gelir. Sen başka yere git. ¦ While it turns, HARROWQUIN comes to the music. Go the other way.
+kt.fener ¦ Kaptanın feneri ¦ The captain's lantern
+kt.fener.m ¦ Işık üstüne düşünce kıpırdama. Uzaklaşınca yürü. ¦ When the light is on you, do not move. Walk when it leaves.
+kt.vana ¦ Basınç ¦ Pressure
+kt.vana.m ¦ [E] basılıyken ibre yükselir. Yeşil aralıkta tut. Taşırırsan ses çıkar. ¦ Hold [E] to raise the needle. Keep it in the green. Overshooting makes noise.
+kt.vana.m.m ¦ Düğme basılıyken ibre yükselir. Yeşil aralıkta tut. Taşırırsan ses çıkar. ¦ Hold the button to raise the needle. Keep it in the green. Overshooting makes noise.
+kt.boss ¦ Üç kalp ¦ Three hearts
+kt.boss.m ¦ Duvardaki üç çekirdeği kolunla sök. Kırmızı bakıştan dolapların arkasına kaç. ¦ Rip out the three cores on the wall with your arm. Hide from the red gaze behind cabinets.
+du.mesaj ¦ "Gösteri hâlâ sürüyor. Gel beni al." Tobin, neredesin? ¦ "The show is still going. Come and get me." Tobin, where are you?
+du.kod ¦ Duvardaki resimdekileri saymam gerek. ¦ I need to count the things in the drawing on the wall.
+du.cetele ¦ Yüzlerce çizik. Son çiziğin boyası hâlâ ıslak. Parmağımda da aynı boya var. ¦ Hundreds of marks. The last one is still wet. The same paint is on my finger.
+du.kol ¦ Kayışı yok. Yine de tam oturdu. ¦ It has no strap. It still fits perfectly.
+du.gucYok ¦ Elektrik yok. Önce sigorta lazım. ¦ No power. It needs a fuse first.
+du.kablo ¦ Kablolar bağlı değil. ¦ The wires are not connected.
+du.heykel ¦ Sahnedeki heykel az önce oradaydı. ¦ The statue on the stage was there a moment ago.
+du.yuva ¦ Dört yuva var. Bende {n} maske var. ¦ Four sockets. I have {n} masks.
+du.ninni ¦ Bu ninniyi biliyorum. Nereden biliyorum? ¦ I know this lullaby. How do I know it?
+du.joyYanlis ¦ Yanlış yapınca canlanıyor. Siparişe tekrar bakayım. ¦ When I get it wrong, it wakes up. I should check the order again.
+du.tallow1 ¦ Kıpırdadığımı gördü. ¦ She saw me move.
+du.tallow2 ¦ Bir daha görürse kurtulamam. ¦ If she sees me again, I am done.
+du.cam1 ¦ Cam çatladı. Kıpırdamamalıydım. ¦ The glass cracked. I should not have moved.
+du.cam2 ¦ Bir darbe daha dayanmaz. ¦ It will not take another hit.
+du.cocuk ¦ O en sonda. Kimse onu yememeli. ¦ She comes last. Nobody should eat her.
+du.vanaSira ¦ Yanlış vana. Odile sırayı bir yere çizmiş olmalı. ¦ Wrong valve. Odile must have drawn the order somewhere.
+du.vanaPatla ¦ Çok fazla. Yeşilde bırakmalıyım. ¦ Too much. I have to keep it in the green.
+du.ines ¦ Askıda benim adım yazıyor. Çocuk boy. ¦ My name is on the hanger. Child size.
+du.ayna ¦ Elimi kaldırdım. O da kaldırdı. ¦ I raised my hand. So did it.
+du.suru ¦ Yine sürü! Işık! ¦ The swarm again! Light!
+du.jeton ¦ Jeton gerek. ¦ I need a token.
+du.tel ¦ Tobin beni tanımadı. Ya da on yıldır beni arıyor. ¦ Tobin did not know me. Or he has been looking for me for ten years.
+du.bozuk ¦ Üç jeton. Biri az önce buradaydı sanki. ¦ Three tokens. As if someone had just been here.
+du.serit ¦ Üç karede de bir ahtapot var. Kabinde yalnızdım. ¦ There is an octopus in all three frames. I was alone in the booth.
+du.pence ¦ Az kalmıştı. ¦ So close.
+du.atari ¦ En yüksek puanın yanında "INES" yazıyor. Tarih 1998. ¦ The high score says "INES". It is dated 1998.
+e.oku ¦ Oku ¦ Read
+e.bak ¦ Bak ¦ Look
+e.sifre ¦ Şifreyi gir ¦ Enter the code
+e.kolAl ¦ INKY'nin kolunu al ¦ Take INKY's arm
+e.sigortaCek ¦ Sigortayı çek ¦ Pull the fuse
+e.sigortaTak ¦ Sigortayı tak ¦ Insert the fuse
+e.kablo ¦ Kabloları bağla ¦ Connect the wires
+e.salter ¦ Şalteri indir ¦ Pull the breaker
+e.saklan ¦ Saklan ¦ Hide
+e.maskeTak ¦ Maskeleri yerleştir ¦ Place the masks
+e.maskeAl ¦ Al: {m} ¦ Take the {m}
+e.radyo ¦ Radyo ¦ Radio
+e.kagitMaske ¦ Kâğıt maskeyi al ¦ Take the paper mask
+e.kRenk ¦ Renk ¦ Colour
+e.kGoz ¦ Göz sayısı ¦ Number of eyes
+e.kTepe ¦ Tepe parçası ¦ Top piece
+e.baslat ¦ Üret ¦ Make it
+e.ayna ¦ Aynayı döndür ¦ Turn the mirror
+e.ufle ¦ Basılı tut: mumları üfle ¦ Hold: blow out the candles
+e.ip ¦ Basılı tut: ipi çek ¦ Hold: pull the rope
+e.kaset ¦ Kaseti al ¦ Take the tape
+e.ani ¦ Müzik kutusunu al ¦ Take the music box
+e.foto ¦ Fotoğrafı değiştir ¦ Swap the photo
+e.cekirdek ¦ Basılı tut: kalbi sök ¦ Hold: tear out the heart
+e.vana.kirmizi ¦ Basılı tut: kırmızı vana ¦ Hold: red valve
+e.vana.sari ¦ Basılı tut: sarı vana ¦ Hold: yellow valve
+e.vana.mavi ¦ Basılı tut: mavi vana ¦ Hold: blue valve
+e.perde ¦ Perdeyi indir: SOLACE'ı kapat ¦ Drop the curtain: shut SOLACE down
+e.bis ¦ Maskeyi tak: gösteride kal ¦ Wear the mask: stay in the show
+e.ninni ¦ Müzik kutusunu aç: Odile'in ninnisi ¦ Open the music box: Odile's lullaby
+e.atli ¦ Atlıkarıncayı çalıştır (1 jeton) ¦ Start the carousel (1 token)
+e.otomat ¦ Gazoz al (1 jeton) ¦ Buy a soda (1 token)
+e.fal ¦ Falına baktır (1 jeton) ¦ Have your fortune told (1 token)
+e.telefon ¦ Ahizeyi kaldır ¦ Pick up the phone
+e.pence ¦ Pençeyi oyna (1 jeton) ¦ Play the claw (1 token)
+e.atari ¦ INKY RUN oyna (1 jeton) ¦ Play INKY RUN (1 token)
+e.bozuk ¦ Jeton kutusunu boşalt ¦ Empty the token tray
+dz.0 ¦ Plankton ¦ Plankton
+dz.1 ¦ Karides ¦ Shrimp
+dz.2 ¦ Balık ¦ Fish
+dz.3 ¦ Mürekkep balığı ¦ Squid
+dz.4 ¦ Balina ¦ Whale
+dz.5 ¦ Çocuk ¦ Child
+fal.0 ¦ Kaybettiğin şeyi giyiyorsun. ¦ You are wearing what you lost.
+fal.1 ¦ Bir ses çalındı. Hâlâ kullanılıyor. ¦ A voice was stolen. It is still in use.
+fal.2 ¦ Kapıyı arama. Kapı seni içeri almamıştı. ¦ Do not look for the door. The door never let you in.
+fal.3 ¦ Üçü yedi geçe biri uyanır, biri unutur. ¦ At seven past three, one wakes and one forgets.
+fal.4 ¦ Kırk bir pencere yanıyor. Kırk ikincisi boş. ¦ Forty-one windows are lit. The forty-second is empty.
+fal.5 ¦ On iki kutu bir ninni eder. ¦ Twelve boxes make one lullaby.
+fal.6 ¦ Bu falı daha önce de çekmiştin. ¦ You have drawn this fortune before.
+g.kod ¦ Güvenlik odasından çık ¦ Leave the security room
+g.kod.a ¦ Şifreyi bul ¦ Find the code
+g.kod.i ¦ Duvardaki çizimde balina, güneş, balık ve çocukları say. Şifre 1031. ¦ Count the whales, suns, fish and children in the wall drawing. The code is 1031.
+g.pano ¦ Elektriği getir ¦ Bring back the power
+g.pano.a ¦ Pano odasına bak ¦ Check the fuse room
+g.pano.i ¦ Koridorun solundaki pano odasına gir. Rafta INKY'nin kolu var, onu al. ¦ Enter the fuse room off the corridor. INKY's arm is on the shelf. Take it.
+g.sigorta ¦ Sigortayı bul ¦ Find the fuse
+g.sigorta.a ¦ Kolunla uzaktan çek ¦ Pull it from afar with your arm
+g.sigorta.i ¦ Sigorta parmaklığın arkasındaki rafta. Ona bak ve kolunu fırlat. ¦ The fuse is on the shelf behind the grille. Look at it and fire your arm.
+g.sigortaTak ¦ Sigortayı panoya tak ¦ Put the fuse in the panel
+g.sigortaTak.a ¦ Boş yuva yanıp sönüyor ¦ The empty socket blinks
+g.sigortaTak.i ¦ Pano duvarındaki boş yuvaya git ve sigortayı tak. ¦ Go to the empty socket on the panel wall and insert the fuse.
+g.kablo ¦ Kabloları bağla ¦ Connect the wires
+g.kablo.a ¦ Bütün lambalar gülümsemeli ¦ Every bulb must smile
+g.kablo.i ¦ Karoları çevirerek ortadaki güçten bütün lambalara yol yap. Zorlanırsan panodaki ipucu düğmesi birkaçını çevirir. ¦ Turn the tiles to link the centre to every bulb. If it is hard, the hint button turns a few for you.
+g.salter ¦ Şalteri indir ¦ Pull the breaker
+g.salter.a ¦ Panonun yanındaki kol ¦ The lever beside the panel
+g.salter.i ¦ Pano duvarının ucundaki büyük kolu çek. ¦ Pull the big lever at the end of the panel wall.
+g.avluCik ¦ Merrow Court'a çık ¦ Enter Merrow Court
+g.avluCik.a ¦ Kepenk açıldı ¦ The shutter is open
+g.avluCik.i ¦ Koridorun sonundaki açık kepenkten geç. ¦ Go through the open shutter at the end of the corridor.
+g.mas0 ¦ JOY maskesini bul ¦ Find the JOY mask
+g.mas0.a ¦ Oyuncak fabrikası, {n}/4 ¦ Toy works, {n}/4
+g.mas0.i ¦ Avlunun batısındaki oyuncak fabrikasına git. Pembe neon yazılı büyük kapı. ¦ Go to the toy works on the west side of the court, the large doorway under the neon sign.
+g.mas1 ¦ GRACE maskesini bul ¦ Find the GRACE mask
+g.mas1.a ¦ The Poised mağazası, {n}/4 ¦ The Poised boutique, {n}/4
+g.mas1.i ¦ Avlunun kuzeybatı köşesindeki moda mağazasına git. ¦ Go to the fashion boutique in the north-west corner of the court.
+g.mas2 ¦ SURPRISE maskesini bul ¦ Find the SURPRISE mask
+g.mas2.a ¦ Doğum günü salonu, {n}/4 ¦ Birthday hall, {n}/4
+g.mas2.i ¦ Avlunun doğusundaki doğum günü salonuna git. ¦ Go to the birthday hall on the east side of the court.
+g.mas3 ¦ SORROW maskesini bul ¦ Find the SORROW mask
+g.mas3.a ¦ Tiyatro, {n}/4 ¦ Theatre, {n}/4
+g.mas3.i ¦ Avlunun kuzeydoğu köşesindeki tiyatroya git. ¦ Go to the theatre in the north-east corner of the court.
+g.kapi ¦ Akvaryum kapısını aç ¦ Open the aquarium gate
+g.kapi.a ¦ Maskeleri balinanın ağzına götür ¦ Take the masks to the whale's mouth
+g.kapi.i ¦ Avlunun kuzeyinde balina ağzı biçimli kapının solundaki dört yuvaya maskeleri tak. ¦ North end of the court: put the masks in the four sockets left of the whale-mouth gate.
+g.gir ¦ Balinanın ağzına koş ¦ Run into the whale's mouth
+g.gir.a ¦ Arkana bakma ¦ Do not look back
+g.gir.i ¦ Açılan çenelerin arasından geç. ¦ Go between the open jaws.
+g.al ¦ Maskeyi al ¦ Take the mask
+g.al.a ¦ {m} ¦ {m}
+g.al.i ¦ Maske odada ışık içinde dönüyor. Kolunla da çekebilirsin. ¦ The mask is turning in the light. Your arm can reach it too.
+g.cik ¦ Avluya dön ¦ Return to the court
+g.cik.a ¦ Kapı açıldı ¦ The door is open
+g.cik.i ¦ Girdiğin kapıdan avluya çık. ¦ Leave through the door you came in by.
+g.joy ¦ Siparişleri tamamla ¦ Complete the orders
+g.joy.a ¦ {n}/3 oyuncak hazır ¦ {n}/3 toys made
+g.joy.i0 ¦ Renk mavi, göz bir, tepe şapka. Sonra kırmızı düğme. ¦ Colour blue, one eye, hat on top. Then the red button.
+g.joy.i1 ¦ Renk sarı, göz iki, tepe anten. Sonra kırmızı düğme. ¦ Colour yellow, two eyes, antenna on top. Then the red button.
+g.joy.i2 ¦ Renk kırmızı, göz üç, tepe boynuz. Sonra kırmızı düğme. ¦ Colour red, three eyes, horns on top. Then the red button.
+g.suru ¦ Karanlıkta dayan ¦ Survive the dark
+g.suru.a ¦ Işığını sürüye tut ¦ Keep your light on the swarm
+g.suru.i ¦ Olduğun yerde dönerek ışığı en yakındakine tut. ¦ Turn on the spot and light up the nearest one.
+g.grace ¦ Işını kafese ulaştır ¦ Bring the beam to the cage
+g.grace.a ¦ Dört aynayı döndür ¦ Turn four mirrors
+g.grace.i ¦ Işının vurduğu aynadan başla. Işın bir sonraki aynaya gidene kadar döndür, sonra ona geç. ¦ Start with the mirror the beam hits. Turn it until the beam reaches the next one, then move on.
+g.saklan ¦ Saklan ¦ Hide
+g.saklan.a ¦ Tur {n}/3 ¦ Round {n}/3
+g.saklan.i ¦ Hediye kutusu, dolap, perde arkası, tünel, top havuzu ve masa altları saklanma yeri. Her tur başka birini seç. ¦ Hide in the gift box, cupboard, curtain, tunnel, ball pit or under a table. Use a different one each round.
+g.ufle ¦ Mumları üfle ¦ Blow out the candles
+g.ufle.a ¦ Pastanın başına git ¦ Go to the cake
+g.ufle.i ¦ Salonun ortasındaki pastaya bak ve kullan düğmesini basılı tut. ¦ Look at the cake in the middle of the hall and hold the use button.
+g.sorrow ¦ Üç sahne ipini çek ¦ Pull the three stage ropes
+g.sorrow.a ¦ {n}/3 ip ¦ {n}/3 ropes
+g.sorrow.i ¦ İpler yan duvarlarda: ikisi solda, biri sağda. Müzik çalarken basılı tut, susunca donup kal. ¦ The ropes are on the side walls: two on one side, one on the other. Hold while music plays, freeze when it stops.
+g.zincir ¦ Kim kimi yer? ¦ Who eats whom?
+g.zincir.a ¦ {n}/5 levha ¦ {n}/5 plaques
+g.zincir.i ¦ Levhalara küçükten büyüğe dokun: plankton, karides, balık, mürekkep balığı, balina. ¦ Touch the plaques from small to large: plankton, shrimp, fish, squid, whale.
+g.tunel ¦ Cam tünele gir ¦ Enter the glass tunnel
+g.tunel.a ¦ Çeneler açıldı ¦ The jaws are open
+g.tunel.i ¦ Akvaryum salonunun sonundaki açık ağızdan geç. ¦ Go through the open mouth at the far end of the hall.
+g.fener ¦ Tüneli geç ¦ Cross the tunnel
+g.fener.a ¦ Fener üstündeyken dur ¦ Stop when the lantern is on you
+g.fener.i ¦ Tünelin öbür ucuna yürü. Düdük çalınca hazırlan, ışık gelince hiç kıpırdama. ¦ Walk to the far end. When the horn sounds get ready, and when the light comes do not move at all.
+g.vana ¦ Üç vanayı sırayla aç ¦ Open three valves in order
+g.vana.a ¦ {n}/3 vana ¦ {n}/3 valves
+g.vana.i ¦ Sıra: kırmızı, mavi, sarı. İbreyi yeşil aralıkta üç saniye tut. ¦ Order: red, blue, yellow. Hold the needle in the green for three seconds.
+g.kac ¦ Kaç ¦ Escape
+g.kac.a ¦ Kepenk açıldı ¦ The shutter is open
+g.kac.i ¦ Salonun sağındaki kepenkten bakım koridoruna koş. ¦ Run through the shutter on the right into the service corridor.
+g.asansor ¦ Asansöre ulaş ¦ Reach the lift
+g.asansor.a ¦ Durma ¦ Do not stop
+g.asansor.i ¦ Koridorun sonuna kadar koş, asansöre gir. ¦ Run to the end of the corridor and into the lift.
+g.depo ¦ Kostüm deposundan geç ¦ Cross the costume store
+g.depo.a ¦ Askılara dokunma ¦ Do not touch the hangers
+g.depo.i ¦ Askıların arasından karşı duvardaki geçide yürü. ¦ Walk between the racks to the opening in the far wall.
+g.foto ¦ Fotoğrafları sırala ¦ Put the photos in order
+g.foto.a ¦ Pastadaki mumları say ¦ Count the candles on the cake
+g.foto.i ¦ Soldan sağa bir, üç, beş, sekiz mum. En sağda pastasız fotoğraf. İki fotoğrafa sırayla dokununca yer değiştirirler. ¦ Left to right: one, three, five, eight candles. The photo without a cake goes last. Touch two photos to swap them.
+g.film ¦ Filmi izle ¦ Watch the film
+g.film.a ¦ Projektör çalıştı ¦ The projector is running
+g.film.i ¦ Arşivin girişindeki perdeye bak. ¦ Look at the screen near the archive entrance.
+g.besik ¦ Beşik'e in ¦ Go down to the Cradle
+g.besik.a ¦ Son kapı açık ¦ The last door is open
+g.besik.i ¦ Arşivin sonundaki kepenkten geç. ¦ Go through the shutter at the end of the archive.
+g.boss ¦ SOLACE'ın kalplerini durdur ¦ Stop SOLACE's hearts
+g.boss.a ¦ {n}/3 kalp ¦ {n}/3 hearts
+g.boss.i ¦ Çekirdekler dairenin dış duvarında parlıyor. Bakış uzaktayken yaklaş, kolunla tutup basılı tut. ¦ The cores glow on the outer wall. Approach while the gaze is elsewhere, grab one and hold.
+g.yaklas ¦ SOLACE'a yaklaş ¦ Approach SOLACE
+g.yaklas.a ¦ Artık saldırmıyor ¦ It no longer attacks
+g.yaklas.i ¦ Girişin önünde yere inen yüze yürü. ¦ Walk up to the face lowered near the entrance.
+g.sec ¦ Seç ¦ Choose
+g.sec.a ¦ Perde ya da bis ¦ Curtain or encore
+g.sec.a3 ¦ Perde, bis ya da ninni ¦ Curtain, encore or lullaby
+g.sec.i ¦ Şalter SOLACE'ı kapatır. Maske geceyi yeniden başlatır. On iki anı bulduysan ortada müzik kutusu durur. ¦ The lever shuts SOLACE down. The mask restarts the night. With all twelve memories, a music box waits in the middle.
+jo.siparis ¦ SİPARİŞ {n} ¦ ORDER {n}
+jo.0 ¦ Deniz gibi mavi, tek gözlü,\nve kibar: şapka takar. ¦ Blue as the sea, a single eye,\nand polite: it wears a hat.
+jo.1 ¦ Güneş gibi sarı, iki gözlü,\nyıldızları dinler: anteni var. ¦ Yellow as the sun, two eyes,\nit hears the stars: antenna.
+jo.2 ¦ Kırmızı burun gibi kırmızı,\nüç gözlü ve inatçı: boynuzlu. ¦ Red as a clown's nose,\nthree eyes, stubborn: horns.
+jo.bitti ¦ KORO TAMAM ¦ CHOIR COMPLETE
+jo.bitti2 ¦ KORO AÇ ¦ CHOIR HUNGRY
+mo.kabloAd ¦ Lambaları gülümset ¦ Make the bulbs smile
+mo.kablo ¦ Karolara dokunup çevir. Güç ortadan bütün lambalara ulaşmalı. ¦ Tap tiles to turn them. Power must flow from the centre to every bulb.
+mo.pence ¦ Pençe ¦ The claw
+mo.birak ¦ Bırak ¦ Drop
+mo.inky ¦ Zıpla. Havadayken bir daha bas, kolunla tavana tutun. 600 puanda ödül var. ¦ Jump. Press again in the air to grab the ceiling. There is a prize at 600 points.
+mo.yakalandi ¦ YAKALANDIN ¦ CAUGHT
+mo.tekrar ¦ Tekrar oyna: 1 jeton ¦ Play again: 1 token
+uy.kos ¦ KOŞ ¦ RUN
+uy.dur ¦ KIPIRDAMA ¦ FREEZE
+uy.yuru ¦ YÜRÜ ¦ MOVE
+uy.hazir ¦ GELİYOR ¦ IT IS COMING
+bo.0 ¦ Uyanış ¦ Waking
+bo.0.a ¦ Güvenlik odası ¦ Security room
+bo.1 ¦ Pano ¦ The panel
+bo.1.a ¦ Kol, sigorta, kablolar ¦ Arm, fuse, wires
+bo.2 ¦ Dört yüz ¦ Four faces
+bo.2.a ¦ Merrow Court ve dört mağaza ¦ Merrow Court and its four shops
+bo.3 ¦ Kaptanın feneri ¦ The captain's lantern
+bo.3.a ¦ Akvaryum ve cam tünel ¦ Aquarium and glass tunnel
+bo.4 ¦ Kırk bir pencere ¦ Forty-one windows
+bo.4.a ¦ Derin salon ve sel ¦ Deep hall and flood
+bo.5 ¦ Boş askı ¦ The empty hanger
+bo.5.a ¦ Kostüm deposu ve arşiv ¦ Costume store and archive
+bo.6 ¦ Beşik ¦ The Cradle
+bo.6.a ¦ SOLACE ¦ SOLACE
+sn.perde ¦ Perde ¦ Curtain
+sn.perde.m ¦ Şafakta eşikte küçük bir ahtapot kostümü bulundu. İki yüz on beş ışık birden söndü. ¦ At dawn a small octopus costume was found on the doorstep. Two hundred and fifteen lights went out at once.
+sn.bis ¦ Bis ¦ Encore
+sn.bis.m ¦ Duvarda bir çizik daha var. Boyası ıslak. ¦ There is one more mark on the wall. The paint is wet.
+sn.ninni ¦ Ninni ¦ Lullaby
+sn.ninni.m ¦ Kırk bir pencere tek tek karardı. İlk kez biri ağladı ve kapı açıldı. ¦ Forty-one windows went dark, one by one. For the first time someone cried, and the door opened.
+sn.dk ¦ {d} dk {s} sn ¦ {d} min {s} s
+sn.sure ¦ Süre ¦ Time
+sn.yakalanma ¦ Silinen kayıt ¦ Records erased
+sn.kaset ¦ Kaset ¦ Tapes
+sn.ani ¦ Anı ¦ Memories
+sn.sonlar ¦ Görülen son ¦ Endings seen
+c.kod ¦ Resmimizde kaç tane var? ¦ How many live in here?
+c.avm ¦ BİZİM EV ¦ OUR HOUSE
+c.aile ¦ Odile, Inky ve HARROWQUIN ¦ Odile, Inky and HARROWQUIN
+c.balina ¦ İçinde merdiven var! ¦ It has stairs inside!
+c.solace ¦ SOLACE hep bakıyor ¦ SOLACE always looks
+c.goz ¦ gördü seni ¦ it saw you
+c.saklan ¦ Aynı yere iki kez girme ¦ Never hide there twice
+c.say ¦ 1, 2, 3... ¦ 1, 2, 3...
+c.ben ¦ ben ¦ me
+c.ye ¦ Palyaço Felix'i yedi ¦ The clown ate Felix
+c.gunes ¦ Burada güneş yok ¦ No sun in here
+c.tallow ¦ Müzik susunca dur ¦ Stop when music stops
+c.mirth ¦ Işığı sevmiyorlar ¦ They hate the light
+c.pasta ¦ 9 oldum! O. ¦ I am 9 now! O.
+c.214 ¦ 214 kişi ¦ 214 people
+c.arti1 ¦ +1 ahtapot ¦ +1 octopus
+c.poised ¦ Bakarsan yürümezler ¦ Look and they stay
+c.ninni ¦ Uyu balinam, uyu deniz ¦ Sleep my whale, my sea
+c.zincir ¦ Sonra balina beni yedi ¦ Then the whale ate me
+g.yuz ¦ BENİ BIRAKMA ¦ DON'T LEAVE ME
+g.ines1 ¦ INES ¦ INES
+g.ines2 ¦ SEN INKY'SİN ¦ YOU ARE INKY
+g.odile1 ¦ Ben suyun altındayım ¦ I am under the water
+g.odile2 ¦ ama üşümüyorum ¦ but I am not cold
+g.odile3 ¦ O. 2008 ¦ O. 2008
+g.soz1 ¦ Ağlamak da bizim ¦ Tears are ours
+g.soz2 ¦ gülmek de bizim ¦ laughter is ours
+g.soz3 ¦ uyu, uyu, uyu ¦ sleep, sleep, sleep
+k.gul ¦ GÜLÜMSE ¦ SMILE
+k.duyar ¦ DUYUYOR ¦ IT HEARS
+k.cikis ¦ ÇIKIŞ YOK ¦ NO EXIT
+k.bak ¦ BAKMA ¦ DON'T LOOK
+k.kac ¦ KAÇ ¦ RUN
+k.mutlu ¦ MUTLUYUZ ¦ WE ARE HAPPY
+k.sus ¦ SUS ¦ HUSH
+a.harrow ¦ Seni hep bulur! ¦ He always finds you!
+a.brine1 ¦ Balinanın içinde gez! ¦ Take a walk inside the whale!
+a.brine2 ¦ 41 kişilik. İnmek serbest. ¦ Seats 41. Getting off is optional.
+a.solace ¦ Kimse üzgün ayrılmasın ¦ Let no one leave sad
+a.poised ¦ Aynadaki sen misin? ¦ Is that you in the mirror?
+a.mirth ¦ Sekiz ses, tek neşe! ¦ Eight voices, one joy!
+a.tallow ¦ Bu gece son kez, her gece ¦ One last night, every night
+a.inky1 ¦ Üç kalpli dostun! ¦ Your friend with three hearts!
+a.inky2 ¦ Kol uzunluğu: 7 metre ¦ Arm length: 7 metres
+a.kural ¦ KURALLAR ¦ HOUSE RULES
+a.k1 ¦ Koşma ¦ No running
+a.k2 ¦ Ağlama ¦ No crying
+a.k3 ¦ Kostümü çıkarma ¦ Keep your costume on
+a.k4 ¦ Saate bakma ¦ Do not check the time
+a.k5 ¦ Hep gülümse ¦ Always smile
+a.k6 ¦ Çıkışı sorma ¦ Do not ask for the exit
+a.harita1 ¦ MERROWMERE KAT PLANI ¦ MERROWMERE FLOOR PLAN
+a.harita2 ¦ Buradasın. Hep buradaydın. ¦ You are here. You always were.
+a.kayip ¦ KAYIP ¦ MISSING
+a.kayip2 ¦ 31 Ekim 1998, ahtapot kostümlü ¦ 31 October 1998, in an octopus costume
+a.kayip3 ¦ Görenler: Tobin Harker 555 0137 ¦ Seen her? Tobin Harker 555 0137
+a.gece1 ¦ THE LONG MATINEE ¦ THE LONG MATINEE
+a.gece2 ¦ 31 Ekim 1998 ¦ 31 October 1998
+a.gece3 ¦ Gece boyu, bitmeyen gösteri ¦ All night, never-ending show
+a.gece4 ¦ Kostümle gelene giriş bedava ¦ Free entry in costume
+a.ay1 ¦ AYIN ÇALIŞANI ¦ EMPLOYEE OF THE MONTH
+a.ay2 ¦ 121 aydır üst üste ¦ 121 months in a row
+t.avlu ¦ AVLU ¦ COURT
+t.fabrika ¦ OYUNCAK FABRİKASI ¦ TOY WORKS
+t.poised ¦ THE POISED ¦ THE POISED
+t.parti ¦ DOĞUM GÜNÜ SALONU ¦ BIRTHDAY HALL
+t.tiyatro ¦ TİYATRO ¦ THEATRE
+t.atari ¦ ATARİ ¦ ARCADE
+t.atolye ¦ RESİM ATÖLYESİ ¦ ART ROOM
+t.akv ¦ AKVARYUM ¦ AQUARIUM
+t.cikis ¦ ÇIKIŞ ¦ EXIT
+t.personel ¦ PERSONEL ¦ STAFF ONLY
+t.derin ¦ DERİN SALON ¦ THE DEEP
+t.gul ¦ GÜLÜMSE! ¦ SMILE!
+t.bakim ¦ BAKIM ¦ MAINTENANCE
+t.foto ¦ FOTOĞRAF ¦ PHOTOS
+t.bilet ¦ BİLET ¦ TICKETS
+t.depo ¦ KOSTÜMLER ¦ COSTUMES
+t.arsiv ¦ ARŞİV ¦ ARCHIVE
+t.fal ¦ FALIN ¦ FORTUNES
+ui.cok ¦ Çok oyunculu ¦ Multiplayer
+na.cok ¦ Birlikte ¦ Together
+na.cok.m ¦ Menüden bir oda kur, dört harfli kodu arkadaşlarına ver.\nYere serilen arkadaşının yanında [E] basılı tut, kalksın.\n[5] [6] [7] [8] kısa sözler söyler. ¦ Create a room from the menu and give friends the four-letter code.\nHold [E] beside a fallen friend to get them up.\n[5] [6] [7] [8] call out short phrases.
+na.cok.m.m ¦ Menüden bir oda kur, dört harfli kodu arkadaşlarına ver.\nYere serilen arkadaşına bakıp düğmeyi basılı tut, kalksın.\nKonuşma balonuna dokununca kısa sözler çıkar. ¦ Create a room from the menu and give friends the four-letter code.\nLook at a fallen friend and hold the button to get them up.\nTap the speech bubble for short phrases.
+c.adsiz ¦ Misafir ¦ Guest
+c.tanit ¦ Uzun Matine: 1 ile 6 kişi, alışveriş merkezinde tek gece. Kayıp bantları toplayın, müzik kutularını kurun, balinanın ağzından kaçın. Hikâyenden ayrıdır, kaydına dokunmaz. ¦ The Long Matinee: 1 to 6 players, one night in the mall. Gather the lost tapes, wind the music boxes, run out through the whale's mouth. Separate from your story, and it never touches your save.
+c.ad ¦ Adın ¦ Your name
+c.renk ¦ Renk ¦ Colour
+c.kur ¦ Oda kur ¦ Create room
+c.yada ¦ ya da ¦ or
+c.odaKod ¦ Oda kodu ¦ Room code
+c.katil ¦ Katıl ¦ Join
+c.kopya ¦ Kopyala ¦ Copy
+c.kopyalandi ¦ Kopyalandı ¦ Copied
+c.kopyaYok ¦ Elle yaz ¦ Copy it by hand
+c.mod0 ¦ Hep birlikte ¦ All together
+c.mod0.a ¦ HARROWQUIN'i SOLACE yönetir. Hepiniz ondan kaçarsınız. ¦ SOLACE drives HARROWQUIN. All of you run from him.
+c.mod1 ¦ Biriniz canavar ¦ One of you is the monster
+c.mod1.a ¦ İçinizden biri HARROWQUIN olur ve ötekileri avlar. ¦ One of you becomes HARROWQUIN and hunts the rest.
+c.isterim ¦ Canavar olmak istiyorum ¦ I want to be the monster
+c.isterim2 ¦ canavar olmak istiyor ¦ wants to be the monster
+c.tekBasina ¦ Canavar için en az iki kişi gerekir. Tek başına başlarsan onu SOLACE yönetir. ¦ The monster needs at least two players. If you start alone, SOLACE drives him.
+c.basla ¦ Geceyi başlat ¦ Start the night
+c.cik ¦ Odadan çık ¦ Leave room
+c.bekle ¦ Odayı kuran başlatınca oyun açılır. ¦ The game opens when the host starts it.
+c.baglan ¦ Bağlanıyor… ¦ Connecting…
+c.koptu ¦ Bağlantı koptu, yeniden deneniyor. ¦ Connection lost, trying again.
+c.hata ¦ Bağlanılamadı. Biraz sonra yeniden dene. ¦ Could not connect. Try again in a moment.
+c.dolu ¦ Bu oda dolu. ¦ This room is full.
+c.kodHata ¦ Kod dört harftir. ¦ The code is four letters.
+c.sen ¦ sen ¦ you
+c.kuran ¦ yönetiyor ¦ host
+c.oyunda ¦ oyunda ¦ playing
+c.yol.oda ¦ Bağlantı claude.ai üzerinden. Bu sayfayı açabilen ve giriş yapmış arkadaşların kodla katılabilir. Adını ve rengini odadaki herkes görür. ¦ Connected through claude.ai. Friends who can open this page and are signed in can join with the code. Everyone in the room sees your name and colour.
+c.yol.sunucu ¦ Bağlantı oyunu açan bilgisayar üzerinden. Aynı adresi açan herkes kodla katılabilir. ¦ Connected through the computer serving the game. Anyone who opens the same address can join with the code.
+c.yol.sekme ¦ Bu sayfada çevrimiçi bağlantı yok. Tek başına ya da bu tarayıcının başka bir sekmesiyle oynayabilirsin. ¦ This page has no online connection. You can play alone or with another tab of this browser.
+c.yol.bekle ¦ Çevrimiçi bağlantı aranıyor… ¦ Looking for an online connection…
+c.kip ¦ Uzun Matine ¦ The Long Matinee
+c.canavar ¦ Sen HARROWQUIN'sin ¦ You are HARROWQUIN
+c.kutular ¦ Bütün bantlar bulundu ¦ Every tape is found
+c.yerde ¦ Yere serildin ¦ You are down
+c.yaralandin ¦ Bir vuruş daha kaldırmazsın ¦ You will not survive another hit
+c.kalktin ¦ Ayaktasın ¦ Back on your feet
+c.kactin ¦ Kaçtın ¦ You got out
+c.kayip ¦ Seni aldılar ¦ They took you
+c.ayrildi ¦ Bir oyuncu ayrıldı ¦ A player left
+c.yardim ¦ YARDIM ET ¦ HELP
+c.yarali ¦ yaralı ¦ hurt
+c.d1 ¦ yerde ¦ down
+c.d2 ¦ kayıp ¦ lost
+c.d3 ¦ kaçtı ¦ escaped
+c.konus ¦ Konuş ¦ Speak
+c.s1 ¦ Buraya gelin! ¦ Over here!
+c.s2 ¦ Kaçın! ¦ Run!
+c.s3 ¦ Yardım edin! ¦ Help me!
+c.s4 ¦ Sessiz olun. ¦ Keep quiet.
+c.kokYok ¦ Koşan ya da yürüyen kimse yok. ¦ Nobody is running or walking.
+c.r.hepsi ¦ Herkes kaçtı ¦ Everyone got out
+c.r.bazi ¦ Bazılarınız kaldı ¦ Some of you stayed
+c.r.yok ¦ Kimse çıkamadı ¦ Nobody left
+c.r.kacti ¦ Bazıları elinden kaçtı ¦ Some slipped away
+c.r.avladi ¦ Hepsi artık gülümsüyor ¦ They are all smiling now
+c.r.ozet ¦ {n} / {m} kişi kaçtı. Süre {s}. ¦ {n} of {m} escaped. Time {s}.
+g.bantC ¦ Kayıp bantları topla ¦ Gather the lost tapes
+g.bantC.a ¦ {n} / {m} bant ¦ {n} / {m} tapes
+g.bantC.i ¦ Bantlar kırmızı parlar. Dükkânlara dağılırsanız daha hızlı biter. ¦ The tapes glow red. Split up between the shops to finish faster.
+g.kutuC ¦ Müzik kutularını kur ¦ Wind the music boxes
+g.kutuC.a ¦ {n} / 3 kutu çalıyor ¦ {n} / 3 boxes playing
+g.kutuC.i ¦ Kırmızı ayaklı kutunun başında dur ve basılı tut. İki kişi daha hızlı kurar. Ses HARROWQUIN'i çağırır. ¦ Stand at a box on a red pedestal and hold. Two people wind faster. The noise calls HARROWQUIN.
+g.kacC ¦ Balinanın ağzından kaç ¦ Run out through the whale's mouth
+g.kacC.a ¦ Kapı avlunun kuzeyinde ¦ The gate is at the north end of the court
+g.kacC.i ¦ Dişli büyük kapıdan geçen kurtulur. Yerdekini bırakma. ¦ Whoever passes the great toothed gate is free. Do not leave the fallen behind.
+g.avC ¦ Kimse kaçmasın ¦ Let nobody leave
+g.avC.a ¦ Ayakta kalan: {n} ¦ Still standing: {n}
+e.bantC ¦ Bandı al ¦ Take the tape
+e.kutuC ¦ Basılı tut: kur ¦ Hold to wind
+e.kaldir ¦ Basılı tut: {n} kalksın ¦ Hold to help {n} up
+kt.matine ¦ Kırmızı parlayan bantları bul. İki vuruşta yere serilirsin, arkadaşın seni kaldırabilir. [5]-[8] ile seslen. ¦ Find the tapes that glow red. Two hits put you down, and a friend can pick you up. Call out with [5]-[8].
+kt.matine.m ¦ Kırmızı parlayan bantları bul. İki vuruşta yere serilirsin, arkadaşın seni kaldırabilir. Balona dokunup seslen. ¦ Find the tapes that glow red. Two hits put you down, and a friend can pick you up. Tap the bubble to call out.
+kt.canavarC ¦ [E] pençe atar, [Shift] koşar, [Q] yürüyen en yakın oyuncunun yerini gösterir. Kabinlere pençe at, biri saklanıyor olabilir. Flaş seni sersemletir. ¦ [E] claws, [Shift] runs, [Q] shows where the nearest moving player is. Claw at the booths, someone may be inside. The flash stuns you.
+kt.canavarC.m ¦ El düğmesi pençe atar, ok düğmesi koşar, soru işareti yürüyen en yakın oyuncunun yerini gösterir. Kabinlere pençe at, biri saklanıyor olabilir. ¦ The hand claws, the arrows run, the question mark shows where the nearest moving player is. Claw at the booths, someone may be inside.
+kt.kutuC ¦ Üç kutu da çalınca balina ağzını açar. Kurarken ses çıkar, bir kişi gözcü olsun. ¦ When all three play, the whale opens its mouth. Winding is loud, so keep a lookout.
+kt.yerde ¦ Sürünebilirsin. Arkadaşın yanında basılı tutarsa kalkarsın. ¦ You can crawl. A friend holding the button beside you gets you up.
+kt.yerdeTek ¦ Yalnızsın. Bir kez kendin kalkabilirsin, dayan. ¦ You are alone. You can get up by yourself once. Hold on.
+kt.izle ¦ Kalanları izliyorsun. Dokun ya da [E] ile başkasına geç. ¦ You are watching the others. Tap or press [E] to switch.

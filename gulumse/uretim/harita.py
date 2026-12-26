@@ -1,415 +1,443 @@
-"""AVM ve akvaryum. Kullanim: python harita.py doku_klasoru gecici_klasor"""
-import sys,json,math,numpy as np
-from kit import *
-D,T=sys.argv[1:3]; K=Kit(); K.atlas=json.load(open(f'{D}/atlas.json')); r=K.R
-FL,AK=('dff4ff','ffd9a0')
-u=lambda a,b:float(r.uniform(a,b))
-# ---------------- esyalar
-def floresan(o,x,y,z,uz=1.2,eks='x',g=5,kat='B',renk='dceaff',lam=True):
-    h=(uz/2,.03,.09) if eks=='x' else (.09,.03,uz/2); K.kut(o,'metal',(x,y-.03,z),h,'b8bcbc'); i=(uz/2-.04,.012,.055) if eks=='x' else (.055,.012,uz/2-.04); K.kut(o,'isik'+kat,(x,y-.068,z),i,renk,yuv=.004)
-    if lam: K.lamba((x,y-.16,z),renk,g,kat,.12)
-def acil(o,p,n,renk='ff2010',g=2.2): p=np.array(p,float);n=np.array(n,float); K.sil(o,'metal',p+n*.03,.075,.03,'707070',R=yone(n)); K.torna(o,'isikA',p+n*.05,[(.055,0),(.055,.05),(.035,.09),(0,.1)],renk,12,yone(n)); K.lamba(p+n*.25,renk,g,'A',.06)
-def masa(o,x,z,w=1.4,d=.7,h=.75,r_='6a4a30',mat='ahsap',carp=True,don=0):
-    R=rot(y=don); c=v3(x,0,z); K.kut(o,mat,c+v3(0,h-.025,0),(w/2,.025,d/2),r_,R=R)
-    for a in(-1,1):
-        for b in(-1,1): K.kut(o,'metal',c+R@v3(a*(w/2-.06),h/2-.025,b*(d/2-.06)),(.022,h/2-.025,.022),'50545a',R=R)
-    if carp: q=max(w,d) if don%180 else 0; K.carp(x-w/2,z-d/2,x+w/2,z+d/2,h-.1 if h>1 else 0,h)
-def sandalye(o,x,z,don=0,r_='c83c50',dev=False):
-    R=rot(y=don); 
-    if dev: R=R@rot(x=88)
-    c=v3(x,.24 if dev else 0,z); f=lambda *a:c+R@v3(*a); K.kut(o,'vinil',f(0,.44,0),(.2,.025,.2),r_,R=R,yuv=.02); K.kut(o,'vinil',f(0,.72,-.19),(.19,.13,.02),r_,R=R@rot(x=-8),yuv=.02)
-    for a in(-1,1): K.boru(o,'metal',[f(a*.18,0,.18),f(a*.17,.42,.17)],.012,'9a9ea0',6); K.boru(o,'metal',[f(a*.18,0,-.2),f(a*.17,.45,-.18),f(a*.17,.84,-.2)],.012,'9a9ea0',6)
-def bank(o,x,z,don=0,r_='7a5432'):
-    R=rot(y=don)
-    for i in range(4): K.kut(o,'ahsap',v3(x,.45,z)+R@v3(0,0,-.18+i*.12),(.9,.02,.05),r_,R=R)
-    for a in(-1,1): K.kut(o,'metal',v3(x,.215,z)+R@v3(a*.7,0,0),(.03,.215,.2),'3c4046',R=R)
-    w=(.9,.25) if don%180==0 else (.25,.9); K.carp(x-w[0],z-w[1],x+w[0],z+w[1],0,.5)
-def saksi(o,x,z,b=1.,dal=9):
-    K.torna(o,'beton',(x,0,z),[(.28*b,0),(.36*b,.5*b),(.42*b,.55*b),(.42*b,.6*b),(.34*b,.6*b),(.32*b,.5*b),(0,.5*b)],'c8bfae',14,carp=.4*b); K.boru(o,'ahsap',[(x,.45*b,z),(x+.05,1.1*b,z+.03),(x-.02,1.7*b,z)],[.05*b,.03*b],'5a4228',6,4)
-    for i in range(dal):
-        a=i/dal*6.28+u(0,.4);L_=u(.6,1.)*b;y=1.6*b;P=[(x,y,z),(x+math.cos(a)*L_*.45,y+.32*b,z+math.sin(a)*L_*.45),(x+math.cos(a)*L_*.85,y+.05*b,z+math.sin(a)*L_*.85),(x+math.cos(a)*L_,y-.45*b,z+math.sin(a)*L_)]; Y=yumusat(np.array(P,float),3); n=len(Y); w=np.sin(np.linspace(.25,3.0,n))*.11*b; s=np.array([-math.sin(a),0,math.cos(a)]); V=np.concatenate([Y-s*w[:,None]-(0,.03,0),Y,Y+s*w[:,None]-(0,.03,0)]); I=[]
-        for j in range(n-1):
-            for q in(0,n): A=q+j;I+=[(A,A+n,A+n+1),(A,A+n+1,A+1),(A,A+n+1,A+n),(A,A+1,A+n+1)]
-        K.ag(o,'pelus',V,np.tile((0,1,0),(len(V),1)),V[:,[0,2]],I,'5a5a24' if i%3 else '6e4a20')
-def cop(o,x,z,dev=False): K.torna(o,'metal',(x,.0 if not dev else .28,z),[(0,.01),(.24,.01),(.27,.75),(.29,.78),(.26,.8),(.22,.75),(.2,.1),(0,.1)],'5a7a72',14,rot(x=90,z=30) if dev else None,carp=.27)
-def dolap(o,x,z,don=0,n=3,r_='4a7a86'):
-    R=rot(y=don)
-    for i in range(n):
-        c=v3(x,.95,z)+R@v3((i-(n-1)/2)*.46,0,0); K.kut(o,'metal',c,(.225,.95,.24),r_,R=R,yuv=.01); K.kut(o,'metal',c+R@v3(0,0,.245),(.2,.9,.008),r_,R=R,yuv=.004); K.kut(o,'metal',c+R@v3(.14,.0,.262),(.012,.06,.012),'c8c8c8',R=R)
-        for j in range(4): K.kut(o,'isik0',c+R@v3(0,.62+j*.045,.256),(.1,.007,.002),'050505',R=R,yuv=.001)
-    w=n*.23; a=(w,.25) if don%180==0 else (.25,w); K.carp(x-a[0],z-a[1],x+a[0],z+a[1],0,1.9)
-def monitor(o,p,don=0,b=.5,mat='ekran',uv=(0,0,1,1),egik=0):
-    R=rot(y=don)@rot(x=egik); p=np.array(p,float); K.kut(o,'vinil',p,(b/2+.03,b*.375+.03,b*.3),'2a2c30',R=R,yuv=.03); K.yuzey(o,mat,p+R@v3(-b/2,b*.375,b*.3+.004),R@v3(b,0,0),R@v3(0,-b*.75,0),uv=uv,lm=False)
-def atari(o,x,z,don,r_,i):
-    R=rot(y=don);c=v3(x,0,z);f=lambda *a:c+R@v3(*a)
-    for a in(-1,1): 
-        pr=[(.0,0),(.62,0),(.62,.85),(.5,.95),(.36,1.05),(.42,1.65),(.55,1.72),(.55,1.95),(.0,1.95)]; P=[f(a*.33,y,zz-.3) for zz,y in pr]; k=len(P); I=[(0,j,j+1) for j in range(1,k-1)]; I+=[(q[0],q[2],q[1]) for q in I]; K.ag(o,'vinil',P,np.tile(R@v3(a,0,0),(k,1)),[(zz,y) for zz,y in pr],I,r_)
-    K.kut(o,'vinil',f(0,.42,-.0),(.32,.42,.28),r_,R=R); K.kut(o,'vinil',f(0,.9,.16),(.32,.03,.16),'222228',R=R@rot(x=12)); K.kut(o,'vinil',f(0,1.0,-.28),(.32,.95,.02),'18181c',R=R); K.kut(o,'vinil',f(0,1.95,-.02),(.33,.02,.27),r_,R=R); K.yuzey(o,'ekran',f(-.3,1.62,-.02),R@v3(.6,0,0),R@v3(0,-.52,.06),uv=(.5,0,1,.5) if i%2 else (0,.5,.5,1),lm=False); K.yuzey(o,'isikB' if i%2 else 'isikA',f(-.31,1.93,.225),R@v3(.62,0,0),R@v3(0,-.19,0),L(r_)*.8+.1,lm=False)
-    for q in(-.18,.05,.12,.19): K.sil(o,'vinil',f(q,.965 if q>0 else 1.0,.18),.022 if q>0 else .012,.012 if q>0 else .05,'e03030' if q!=.12 else 'f0c020',8)
-    K.carp(*(x-.35,z-.35,x+.35,z+.35),0,1.95)
-def otomat(o,x,z,don): R=rot(y=don);c=v3(x,0,z); K.kut(o,'metal',c+v3(0,.95,0),(.45,.95,.38),'1f5f8f',R=R,yuv=.03); K.yuzey(o,'isikA',c+R@v3(-.4,1.75,.385),R@v3(.55,0,0),R@v3(0,-1.15,0),'2a6a86',lm=False); [K.kut(o,'vinil',c+R@v3(-.33+i*.1,1.6-j*.23,.40),(.03,.06,.012),('d03030','e0b020','30a060','e0e0e0')[(i*3+j)%4],R=R) for i in range(5) for j in range(5) if r.random()<.6]; K.kut(o,'metal',c+R@v3(-.1,.35,.385),(.28,.1,.01),'101010',R=R); K.lamba(c+R@v3(-.1,1.2,.8),'50b0ff',1.6,'A'); K.carp(x-.45,z-.45,x+.45,z+.45,0,1.9)
-def balonlar(o,x,z,n=6,y=2.2,ip=0):
-    for i in range(n):
-        a=i/n*6.28+u(0,.5);q=u(.1,.38);yy=y+u(-.35,.35);c=v3(x+math.cos(a)*q,yy,z+math.sin(a)*q);s=u(.14,.19); K.torna(o,'vinil',c,[(0,-s*1.25),(s*.35,-s*1.05),(s*.8,-s*.45),(s,.1*s),(s*.85,s*.65),(s*.45,s*1.02),(0,s*1.12)],('d8283c','f0b820','2a9ab0','8a3aa0','e8702a','e85a90')[i%6],12); K.boru(o,'isik0',[c-(0,s*1.2,0),(x+u(-.05,.05),(ip+yy)/2,z+u(-.05,.05)),(x,ip,z)],.0025,'c0c0c0',3,4)
-def flama(o,a,b,n=14,sark=.6):
-    a,b=np.array(a,float),np.array(b,float); P=[a+(b-a)*t-v3(0,4*sark*t*(1-t),0) for t in np.linspace(0,1,n+1)]; K.boru(o,'isik0',P,.006,'c8c0b0',4); d=(b-a);d[1]=0;d/=np.linalg.norm(d);nn=np.cross(d,(0,1,0))
-    for i in range(n): c=(P[i]+P[i+1])/2;w=np.linalg.norm(b-a)/n*.36; V=[c-d*w,c+d*w,c-v3(0,w*2.3,0)+nn*u(-.08,.08)]; K.ag(o,'kadife',V+V,[nn]*3+[-nn]*3,[(0,0),(.3,0),(.15,.4)]*2,[(0,2,1),(3,4,5)] if np.cross(V[2]-V[0],V[1]-V[0])@nn>0 else [(0,1,2),(3,5,4)],('d8283c','f0b820','2a9ab0','8a3aa0','e8702a')[i%5])
-def raf(o,x,z,don,w=2.4,h=2.,kat=4,r_='e8c040',oyuncak=True,tek=False):
-    R=rot(y=don);c=v3(x,0,z);f=lambda *a:c+R@v3(*a); K.kut(o,'ahsap',f(0,h/2,-.0 if not tek else -.2),(w/2,h/2,.015),r_,R=R)
-    for a in(-1,1): K.kut(o,'ahsap',f(a*w/2,h/2,0),(.02,h/2,.42 if not tek else .21),r_,R=R)
-    for j in range(kat):
-        y=.08+j*(h-.15)/kat
-        for s in((1,) if tek else (1,-1)):
-            zz=.21*s if not tek else 0; K.kut(o,'ahsap',f(0,y,zz),(w/2-.02,.014,.2),'c8b090',R=R)
-            if not oyuncak: continue
-            q=-w/2+.18
-            while q<w/2-.15:
-                t=r.integers(6); s_=u(.07,.13); renk=('d8283c','f0b820','2a9ab0','8a3aa0','e8702a','58a848','e85a90','e8e0d0')[r.integers(8)]; p=f(q,y+.015,zz+u(-.04,.05)*s)
-                if r.random()<.2: q+=.2;continue
-                if t<=1: K.kut(o,'vinil',p+v3(0,s_*1.1,0),(s_*.9,s_*1.1,s_*.7),renk,R=R@rot(y=u(-20,20)),yuv=.006)
-                elif t==2: K.torna(o,'vinil',p+v3(0,s_,0),[(0,-s_)]+[(math.sin(a)*s_,-math.cos(a)*s_) for a in np.linspace(.4,2.7,6)]+[(0,s_)],renk,10)
-                elif t==3: [K.kut(o,'ahsap',p+v3(0,.05+i*.09,0),(.045,.045,.045),('d8283c','f0b820','2a9ab0')[i],R=rot(y=u(0,90))) for i in range(int(r.integers(1,4)))]
-                elif t==4: K.torna(o,'vinil',p,[(0,0),(s_*.9,0),(s_*.75,.03),(s_*.7,.06),(s_*.5,.07),(s_*.45,.1),(s_*.25,.11),(0,.16)],renk,10)
-                else: PEL_=K.yer.setdefault('ayi',K.yontul(ayi(),420)); K.yontu(o,'pelus',None,0,p,R@rot(y=0 if s>0 else 180)@rot(x=-8),s_*1.5,once=PEL_)
-                q+=s_*2+.05
-    a=(w/2,.42 if not tek else .22) if don%180==0 else (.42 if not tek else .22,w/2); K.carp(x-a[0],z-a[1],x+a[0],z+a[1],0,h)
-def ayi():
-    p=Parca('ayi',0,0,.035); B='9a6a40'; p.el((0,.45,0),(.34,.4,.3),B,k=.1).el((0,1.0,.02),(.32,.28,.28),B,k=.08).el((0,.93,.25),(.14,.11,.1),'d8b088',k=.05)
-    for k in(1,-1): p.el((k*.25,1.24,0),.1,B,k=.05).kap((k*.28,.62,.05),(k*.45,.3,.2),.12,.11,B,k=.05).kap((k*.16,.15,.1),(k*.24,.1,.42),.14,.13,B,k=.05).el((k*.11,1.06,.27),.035,'050505',k=.005)
-    return p.el((0,.98,.35),(.05,.035,.03),'100808',k=.01)
-def kasa_kutu(o,x,z,b=.5,r_='8a6a42',don=0,y=0,carp=True):
-    R=rot(y=don); K.kut(o,'ahsap',(x,y+b/2,z),(b/2,b/2,b/2),r_,R=R,yuv=.01)
-    for s in(-1,1):
-        for a in(0,90): K.kut(o,'ahsap',v3(x,y+b/2,z)+R@rot(y=a)@v3(0,s*(b/2-.04),b/2+.008),(b/2+.01,.04,.012),'5a4024',R=R@rot(y=a)); K.kut(o,'ahsap',v3(x,y+b/2,z)+R@rot(y=a)@v3(0,s*(b/2-.04),-b/2-.008),(b/2+.01,.04,.012),'5a4024',R=R@rot(y=a))
-    if carp: K.carp(x-b*.55,z-b*.55,x+b*.55,z+b*.55,y,y+b)
-def borular(o,P,r_,renk,kel=2.2):
-    P=[np.array(p,float) for p in P]; K.boru(o,'metal',P,r_,renk,10)
-    for a,b in zip(P[:-1],P[1:]):
-        n=int(np.linalg.norm(b-a)//kel)
-        for i in range(1,n+1): K.sil(o,'metal',a+(b-a)*i/(n+1),r_*1.35,.02,renk,12,R=yone(b-a))
-def kablolar(o,a,b,n=5,sark=.8,ka=.022,dag=.3):
-    for i in range(n): p=np.array(a,float)+r.normal(0,dag,3)*(1,.2,1);q=np.array(b,float)+r.normal(0,dag,3)*(1,.2,1);m=(p+q)/2-v3(0,sark*u(.6,1.4),0); K.boru(o,'vinil',[p,p*.7+m*.3-(0,sark*.15,0),m,q*.7+m*.3-(0,sark*.15,0),q],ka*u(.6,1.4),('101014','18181c','4a0c10','14243a','3a3010')[i%5],6,4)
-def cerceve(o,mat,a,b,y0,y1,e=.05,r_='303438',dik=0,d=.04):   # cam cercevesi a-b duvar cizgisinde
-    a,b=np.array(a,float),np.array(b,float);W=np.linalg.norm(b-a);t=(b-a)/W;c=(a+b)/2;hh=lambda L_:(L_ if abs(t[0])>.5 else d,None,L_ if abs(t[1])>.5 else d)
-    for y in(y0+e,y1-e): h=hh(W/2);K.kut(o,mat,(c[0],y,c[1]),(h[0],e,h[2]),r_)
-    for i in range(dik+2): q=a+t*(e+(W-2*e)*i/(dik+1)); h=hh(e); K.kut(o,mat,(q[0],(y0+y1)/2,q[1]),(h[0],(y1-y0)/2,h[2]),r_)
-def cam(o,p,U,V,iki=True):
-    K.yuzey(o,'cam',p,U,V,lm=False,bol=3); p=np.array(p,float);U=np.array(U,float)
-    if iki: K.yuzey(o,'cam',p+U,-U,V,lm=False,bol=3)
-    q=p+U+np.array(V,float); x0,x1,z0,z1=min(p[0],q[0]),max(p[0],q[0]),min(p[2],q[2]),max(p[2],q[2]); K.carp(x0-.05,z0-.05,x1+.05,z1+.05,min(p[1],q[1]),max(p[1],q[1]))
-def mercan(tur,s=0):
-    q=np.random.default_rng(s);p=Parca('m',0,0,.05)
-    if tur==0:
-        def dal(a,d,L_,w,n):
-            b=a+d*L_; p.kap(a,b,w,w*.72,'d8574a',k=w*.8,mat=DERI,desen=5,r2='f0a080',f2=.5)
-            if n: [dal(b,(lambda e:e/np.linalg.norm(e))(d+q.normal(0,.55,3)+(0,.25,0)),L_*.78,w*.72,n-1) for _ in range(int(q.integers(2,4)))]
-            else: p.el(b,w*1.15,'f8d8b0',k=w*.6,mat=DERI)
-        dal(v3(0,0,0),v3(0,1,0),.6,.17,3)
-    elif tur==1:
-        for i in range(9): a=q.uniform(0,6.28);d=q.uniform(0,.5);h=q.uniform(.4,1.2)*(1.2-d); p.kap((math.cos(a)*d,0,math.sin(a)*d),(math.cos(a)*d*1.5,h,math.sin(a)*d*1.5),.13,.17,'3aa088',k=.1,mat=DERI,desen=5,r2='a8d870').el((math.cos(a)*d*1.5,h+.12,math.sin(a)*d*1.5),(.1,.12,.1),'0a2020',op=EKS,k=.04)
-    else: p.el((0,.2,0),(.75,.5,.7),'b8788a',k=.1,mat=DERI); [p.el(q.normal(0,.35,3)*(1,.4,1)+(0,.45,0),q.uniform(.12,.26),'c88a9a',k=.12,mat=DERI) for _ in range(14)]
-    return p
-def kayalar(s):
-    q=np.random.default_rng(s);p=Parca('k',0,0,.09); [p.el(q.normal(0,.6,3)*(1,.45,1)+(0,.35,0),q.uniform(.35,.95,3),'6a7068',k=.18,R=rot(*q.uniform(0,90,3)),mat=DERI) for _ in range(8)]; return p
-KAYA=[K.yontul(kayalar(i),700) for i in range(3)]; MERC=[K.yontul(mercan(t,t+3),n) for t,n in((0,2600),(1,1300),(2,700),(0,2200))]
-def kaya(o,x,y,z,b): K.yontu(o,'kaya',None,0,(x,y,z),rot(y=u(0,360)),b,once=KAYA[r.integers(3)])
-def mer(o,x,y,z,b,t=None): K.yontu(o,'deri',None,0,(x,y,z),rot(y=u(0,360)),b,once=MERC[r.integers(4) if t is None else t])
-def hoparlor(o,p,n): n=np.array(n,float); K.torna(o,'metal',np.array(p,float),[(.05,0),(.06,.12),(.17,.3),(.18,.31),(.14,.28),(0,.16)],'8a8a86',12,yone(n))
-# ---------------- GIRIS
-o='giris'; K.oda(o,-5,5,30,38,3.2,'beton','siva','tavan',dict(k=[(-.7,.7,0,2.2)]),('panel',1.15,'5aa0a0'),rd='c8c4b0',yog=16)
-K.yuzey(o,'kepenk',(2.2,2.9,37.93),(-4.4,0,0),(0,-2.9,0),'b0b8b8'); K.kut(o,'metal',(0,2.98,37.85),(2.4,.12,.16),'50555a'); [K.kut(o,'metal',(s*2.28,1.45,37.88),(.07,1.45,.09),'50555a') for s in(-1,1)]
-masa(o,-4.3,33.6,.8,2.6,.78,'5a5048'); 
-for i,(z,y) in enumerate(((32.7,1.02),(33.35,1.02),(34.0,1.02),(32.95,1.5),(33.6,1.5))): monitor(o,(-4.62,y,z),90,.48,uv=(0,0,.5,.5) if i%2 else (.5,.5,1,1))
-K.lamba((-3.9,1.4,33.4),'60d8ff',2.4,'A',.2); K.kut(o,'vinil',(-4.15,.80,33.4),(.09,.012,.24),'303236'); K.sil(o,'vinil',(-4.0,.83,34.5),.04,.05,'e0e0d8',12); sandalye(o,-3.2,33.7,-70,'3a3e44')
-dolap(o,4.7,35.5,-90,4); masa(o,4.35,32.0,.8,1.8,.78,'6a5a48'); kasa_kutu(o,-4.4,37.1,.6,don=12); kasa_kutu(o,-3.6,37.4,.45,don=-8); kasa_kutu(o,-4.35,37.15,.4,y=.6,don=30,carp=False); cop(o,3.0,30.5)
-floresan(o,-1.6,3.2,34,1.6,'x',9,'B'); floresan(o,2.2,3.2,34,1.6,'x',3.5,'B',lam=True); acil(o,(0,2.55,30.03),(0,0,1),'ff2818',2.6)
-for ad,p,n,b,d in(('balik',(-1.9,1.85,30),(0,0,1),1.0,3),('balina',(5,1.95,33.3),(-1,0,0),1.25,-4),('yildiz',(3.6,1.85,38),(0,0,-1),1.1,5),('balon',(-5,1.9,36),(1,0,0),1.1,-3),('sayi',(3.3,1.7,30),(0,0,1),1.0,-4)): K.resim(o,ad,p,n,b,d)
-K.resim(o,'a_kayip',(5,1.75,31.2),(-1,0,0),.62,2); K.resim(o,'a_kural',(-3.6,1.9,30),(0,0,1),.8,-1); K.resim(o,'t_cikis',(0,2.62,30),(0,0,1),0.01); K.resim(o,'el',(2.4,1.2,37.93),(0,0,-1),.5,-8,of=.02); K.resim(o,'iz',(.4,0,31.6),(0,1,0),1.3,8); K.resim(o,'gol',(1.2,0,33.2),(0,1,0),1.2,30)
-borular(o,[(-5,2.95,30.25),(5,2.95,30.25)],.06,'7a5a4a'); K.kut(o,'metal',(1.15,1.35,30.03),(.10,.15,.03),'3a3e44'); K.yer['tus']=[1.15,1.35,30.07]
-for i in range(26): K.yuzey(o,'afis' if i%6==0 else 'vinil',(u(-3,3),.004+i*.0004,u(31,37)),v3(math.cos(i),0,math.sin(i))*.21,v3(-math.sin(i),0,math.cos(i))*.29,'d8d4c8',lm=False,uv=(0,.25,.24,.5) if i%6==0 else None)
-# ---------------- SERVIS KORIDORU
-K.esik('servis',-.7,.7,29.6,30,2.2,'z'); o='servis'; K.oda(o,-1.6,1.6,20.4,29.6,3,'beton','siva','beton',dict(g=[(-.7,.7,0,2.2)],k=[(-1.4,1.4,0,2.6)],b=[(24.5,26,0,2.2)]),('panel',1.15,'c8a040'),rd='b8b8a8',yog=16)
-for x,q,rr in((-1.35,.07,'8a4a3a'),(-1.12,.05,'5a6a6a'),(1.3,.1,'9a9a90')): borular(o,[(x,2.78,29.5),(x,2.78,20.5)],q,rr)
-K.kut(o,'metal',(.35,2.75,25),(.32,.2,4.4),'9aa0a0',yuv=.01); floresan(o,-.5,2.98,23,1.2,'z',5,'B'); floresan(o,-.5,2.98,27.6,1.2,'z',2.2,'A','b8ffd8'); acil(o,(1.6,2.3,21),(-1,0,0),'ff2010',1.6)
-K.resim(o,'iz',(0,0,27.4),(0,1,0),1.4,2); K.resim(o,'iz',(-.1,0,25.8),(0,1,0),1.4,-4); K.resim(o,'iz',(-.1,0,22.6),(0,1,0),1.4,4); K.resim(o,'y_gul',(1.6,1.75,25.6),(-1,0,0),2.1,-2); K.resim(o,'gunes',(-1.6,1.55,27.9),(1,0,0),.9,3); K.resim(o,'t_personel',(-1.6,2.42,25.25),(1,0,0),1.3,mat='tabelaA'); K.resim(o,'gidik',(-1.6,1.5,22.3),(1,0,0),1.15,-2); K.resim(o,'el',(1.6,1.1,22.4),(-1,0,0),.6,20); kasa_kutu(o,1.2,28.9,.55,don=5); cop(o,1.25,23.9)
-# ---------------- PANO
-K.esik('pano',-2,-1.6,24.5,26,2.2,'x'); o='pano'; K.oda(o,-11,-2,22,29,3.4,'metal','siva','beton',dict(d=[(24.5,26,0,2.2)]),('panel',1.4,'8a9298'),rz='7a8080',rd='a8a898',yog=14)
-K.kut(o,'metal',(-10.8,1.35,25.4),(.2,1.15,1.7),'5a7078',yuv=.02,carp=True)
-for i in range(3): K.kut(o,'metal',(-10.58,1.5,24.3+i*1.1),(.02,.85,.5),'6a828a',yuv=.008); K.kut(o,'isik0',(-10.555,2.1,24.3+i*1.1),(.004,.12,.3),'060606'); K.sil(o,'isikA',(-10.55,1.9,24.05+i*1.1),.02,.012,('ff3018','ff3018','ffb020')[i],8,R=rot(z=90))
-K.yer['sigorta_yuva']=[-10.54,1.25,24.3]; K.yer['salter']=[-10.54,1.35,26.5]; K.lamba((-10.1,1.9,25),'ff5030',1.3,'A')
-for x in(-8.2,-6.6): K.kut(o,'metal',(x,1.1,28.3),(.6,1.1,.5),'4a5a50',yuv=.03,carp=True); [K.kut(o,'metal',(x-.45+i*.1,1.1,27.79),(.02,.8,.02),'3a4a42') for i in range(10)]; [K.torna(o,'fayans',(x+s*.3,2.2,28.3),[(0,0),(.08,0),(.05,.05),(.09,.1),(.05,.15),(.08,.2),(.04,.26),(0,.27)],'8a4a30',10) for s in(-1,1)]; borular(o,[(x+.3,2.45,28.3),(x+.3,3.3,28.3)],.03,'303030')
-masa(o,-3.6,28.4,1.9,.8,.86,'5a4632'); K.yer['kol']=[-3.7,.95,28.35]; K.kut(o,'metal',(-2.9,1.02,28.5),(.2,.12,.12),'b03a2a'); floresan(o,-6.5,3.38,25.2,1.6,'x',10,'B'); floresan(o,-3.6,3.38,27,1.2,'x',3.4,'A','c8ffe8')
-# kafes: tel orgu arkasinda sigorta
-for i in range(17): K.kut(o,'metal',(-9.2+i*.25,1.7,23.2),(.012,1.7,.012),'8a9090',yuv=.003)
-for y in(.05,1.1,2.2,3.3): K.kut(o,'metal',(-7.2,y,23.2),(2.05,.03,.03),'8a9090')
-K.carp(-9.3,23.1,-5.1,23.3,0,3.4); K.carp(-5.25,22,-5.1,23.2,0,3.4); [K.kut(o,'metal',(-5.17,1.7,22.1+i*.25),(.012,1.7,.012),'8a9090',yuv=.003) for i in range(5)]; [K.kut(o,'metal',(-9.25,1.7,22.1+i*.25),(.012,1.7,.012),'8a9090',yuv=.003) for i in range(5)]; K.carp(-9.35,22,-9.2,23.2,0,3.4)
-raf(o,-7.2,22.35,0,3.4,2,3,'6a7478',False,True); K.yer['sigorta']=[-7.1,1.5,22.45]; K.lamba((-7.1,2.7,22.6),'ffb040',1.5,'A'); K.torna(o,'isikA',(-7.1,2.85,22.6),[(0,-.08),(.06,-.05),(.07,0),(0,.05)],'ffb040',10)
-K.resim(o,'kikir',(-2,1.8,23.3),(-1,0,0),1.2,3); K.resim(o,'goz',(-4.2,2.0,22),(0,0,1),1.3,-3); K.resim(o,'sic1',(-5.2,0,26.6),(0,1,0),1.6); kablolar(o,(-10.6,3.3,25),(-6.5,3.3,28),5,.5); hoparlor(o,(-2.05,2.9,28.4),(-1,-.3,-.3))
-# ---------------- ATRIUM
-o='atrium'; K.oda(o,-16,16,-20,20,11,'karo','siva',None,dict(g=[(-1.4,1.4,0,2.6)],b=[(8,12,0,3),(-10,-6,0,3)],d=[(7,11,0,3),(-9.5,-6.5,0,2.8)],k=[(-3,3,0,4)]),('fayans',1.3,'78b8b8'),rd='c0b4a4',yog=8.5)
-K.esik(o,-1.4,1.4,20,20.4,2.6,'z'); 
-for x0,x1,z0,z1 in((-16,-5,-20,20),(5,16,-20,20),(-5,5,-20,-9),(-5,5,9,20)): K.tavan(o,'beton',x0,x1,z0,z1,11,'8a8a88')
-for a,b in(((-5,-9),(5,-9)),((5,-9),(5,9)),((5,9),(-5,9)),((-5,9),(-5,-9))): K.duvar(o,'beton',a,b,11,12.2,(),'8a8a88')
-for i in range(6): K.kut(o,'metal',(0,12.1,-9+i*3.6),(5,.09,.06),'3a4450')
-for i in range(5): K.kut(o,'metal',(-5+i*2.5,12.1,0),(.05,.08,9),'3a4450')
-for z in(-15,-9.4,9.4,15): K.kut(o,'metal',(0,10.75,z),(16,.24,.12),'4a4e54')
-for s in(-1,1):   # balkon
-    x0,x1=(-16,-12) if s<0 else (12,16); K.kut(o,'beton',((x0+x1)/2,4.8,0),(2,.2,20),'a8a49a',yuv=.03); K.yuzey(o,'siva',(x1 if s<0 else x0,5.05,-20 if s<0 else 20),(0,0,40*(1 if s<0 else -1)),(0,-.5,0),'d85a70') if 0 else None
-    xx=s*12; [K.kut(o,'metal',(xx,5.5,-19+i*2),(.02,.5,.02),'c8b070') for i in range(20)]; K.kut(o,'metal',(xx,6.02,0),(.04,.03,20),'c8b070'); K.kut(o,'metal',(xx,5.25,0),(.015,.015,20),'c8b070')
-    for z in(-15.2,-3.2,4.6,14.6): K.sil(o,'fayans',(s*12.2,2.3,z),.34,2.3,'e0d8c8',18,carp=.36); K.torna(o,'siva',(s*12.2,0,z),[(.46,0),(.46,.22),(.36,.3)],'3a5a60',18); K.torna(o,'siva',(s*12.2,4.2,z),[(.34,0),(.5,.3),(.5,.4)],'c8b070',18)
-    for i in range(5): z=-16+i*8; K.yuzey(o,'kepenk',(-15.97 if s<0 else 15.97,8.4,z+2.4 if s<0 else z-2.4),(0,0,-4.8 if s<0 else 4.8),(0,-3.4,0),('9aa8a8','a89a9a','a8a890')[i%3]); K.kut(o,'metal',(s*15.9,8.6,z),(.12,.2,2.5),('b03a50','3a8a90','c89030','6a4a90','c86a30')[i])
-    for i in range(7): floresan(o,s*14,4.58,-18+i*6,1.4,'z',4.5,'B',AK)
-K.kut(o,'beton',(9,4.8,-18),(3,.2,2),'a8a49a',yuv=.03); [K.kut(o,'metal',(6.3+i*.8,5.5,-16),(.02,.5,.02),'c8b070') for i in range(8)]
-for x in(6.9,9.4):   # yuruyen merdiven
-    an=math.degrees(math.atan2(4.7,8.4)); R=rot(x=an); c=v3(x,2.45,-11.6); K.kut(o,'metal',c-(0,.35,0),(.85,.28,4.95),'6a7074',R=R,yuv=.03); [K.kut(o,'metal',c+v3(s*.72,.32,0),(.05,.36,4.9),'2a2e32',R=R,yuv=.03) for s in(-1,1)]; [K.kut(o,'kepenk',(x,.16+i*.21,-7.6-i*.376),(.62,.1,.2),'9a9ea2',yuv=.006) for i in range(22)]; K.carp(x-.9,-16,x+.9,-7,0,4.7)
-K.kut(o,'kepenk',(8.15,1.0,-6.9),(2.2,.5,.05),'c8a020',R=rot(z=4)); K.resim(o,'y_cikis',(8.15,1.25,-6.84),(0,0,1),1.6,4)
-# cesme
-K.torna(o,'fayans',(0,0,0),[(4.3,0),(4.3,.42),(4.35,.5),(4.3,.58),(3.75,.58),(3.7,.5),(3.7,.12),(0,.12)],'4a9aa0',40,carp=0); K.kart.append(('daire',0,0,4.35,0,.6)); K.torna(o,'su_kan',(0,.36,0),[(3.72,0),(0,.001)],'3a0408',32)
-K.torna(o,'fayans',(0,.1,0),[(1.6,0),(1.5,.7),(1.2,.9),(0,.9)],'c86a5a',24)
-def cesme():
-    p=Parca('c',0,0,.09); q=np.random.default_rng(12)
-    def dal(a,d,L_,w,n):
-        b=a+d*L_; p.kap(a,b,w,w*.75,'e06a5a',k=w*.9,desen=5,r2='f8b8a0',f2=1.5)
-        if n: [dal(b,(lambda e:e/np.linalg.norm(e))(d+v3(math.cos(t),.35,math.sin(t))*q.uniform(.45,.8)),L_*.8,w*.72,n-1) for t in np.arange(3)*2.09+q.uniform(0,6)]
-        else: p.el(b,w*1.2,'fff0d8',k=w*.5)
-    dal(v3(0,.7,0),v3(0,1,0),1.5,.42,3); return p
-K.yontu(o,'vinil',cesme(),9000,(0,0,0),ol=1.)
-def yunusb():   # cesmenin cevresinde donen balina heykeli
-    p=Parca('y',0,0,.06); a=np.linspace(0,1.9,6); P=[(math.cos(t)*2.3,2.3+math.sin(t*1.7)*1.2,math.sin(t)*2.3) for t in a]; w=[.12,.38,.62,.72,.62,.42]
-    p.zin(P,w,'3a7aa8',k=.2); p.el(np.array(P[-1])+(-.25,-.1,.2),(.55,.5,.5),'3a7aa8',k=.2); p.el(np.array(P[4])+(0,-.55,0),(.7,.4,.7),'e0e8e0',op=BOYA,k=.08); q=np.array(P[0]); [p.el(q+(s*.35,.0,-.35),(.42,.07,.26),'3a7aa8',k=.1,R=rot(y=s*30)) for s in(1,-1)]
-    p.el(np.array(P[4])+(.62,.1,.45),.09,'101010',k=.01); return p
-K.yontu(o,'vinil',yunusb(),3800,(0,.3,0))
-K.resim(o,'iz',(-.3,0,-5.4),(0,1,0),1.8,3); K.resim(o,'iz',(-.2,0,-7.2),(0,1,0),1.8,-5); K.resim(o,'iz',(0,0,-9.0),(0,1,0),1.8,3); K.resim(o,'iz',(0,0,-11),(0,1,0),1.8,-2); K.resim(o,'iz',(.1,0,-13),(0,1,0),1.8,2); K.resim(o,'iz',(0,0,-15),(0,1,0),1.8,0); K.resim(o,'iz',(0,0,-17),(0,1,0),1.8,3); K.resim(o,'gol',(.4,0,-4.9),(0,1,0),2.2)
-# sahne
-K.kut(o,'ahsap',(-8.6,.3,-16.6),(3.3,.3,2.6),'8a3a30',yuv=.03,carp=True); K.kut(o,'metal',(-8.6,.56,-13.98),(3.32,.05,.03),'d8b050')
-for i in range(12): K.torna(o,'isikB',(-11.6+i*.55,.42,-13.95),[(0,-.05),(.04,-.03),(.05,0),(.04,.03),(0,.05)],'ffd890',8)
-def perde(o,a,b,y0,y1,renk,kiv=9,mat='kadife',dal=.12):
-    a,b=np.array(a,float),np.array(b,float);n=kiv*8;d=(b-a)/np.linalg.norm(b-a);nn=np.array([-d[1],d[0]]); V=[];N=[];U=[];I=[]
-    for j in range(5):
-        y=y1+(y0-y1)*j/4
-        for i in range(n+1): t=i/n;s=math.sin(t*kiv*6.283)*dal*(.5+.5*j/4); q=a+(b-a)*t+nn*s; V.append((q[0],y,q[1])); c=math.cos(t*kiv*6.283)*dal*kiv*6.283/np.linalg.norm(b-a); m=nn-d*c;m/=np.linalg.norm(m);N.append((m[0],0,m[1]));U.append((t*3,y/2))
-    for j in range(4):
-        for i in range(n): k=j*(n+1)+i; I+=[(k,k+n+1,k+n+2),(k,k+n+2,k+1)]
-    V=np.array(V);N=np.array(N); K.ag(o,mat,V,N,U,I,renk); K.ag(o,mat,V-N*.01,-N,U,[(q[0],q[2],q[1]) for q in I],renk)
-perde(o,(-11.9,-19.2),(-5.3,-19.2),.6,4.4,'9a1428',12); perde(o,(-11.9,-18.8),(-11.0,-14.4),.6,4.4,'9a1428',6); perde(o,(-6.2,-14.4),(-5.3,-18.8),.6,4.4,'9a1428',6); K.kut(o,'ahsap',(-8.6,4.55,-14.2),(3.5,.3,.12),'d8a830',yuv=.03); K.resim(o,'t_gul',(-8.6,4.55,-14.07),(0,0,1),3.6,mat='tabelaB'); K.yer['sahne']=[-8.6,.6,-16.4]
-K.isik.append([-8.6,4.3,-13.6,.1,*(L('ffe0b0')*70),1,0,-.72,-.69,math.cos(math.radians(30))]); balonlar(o,-11,-14.2,7,3.2,.6); balonlar(o,-6.1,-14.0,6,3.0,.6)
-# balina agizli kapi
-def kapi_balina():
-    p=Parca('kb',0,0,.11,((-6.2,0,-1),(6.2,8.2,3.2))); B='2f6f98'
-    p.el((0,3.6,-.6),(5.7,4.1,2.7),B,k=.4).el((0,5.9,.6),(3.8,1.6,1.7),B,k=.8)
-    p.kut((0,1.9,1),(3.05,2.1,4),'5a0e18',op=EKS,k=.12,pu=.3,yuv=.5) if 0 else p.ekle(KUT,(0,1.6,1),[3.05,2.4,4,.6],'6a101c',0,op=EKS,k=.15)
-    for i in range(21): t=(i-10)/10; x=t*3.35; y=4.1-1.2*abs(t)**3.2; p.el((x,y,1.62-1.0*t*t),(.32,.26,.34),'b84a58',k=.12)
-    for k in(1,-1):
-        for i in range(6): p.el((k*3.32,.3+i*.5,.95-.0*i),(.3,.36,.36),'b84a58',k=.12)
-        p.el((k*3.0,5.7,1.55),(.82,.86,.6),'f0ead0',k=.06); p.el((k*2.85,5.65,2.05),(.4,.44,.3),'101418',op=BOYA,k=.03); p.kap((k*2.0,6.75,1.6),(k*3.9,6.5,1.1),.24,.2,'1c4a68',k=.2)
-        p.el((k*4.6,3.4,.9),(.5,.5,.6),'e86a7a',op=BOYA,k=.1)
-    p.duz((0,0,-.05),(0,0,-1),op=KES,k=.02); return p
-K.yontu(o,'vinil',kapi_balina(),9000,(0,0,-19.95)); K.carp(-6,-20,-3.25,-18.4,0,6); K.carp(3.25,-20,6,-18.4,0,6)
-K.resim(o,'t_akv',(0,8.4,-19.9),(0,0,1),7,mat='tabelaA'); K.lamba((0,8.1,-18.6),'3ab0ff',9,'A',.6); [K.lamba((s*2.2,3.6,-17.4),'ff4048',2.2,'A',.2) for s in(-1,1)]
-K.yer['yuvalar']=[[3.9+i*.62,1.5,-18.3] for i in range(3)]; K.kut(o,'metal',(4.5,1.5,-18.38),(1.05,.42,.07),'3a4a52',yuv=.03)
-# dukkan onleri
-def dukkan(z0,z1,s,tab,renk,h=3.):
-    x=s*16; c=(z0+z1)/2; K.resim(o,tab,(x-s*.06,h+.68,c),(-s,0,0),4.4,mat='tabelaB'); K.kut(o,'ahsap',(x-s*.03,h+.68,c),(.02,.46,2.4),'15121a'); K.lamba((x-s*.9,h+.6,c),renk,5,'B',.3)
-    for z,a in((z0-.12,1),(z1+.12,-1)): K.kut(o,'ahsap',(x-s*.05,h/2,z),(.07,h/2,.12),renk,yuv=.02)
-dukkan(8,12,-1,'t_kikir','ffb040'); dukkan(-10,-6,-1,'t_vitrin','ff60b0'); dukkan(7,11,1,'t_parti','ff8040'); dukkan(-9.5,-6.5,1,'t_atolye','90ff80',2.8)
-for s,z0,z1 in((-1,13,17.4),(-1,-4.6,6.6),(1,-5,5.4),(1,-18,-11)): # kapali vitrinler
-    x=s*15.96; K.yuzey(o,'kepenk',(x,3.2,z1 if s<0 else z0),(0,0,(z0-z1) if s<0 else (z1-z0)),(0,-3.1,0),('a8a8a0','98a0a8')[s>0]); K.kut(o,'ahsap',(s*15.9,3.5,(z0+z1)/2),(.1,.3,(z1-z0)/2),('6a3a50','3a5a6a')[s>0],yuv=.02)
-K.resim(o,'y_mutlu',(-15.94,1.7,1),(1,0,0),2.6,-3); K.resim(o,'a_gidik',(15.94,1.75,2.6),(-1,0,0),1.5,2); K.resim(o,'a_balina',(15.94,1.75,-.2),(-1,0,0),1.5,-1); K.resim(o,'a_teb',(15.94,1.75,-3),(-1,0,0),1.5,1); K.resim(o,'ak1',(15.93,2.2,2.2),(-1,0,0),1.5); K.resim(o,'aile',(-7,1.5,20),(0,0,-1),1.9,2); K.resim(o,'a_gece',(5.6,1.9,20),(0,0,-1),1.6,-2); K.resim(o,'a_gece',(7.4,1.9,20),(0,0,-1),1.6,3); K.resim(o,'y_214',(-10.6,1.9,20),(0,0,-1),1.6,4); K.resim(o,'maske',(10.5,1.7,20),(0,0,-1),1.7,-3); K.resim(o,'el',(-1.9,1.3,20),(0,0,-1),.6,10); K.resim(o,'ye',(-15.94,1.5,-1.9),(1,0,0),1.7,2); K.resim(o,'t_cikis',(0,3.0,19.96),(0,0,-1),1.9,mat='tabelaA'); K.lamba((0,2.9,19.2),'40ff90',2.6,'A',.2)
-# meydan esyalari
-for x,z,d in((-7.5,5,90),(7.5,5,90),(-7.5,-5,90),(7.3,-2.2,90),(-3.2,12.6,0)): bank(o,x,z,d)
-for x,z in((-5.6,8),(5.6,8),(-5.6,-8),(11,-1),(-11,1.4),(3.4,18.6),(-14.6,19)): saksi(o,x,z,u(1.1,1.5))
-cop(o,-8.7,7.2);cop(o,9.3,2.2,True); otomat(o,14.9,18.9,180) ; [atari(o,15.4,12.6+i*1.05,-90,('c02a48','2a6ac0','d89020','6a2a90')[i],i) for i in range(4)]
-K.kut(o,'ahsap',(5.6,.55,13),(1.5,.55,.35),'2a7a80',yuv=.04,carp=True); K.kut(o,'ahsap',(5.6,1.13,13),(1.6,.03,.45),'e0d8c8'); K.kut(o,'metal',(5.6,1.9,12.5),(1.3,.75,.05),'2a2e34',yuv=.02); K.resim(o,'a_harita',(5.6,1.92,12.55),(0,0,1),1.4); monitor(o,(4.6,1.36,13.05),15,.42)
-# fotomatik (saklanma yeri)
-K.kut(o,'metal',(-9.6,1.05,14.6),(.05,1.05,.75),'c84a60',yuv=.02); K.kut(o,'metal',(-7.9,1.05,14.6),(.05,1.05,.75),'c84a60',yuv=.02); K.kut(o,'metal',(-8.75,1.05,15.3),(.85,1.05,.05),'c84a60',yuv=.02); K.kut(o,'metal',(-8.75,2.14,14.6),(.9,.05,.78),'e0d8c8',yuv=.02); K.resim(o,'t_foto',(-8.75,2.42,13.86),(0,0,-1),1.8,mat='tabelaA'); K.kut(o,'metal',(-8.75,2.42,13.9),(.92,.18,.03),'14141a'); K.carp(-9.7,13.9,-7.8,15.4,0,2.2); perde(o,(-9.5,13.95),(-8.75,13.95),.5,2.05,'2a4a90',4,dal=.04); K.lamba((-8.75,2.3,13.4),'ffe8c0',1.6,'A'); K.yer['foto']=[-8.75,0,14.5]; K.sil(o,'vinil',(-8.75,.3,14.8),.2,.3,'303036')
-for a,b in(((-12,8.5,-12),(12,8.5,-4)),((-12,8.5,12),(12,8.2,4)),((-12,8.0,2),(-5,9.5,-9)),((12,8.3,-9),(5,9.4,9))): flama(o,a,b,22,1.4)
-for x,z in((-8,12),(8,12),(-8,0),(8.4,0),(-8,-10),(3.5,-12)): K.boru(o,'metal',[(x,11,z),(x,7.45,z)],.015,'303030',5); K.torna(o,'metal',(x,7.2,z),[(.42,-.02),(.36,.12),(.12,.26),(0,.28)],'c89a40',18); K.torna(o,'isikB',(x,7.14,z),[(0,-.18),(.13,-.12),(.17,0),(.1,.1),(0,.12)],AK,14); K.lamba((x,6.85,z),AK,30,'B',.18)
-hoparlor(o,(-11.9,5.0,8),(1,-.4,0)); hoparlor(o,(11.9,5.0,-6),(-1,-.4,0)); K.kut(o,'vinil',(0,8.2,15.4),(2.3,1.35,.12),'1a1c22',yuv=.05); K.yuzey(o,'ekran_yuz',(2.15,9.42,15.27),(-4.3,0,0),(0,-2.44,0),uv=(0,0,1,1),lm=False); K.yuzey(o,'ekran_yuz',(-2.15,9.42,15.53),(4.3,0,0),(0,-2.44,0),uv=(0,0,1,1),lm=False); [K.boru(o,'metal',[(s*1.8,9.5,15.4),(s*1.8,11,15.4)],.03,'303030',6) for s in(-1,1)]; K.lamba((0,8,14.2),'ff4a60',7,'A',1.); K.lamba((0,8,16.6),'ff4a60',4,'A',1.)
-balonlar(o,-13.4,13.0,6,2.6); balonlar(o,2.8,13.2,5,2.5); sandalye(o,3.2,15.4,40,dev=True); [K.resim(o,a,p,(0,1,0),b,d) for a,p,b,d in(('ayak',(-4.6,0,10.4),1.5,30),('ayak',(-5.6,0,12.0),1.5,30),('sic2',(6,0,9.3),1.6,0),('gol',(-10.4,0,-8.6),1.6,60),('sic1',(10.6,0,8.6),1.4,0),('ayak',(-9.4,0,-12.6),1.4,190))]
-for i in range(60): K.yuzey(o,'vinil',(u(-11,11),.004,u(-18,19)),v3(math.cos(i),0,math.sin(i))*u(.05,.2),v3(-math.sin(i),0,math.cos(i))*u(.05,.28),('d8d4c8','c84a60','e0b040','4a9aa0')[i%4],lm=False)
-# ---------------- KIKIR KUTUSU
-K.esik('oyuncak',-16.4,-16,8,12,3,'x','ahsap'); o='oyuncak'; K.oda(o,-30,-16.4,4,16,4.2,'hali','siva','tavan',dict(d=[(8,12,0,3)]),('ahsap',1.0,'e8a030'),rd='c86a8a',rt='b0a8b8',yog=12)
-raf(o,-20.5,5,0,5,2.1,4,'d84a60',tek=True); raf(o,-26,4.35,0,4.6,2.1,4,'3a9aa0',tek=True); raf(o,-20.5,15.6,180,5,2.1,4,'3a9aa0',tek=True); raf(o,-26,15.6,180,4.6,2.1,4,'e0a030',tek=True); raf(o,-21.2,8.0,0,3.2,1.5,3,'8a4aa0'); raf(o,-21.2,12.2,0,3.2,1.5,3,'e0a030')
-K.torna(o,'ahsap',(-28.2,0,10),[(2.0,0),(2.0,.22),(1.9,.28),(0,.28)],'d84a60',30); K.kart.append(('daire',-28.6,10,1.55,0,.6)); K.torna(o,'ahsap',(-28.6,.28,10),[(1.3,0),(1.3,.2),(1.22,.26),(0,.26)],'f0c040',26)
-K.yer['koro']=[[-26.35+.12*abs(i-1.5)**2*-1,.62,8.2+i*1.2] for i in range(4)]
-for i in range(4): x,y,z=K.yer['koro'][i]; K.torna(o,'vinil',(x,0,z),[(.3,0),(.26,.08),(.17,.14),(.17,.5),(.27,.56),(.27,.62),(0,.62)],('d8283c','f0b820','2a9ab0','58a848')[i],18,carp=.28)
-K.yontu(o,'pelus',ayi(),5000,(-28.2,.0,5.6),rot(y=60),1.5,vurgu=.9); K.carp(-29.2,4.8,-27.3,6.6,0,2); K.kut(o,'ahsap',(-18,.5,14.9),(.9,.5,.35),'3a9aa0',yuv=.04,carp=True); K.kut(o,'metal',(-18.2,1.12,14.9),(.2,.12,.16),'e0e0d8',yuv=.02)
-for i,(ch,rr) in enumerate((('A','d8283c'),('V','f0b820'),('M','2a9ab0'))): K.kut(o,'ahsap',(-24.6+i*.62,.25,12.2+(i%2)*.1),(.25,.25,.25),rr,R=rot(y=8*i),yuv=.03,carp=True)
-for x,z in((-19,10),(-23,7),(-23,13),(-27.5,10)): K.boru(o,'metal',[(x,4.2,z),(x,3.45,z)],.012,'303030',5); K.torna(o,'isikB',(x,3.3,z),[(0,-.2),(.14,-.14),(.2,0),(.14,.14),(0,.18)],'ffc890',14); K.lamba((x,3.0,z),'ffc890',9,'B',.2)
-K.lamba((-28.4,3.4,10),'b050ff',5,'A',.3); [K.kut(o,'isikA',(-29.96,3.6,z),(.02,.03,1.6),'9040ff') for z in(6.5,10,13.5)]; flama(o,(-30,3.9,4.6),(-16.6,3.9,9),16,.5); flama(o,(-30,3.9,15.4),(-16.6,3.9,11),16,.5)
-K.resim(o,'kikir',(-30,2.1,7.2),(1,0,0),1.7,3); K.resim(o,'gunes',(-30,2.1,13.2),(1,0,0),1.7,-3); K.resim(o,'a_gidik',(-16.4,2.0,14),(-1,0,0),1.3); K.resim(o,'y_sus',(-16.4,2.1,5.9),(-1,0,0),1.8); K.resim(o,'sic1',(-24.3,0,9.4),(0,1,0),1.7); K.resim(o,'iz',(-23.2,0,10.2),(0,1,0),1.6,88); K.resim(o,'g_ok',(-16.4,2.5,12.9),(-1,0,0),1.1,mat='gizli'); hoparlor(o,(-29.9,3.6,4.3),(1,-.5,.6)); balonlar(o,-17.4,5,6,2.6)
-# ---------------- VITRIN MODA
-K.esik('vitrin',-16.4,-16,-10,-6,3,'x','ahsap'); o='vitrin'; K.oda(o,-32,-16.4,-16,0,4.2,'ahsap','siva','tavan',dict(d=[(-10,-6,0,3)]),('ahsap',.9,'3a2230'),rz='b8a6a0',rd='c08aa4',rt='b0a8b4',yog=11)
-def aski(x,z,don,n=11,w=1.5):
-    R=rot(y=don);c=v3(x,0,z);f=lambda *a:c+R@v3(*a); [K.boru(o,'metal',[f(s*w/2,0,0),f(s*w/2,1.5,0)],.018,'b8a878',8) for s in(-1,1)]; K.boru(o,'metal',[f(-w/2,1.5,0),f(w/2,1.5,0)],.018,'b8a878',8); [K.kut(o,'metal',f(s*w/2,.03,0),(.03,.02,.28),'b8a878',R=R) for s in(-1,1)]
-    for i in range(n): q=-w/2+.1+i*(w-.2)/(n-1);L_=u(.35,.5);R2=R@rot(y=u(-12,12)); K.kut(o,'kadife',f(q,1.42-L_,0),(.028,L_,.21),('6a1a30','20304a','8a7a60','3a1a40','c8c0b0','1a1a1e')[r.integers(6)],R=R2,yuv=.025); K.boru(o,'metal',[f(q,1.42,0),f(q,1.5,0)],.004,'909090',4)
-    a=(w/2,.25) if don%180==0 else (.25,w/2); K.carp(x-a[0],z-a[1],x+a[0],z+a[1],0,1.55)
-for x,z,d in((-19.6,-4.2,0),(-22.2,-2.2,90),(-23.8,-11.2,90),(-20.6,-13.4,0),(-26.6,-4.6,0),(-27.6,-12.4,90),(-25.4,-8.4,90)): aski(x,z,d)
-for x,z in((-18.2,-1.6),(-24,-14.4),(-29.2,-2.2),(-29.4,-14),(-22.5,-6.6)): K.torna(o,'ahsap',(x,0,z),[(.7,0),(.7,.2),(.65,.24),(0,.24)],'1c1418',26,carp=.62)
-K.torna(o,'ahsap',(-18.6,0,-12.2),[(.32,0),(.28,.05),(.12,.1),(.1,.85),(.3,.95),(.3,1.0),(0,1.0)],'d8b050',20,carp=.3); K.yer['maske']=[-18.6,1.08,-12.2]; K.isik.append([-18.6,4,-12.2,.06,*(L('ffe8c8')*26),0,0,-1,0,math.cos(math.radians(17))])
-for i in range(4): z=-15+i*1.5;perde(o,(-31.6,z),(-31.6,z+1.3),.15,2.5,'5a1030',5,dal=.05); K.kut(o,'ahsap',(-31.0,1.3,z+1.4),(.95,1.3,.04),'4a2a38')
-K.carp(-32,-15.8,-30.4,-9.2,0,2.6)
-K.kut(o,'ahsap',(-31.4,1.1,-5),(.55,1.1,1.2),'2a1a24',yuv=.03,carp=True); K.kut(o,'metal',(-30.83,1.45,-5),(.03,.62,.62),'c8a040',yuv=.02); K.yer['kasa']=[-30.8,1.45,-5]
-for z in(-13,-2.8): K.kut(o,'metal',(-16.5,1.7,z),(.04,1.1,.7),'c8a040',yuv=.02); K.yuzey(o,'ayna',(-16.55,2.7,z-.6),(0,0,1.2),(0,-2.0,0),'d0d8e0',lm=False)
-for x,z in((-19.5,-8),(-24,-4),(-24,-12.5),(-29,-8)): K.torna(o,'metal',(x,4.12,z),[(.12,-.12),(.14,0),(.1,.08)],'20181c',14); K.torna(o,'isikB',(x,4.02,z),[(0,0),(.1,.001)],'fff0e0',14); K.isik.append([x,3.95,z,.08,*(L('ffe8e0')*85),1,0,-1,0,math.cos(math.radians(52))])
-K.lamba((-28.5,2.9,-8),'ff3a90',11,'A',.3); K.lamba((-20,3.2,-14.5),'ff4a98',7,'A',.3); K.lamba((-24,3.4,-3.4),'ffd8c8',9,'B',.3); K.lamba((-24,3.4,-12),'ffd8c8',9,'B',.3); K.kut(o,'isikA',(-24,4.14,-15.9),(7,.02,.03),'ff2a80'); K.resim(o,'g_yuz',(-24.4,1.9,-16),(0,0,1),1.8,mat='gizli'); K.resim(o,'g_maske',(-16.4,2.0,-14.6),(-1,0,0),1.5,mat='gizli'); K.resim(o,'y_bak',(-26,2.1,0),(0,0,-1),2.6,2); K.resim(o,'el',(-31.9,1.2,-7.6),(1,0,0),.6); K.resim(o,'goz',(-20.2,2.2,0),(0,0,-1),1.7,-2); K.resim(o,'ak2',(-29.6,2.2,-16),(0,0,1),1.8); K.resim(o,'gol',(-22.4,0,-9),(0,1,0),1.6); K.resim(o,'ayak',(-20.4,0,-8.4),(0,1,0),1.4,85); K.resim(o,'g_ok',(-28.2,2.2,0),(0,0,-1),1.2,mat='gizli')
-# ---------------- DOGUM GUNU
-K.esik('parti',16,16.4,7,11,3,'x','ahsap'); o='parti'; K.oda(o,16.4,32,2,16,4.2,'karo','siva','tavan',dict(b=[(7,11,0,3)]),('ahsap',1.0,'c84a60'),rz='e0b0c0',rd='c8a860',rt='b8b0a0',yog=11)
-K.kut(o,'ahsap',(23.5,.74,9.2),(3.4,.03,.62),'e8e0d0'); perde(o,(20.1,8.56),(26.9,8.56),.12,.76,'e8d8e0',18,'kadife',.03); perde(o,(26.9,9.84),(20.1,9.84),.12,.76,'e8d8e0',18,'kadife',.03); K.carp(20.1,8.6,26.9,9.8,.7,1.0); K.kart.append(('masaalti',20.2,8.6,26.8,9.8))
-for i in range(6): sandalye(o,20.7+i*1.1,8.0,0,('d84a60','3a9aa0','f0c040')[i%3],i==4); sandalye(o,20.7+i*1.1,10.4,180,('3a9aa0','f0c040','d84a60')[i%3],i==1)
-for i in range(8): x=20.6+i*.85;z=9.2+(-1)**i*.4; K.torna(o,'vinil',(x,.77,z),[(0,.0),(.09,.0),(.12,.015),(.11,.018),(0,.01)],'f0ece0',14); K.torna(o,'vinil',(x+.17,.77,z),[(.03,0),(.036,.1),(.03,.1),(.026,.01),(0,.01)],('d84a60','3a9aa0','f0c040')[i%3],10); (i%2) and K.torna(o,'kadife',(x,.78,z),[(.07,0),(0,.2)],('d8283c','2a9ab0')[i//2%2],10)
-K.resim(o,'gol',(22,.772,9.2),(0,1,0),.8); K.resim(o,'sic1',(25.4,.772,9.1),(0,1,0),.8)
-c=v3(23.6,.77,9.2); K.torna(o,'vinil',c,[(.42,0),(.42,.02),(0,.02)],'d8d8d8',22); K.torna(o,'vinil',c,[(.36,.02),(.37,.04),(.36,.24),(.33,.27),(0,.27)],'e88aa0',24); K.torna(o,'vinil',c,[(.24,.27),(.25,.29),(.24,.45),(.21,.48),(0,.48)],'f4e8d0',22); [K.torna(o,'vinil',c+v3(math.cos(a)*.35,.27,math.sin(a)*.35),[(0,0),(.035,.0),(.03,.03),(0,.05)],'d8283c',8) for a in np.arange(0,6.28,.52)]; K.yer['pasta']=[23.6,1.25,9.2]; K.yer['mumlar']=[[23.6+math.cos(a)*.15,1.25,9.2+math.sin(a)*.15] for a in np.arange(5)*1.2566]
-# top havuzu
-K.duvar(o,'vinil',(27.8,7),(32,7),0,.7,(),'3a9aa0'); K.duvar(o,'vinil',(26,2),(26,7),0,.7,(),'3a9aa0') ; K.kut(o,'vinil',(29.95,.36,7.08),(2.2,.36,.1),'f0c040',yuv=.06); K.kut(o,'vinil',(25.92,.36,4.9),(.1,.36,2.2),'d84a60',yuv=.06); K.carp(27.75,7,32,7.2,0,.72); K.carp(25.8,2.8,26,7,0,.72); K.kart.append(('havuz',26,2,32,7))
-TOP=[(0,-1)]+[(math.sin(a),-math.cos(a)) for a in np.linspace(.6,2.54,4)]+[(0,1)]
-for i in range(430): s=.1; x,z=u(26.15,31.85),u(2.15,6.85); K.torna(o,'vinil',(x,.40+u(-.05,.09),z),[(a*s,b*s) for a,b in TOP],('d8283c','f0b820','2a9ab0','58a848','e85a90')[i%5],7)
-K.zemin(o,'vinil',26,32,2,7,.38,'604858',lm=False)
-for x,z,b,rr in((30.6,14.4,1.1,'d8283c'),(29.4,14.9,.8,'2a9ab0'),(31.2,13.1,.7,'f0b820'),(30.5,14.4,.55,'8a3aa0')):
-    y=1.1 if b==.55 else 0; K.kut(o,'vinil',(x,y+b/2,z),(b/2,b/2,b/2),rr,R=rot(y=b*40),yuv=.02,carp=y==0); [K.kut(o,'kadife',(x,y+b/2,z),(b/2+.006,b/2+.006,.05),'f0e0c0',R=rot(y=b*40+a)) for a in(0,90)]
-K.kut(o,'metal',(17.6,.55,14.6),(.55,.55,.45),'c89020',yuv=.04,carp=True); K.kut(o,'metal',(17.6,1.35,14.7),(.35,.25,.2),'50585e',yuv=.02); [K.sil(o,'metal',(17.35+i*.25,1.7,14.7),.025,.1,'c87a40',10) for i in range(3)]; K.yer['jenerator']=[17.6,1.72,14.7]; K.lamba((17.8,2.1,13.9),'40c0ff',2.2,'A'); K.resim(o,'pasta',(18.9,2.0,16),(0,0,-1),1.6,2)
-for x,z in((19.5,6),(19.5,12),(25,5),(25,13),(30,10)): K.boru(o,'metal',[(x,4.2,z),(x,3.5,z)],.012,'303030',5); K.torna(o,'isikB',(x,3.32,z),[(0,-.2),(.15,-.14),(.2,0),(.14,.14),(0,.18)],'ffd8a0',14); K.lamba((x,3.0,z),'ffd0a0',9,'B',.2)
-K.lamba((29,2.8,4.4),'ff4a90',4,'A',.3); K.kut(o,'isikA',(31.96,3.3,8),(.02,.03,5),'ff3a80'); flama(o,(16.6,3.9,3),(31.8,3.9,8),16,.6); flama(o,(16.6,3.9,15),(31.8,3.9,9),16,.6); balonlar(o,18.2,3.2,8,2.7); balonlar(o,27.6,9.2,6,2.4,.77); balonlar(o,31,11.6,6,2.6)
-K.resim(o,'saklan',(16.4,1.9,4.6),(1,0,0),1.8,-2); K.resim(o,'gidik',(24,2.0,2),(0,0,1),2.0,2); K.resim(o,'y_mutlu',(23,2.3,16),(0,0,-1),3.2,-2); K.resim(o,'aile',(32,2.2,12),(-1,0,0),1.8,3); K.resim(o,'gunes',(20,2.1,2),(0,0,1),1.6,-4); K.resim(o,'iz',(18.4,0,9.2),(0,1,0),1.5,92); K.resim(o,'ak2',(27.6,2.2,16),(0,0,-1),1.8)
-# ---------------- ATOLYE
-K.esik('atolye',16,16.4,-9.5,-6.5,2.8,'x','ahsap'); o='atolye'; K.oda(o,16.4,26,-14,-2,3.6,'ahsap','siva','tavan',dict(b=[(-9.5,-6.5,0,2.8)]),('ahsap',.8,'5a8a50'),rd='c8c0a0',yog=13)
-for x,z in((20,-11),(23,-11.4),(20.2,-4.6),(23.4,-5)):
-    K.torna(o,'ahsap',(x,0,z),[(.05,0),(.05,.52),(.62,.54),(.62,.58),(0,.58)],'c89858',18,carp=.55); [K.yuzey(o,'vinil',(x+u(-.35,.15),.585+i*.001,z+u(-.35,.1)),v3(math.cos(a),0,math.sin(a))*.21,v3(-math.sin(a),0,math.cos(a))*.28,'f0ece0',lm=False) for i,a in enumerate(r.uniform(-1,1,4))]; [K.boru(o,'vinil',[(x+a,.6,z+b),(x+a+.06,.6,z+b+.05)],.008,('d8283c','f0b820','2a9ab0','58a848')[i%4],6) for i,(a,b) in enumerate(r.uniform(-.4,.4,(9,2)))]
-    for a in range(3): t=a*2.1+x; K.sil(o,'vinil',(x+math.cos(t)*.95,.16,z+math.sin(t)*.95),.16,.16,('d84a60','3a9aa0','f0c040')[a],12)
-for x,z,d,ad in((18,-12.9,20,'kardes'),(25,-8.4,-80,'maske'),(24.6,-13,-35,'balina')): R=rot(y=d);c=v3(x,0,z); [K.boru(o,'ahsap',[c+R@v3(a,0,b),c+R@v3(a*.2,1.7,0)],.02,'8a6238',6) for a,b in((-.4,.25),(.4,.25),(0,-.5))]; K.kut(o,'vinil',c+R@v3(0,1.2,.1),(.36,.42,.012),'f0ece0',R=R@rot(x=-8)); K.resim(o,ad,c+R@v3(0,1.2,.115),R@v3(0,.14,1),.64); K.carp(x-.35,z-.35,x+.35,z+.35,0,1.6)
-K.kut(o,'kadife',(25.3,.32,-3.6),(.5,.18,1.1),'5a3a6a',yuv=.09,carp=True); K.kut(o,'kadife',(25.75,.7,-3.6),(.14,.32,1.1),'5a3a6a',yuv=.09)
-raf(o,21.4,-13.7,0,3.4,1.5,3,'c89858',True,True); K.boru(o,'metal',[(25.5,.0,-5.4),(25.5,1.5,-5.4)],.02,'303030',8); K.torna(o,'isikA',(25.5,1.5,-5.4),[(.2,0),(.13,.25),(0,.25)],'ffcf80',16); K.lamba((25.3,1.75,-5.4),'ffc070',8,'A',.18); floresan(o,20,3.58,-8,1.6,'x',8,'B'); floresan(o,23.5,3.58,-8,1.6,'x',8,'B')
-ds=list(('kardes','aile','goz','gunes','balina','gidik','saklan','ye','maske','yildiz','balon','sayi','kikir','balik'))
-for i in range(6): K.resim(o,ds[i],(17.4+i*1.55,2.0+(.25 if i%2 else -.1),-2),(0,0,-1),1.15,u(-7,7))
-for i in range(5): K.resim(o,ds[(i+6)%14],(26,2.1+(.2 if i%2 else -.15),-13+i*1.4),(-1,0,0),1.15,u(-7,7))
-for i in range(4): K.resim(o,ds[(i+11)%14],(16.4,2.05,-13.4+i*.95),(1,0,0),.9,u(-7,7))
-K.resim(o,'g_deniz',(20.8,2.4,-14),(0,0,1),1.5,mat='gizli'); K.resim(o,'a_kayip',(18.8,2.2,-14),(0,0,1),.8,3); K.yer['radyo']=[23.4,.62,-5]; hoparlor(o,(16.5,3.2,-3),(1,-.4,-.4))
-# ---------------- AKVARYUM GIRISI
-K.esik('akvaryum',-3,3,-20.6,-20,4,'z'); o='akvaryum'; K.oda(o,-5,5,-30,-20.6,4.2,'karo','beton','beton',dict(g=[(-3,3,0,4)],k=[(-2,2,0,2.7)],b=[(-29.2,-26.2,.9,3),(-25.2,-22.2,.9,3)],d=[(-29.2,-26.2,.9,3),(-25.2,-22.2,.9,3)]),('fayans',.9,'3a7a90'),rz='6a90a8',rd='4a6a7a',rt='303a44',yog=14)
+"""Merrowmere Galleria & Aquarium haritasi.  ORNEK=128 SEKME=4 python harita.py doku_klasoru gecici_klasor
+Eksen: x dogu, z guney, metre. Esyalar esya.py'de; kaydet.py isigi pisirip yazar."""
+from esya import *
+import esya
+T=sys.argv[2]; Y=K.yer
+def yer(ad,*p): Y[ad]=[round(float(v),3) for v in p]
+def liste(ad,*p): Y.setdefault(ad,[]).extend([[round(float(v),3) if not isinstance(v,str) else v for v in q] for q in p])
+Z=(0,1,0);KU=(0,0,-1);GU=(0,0,1);DO=(1,0,0);BA=(-1,0,0)   # yuzey normalleri: guneye bakan duvar cizimi GU, ...
+def izler(o,x0,z0,x1,z1,don,b=1.7,al=1.5):   # surukleme izi
+    n=max(1,int(math.hypot(x1-x0,z1-z0)/al)); [rs(o,'iz',(x0+(x1-x0)*(i+.5)/n,0,z0+(z1-z0)*(i+.5)/n),Z,b,don+(-1)**i*3) for i in range(n)]
+def copler(o,n,x0,x1,z0,z1): [K.yuzey(o,'vinil',(u(x0,x1),.004+i*.00008,u(z0,z1)),v3(math.cos(i),0,math.sin(i))*u(.05,.2),v3(-math.sin(i),0,math.cos(i))*u(.05,.28),('d8d4c8','c84a60','e0b040','4a9aa0','8a5ac0')[i%5],lm=False,bol=9) for i in range(n)]
+def konfeti(o,n,x,z,R_): [K.yuzey(o,'vinil',(x+math.cos(i*2.4)*R_*math.sqrt(i/n),.005,z+math.sin(i*2.4)*R_*math.sqrt(i/n)),v3(math.cos(i),0,math.sin(i))*.05,v3(-math.sin(i),0,math.cos(i))*.05,RN[i%8],lm=False,bol=9) for i in range(n)]
+def anahtar(o,p,n,renk='c8a020'): R=yone(np.array(n,float)); K.kut(o,'metal',np.array(p,float)+np.array(n,float)*.03,(.12,.04,.18) if abs(n[1])<.5 else (.1,.04,.1),renk,R=R,yuv=.02)
+# ================ GUVENLIK ODASI
+o='guven'; K.oda(o,-6,6,42.4,51,3.4,'beton','siva','tavan',dict(k=[(-.7,.7,0,2.2)]),('panel',1.15,'5aa0a0'),rd='c8c4b0',yog=15)
+masa(o,-5.3,46,.8,3.2,.78,'5a5048'); [monitor(o,(-5.62,y,z),90,.5,uv=((0,0,.5,.5),(.5,.5,1,1),(.5,0,1,.5))[i%3]) for i,(z,y) in enumerate(((44.8,1.04),(45.5,1.04),(46.2,1.04),(46.9,1.04),(45.15,1.55),(45.85,1.55),(46.55,1.55)))]
+K.lamba((-4.8,1.4,45.8),'60d8ff',3.2,'A',.2); K.kut(o,'vinil',(-5.15,.80,45.7),(.09,.012,.24),'303236'); K.sil(o,'vinil',(-5.0,.83,47.0),.04,.05,'e0e0d8',12); sandalye(o,-4.1,46.0,-70,'3a3e44')
+yer('defter',-5.05,.82,44.75); K.kut(o,'kadife',(-5.05,.80,44.75),(.13,.015,.18),'e8dcc0',yuv=.004); K.kut(o,'deri',(-5.05,.786,44.75),(.145,.006,.195),'5a1a20',yuv=.003)
+dolap(o,5.7,48.6,-90,5); masa(o,5.35,44.2,.8,1.9,.78,'6a5a48'); K.kut(o,'metal',(5.4,.98,44.7),(.22,.17,.28),'d8d4c8',yuv=.05); K.kut(o,'isik0',(5.17,.99,44.62),(.004,.11,.16),'101010')   # mikrodalga
+K.torna(o,'vinil',(5.3,.8,43.7),[(.07,0),(.075,.2),(.05,.24),(.05,.26),(0,.27)],'c03040',12); [K.torna(o,'vinil',(5.2+i*.1,.78,43.95+i*.05),[(.03,0),(.036,.09),(.03,.09),(.026,.01),(0,.01)],RN[i],10) for i in range(2)]
+# yer yatagi: Ines hep burada uyandi
+K.kut(o,'kadife',(2.4,.07,49.8),(1.0,.07,.42),'8a8a70',yuv=.05); K.kut(o,'kadife',(3.15,.19,49.8),(.2,.06,.3),'c8c0a8',yuv=.05); K.kut(o,'kadife',(1.9,.16,49.85),(.62,.03,.40),'5a3a7a',yuv=.03); rs(o,'sayi',(2.6,1.35,50.97),KU,1.7,-2); rs(o,'sayi',(.6,1.6,50.97),KU,1.2,5); rs(o,'sayi',(4.2,1.7,50.97),KU,1.1,-7); yer('cetele',2.6,1.35,50.9)
+[kasa_kutu(o,*q,don=d,y=y,carp=y==0) for q,d,y in(((-5.3,50.2,.65),12,0),((-4.5,50.4,.5),-8,0),((-5.25,50.25,.42),30,.65),((-3.8,50.5,.4),40,0))]; cop(o,3.6,43.0); valiz(o,-2.4,50.3,20); arabacik(o,-1.3,49.9,150)
+floresan(o,-2.2,3.4,46.6,1.6,'x',11,'B'); floresan(o,2.8,3.4,46.6,1.6,'x',4.5,'B'); acil(o,(0,2.6,42.43),GU,'ff2818',2.8); saat(o,2.6,2.55,42.42,0,.26)
+rs(o,'kod',(-3.2,1.75,42.4),GU,1.05,3); rs(o,'balina',(6,2.0,45.9),BA,1.2,-4); rs(o,'gunes',(-6,2.35,48.6),DO,1.05,-3); rs(o,'a_kayip',(6,1.75,43.2),BA,.72,2); rs(o,'a_kural',(-4.7,1.85,42.4),GU,1.0,-1); rs(o,'a_harita',(4.4,1.75,42.4),GU,1.15,1); rs(o,'inky' if 0 else 'aile',(-6,1.6,49.7),DO,.95,5)
+rs(o,'el',(1.1,.9,50.97),KU,.5,-8); izler(o,.4,49.4,0,42.8,4,1.4); rs(o,'gol',(1.4,0,49.6),Z,1.1,30)
+borular(o,[(-6,3.15,42.65),(6,3.15,42.65)],.06,'7a5a4a'); borular(o,[(5.75,3.15,42.7),(5.75,3.15,50.9)],.05,'5a6a6a'); K.kut(o,'metal',(1.2,1.35,42.43),(.11,.16,.03),'3a3e44'); yer('tus',1.2,1.35,42.47); copler(o,34,-4,4,43.2,50); silgi(o,3.6,47.6,4,.8); kablolar(o,(-5.9,3.2,45),(-2.4,3.38,46.6),4,.3)
+yer('basla',1.6,0,48.9); liste('kaset',['k1',-4.95,.83,46.55,0])
+# ================ SERVIS KORIDORU
+K.esik('servis',-.7,.7,42,42.4,2.2,'z'); o='servis'; K.oda(o,-2,2,32.4,42,3,'beton','siva','beton',dict(g=[(-.7,.7,0,2.2)],k=[(-1.6,1.6,0,2.6)],b=[(35.6,37.2,0,2.2)]),('panel',1.15,'c8a040'),rd='b8b8a8',yog=15)
+for x,q,rr in((-1.7,.07,'8a4a3a'),(-1.45,.05,'5a6a6a'),(1.65,.1,'9a9a90')): borular(o,[(x,2.78,41.9),(x,2.78,32.5)],q,rr)
+K.kut(o,'metal',(.35,2.75,37),(.32,.2,4.5),'9aa0a0',yuv=.01); floresan(o,-.6,2.98,34.8,1.2,'z',5,'B'); floresan(o,-.6,2.98,39.8,1.2,'z',2.6,'A','b8ffd8'); acil(o,(2,2.3,33),BA,'ff2010',1.8)
+izler(o,0,41.6,-.1,32.8,3,1.5); rs(o,'y_gul',(2,1.75,37.6),BA,2.3,-2); rs(o,'gunes',(-2,1.6,40.4),DO,.95,3); rs(o,'t_personel',(-2,2.42,36.4),DO,1.5,mat='tabelaA'); rs(o,'harrow',(-2,1.5,34.1),DO,1.15,-2); rs(o,'el',(2,1.1,34.2),BA,.6,20); rs(o,'saklan',(2,1.55,40.2),BA,.95,4); kasa_kutu(o,1.55,41.4,.6,don=5); cop(o,1.6,35.6); dosya(o,1.7,33.2+.6,-90,1) ; silgi(o,-1.4,39,3,.5)
+# ================ PANO ODASI
+K.esik('pano',-2.4,-2,35.6,37.2,2.2,'x'); o='pano'; K.oda(o,-14,-2.4,33,42,3.6,'metal','siva','beton',dict(d=[(35.6,37.2,0,2.2)]),('panel',1.4,'8a9298'),rz='7a8080',rd='a8a898',yog=13)
+K.kut(o,'metal',(-13.8,1.35,36.6),(.2,1.15,2.3),'5a7078',yuv=.02,carp=True)
+for i in range(4): K.kut(o,'metal',(-13.58,1.5,34.95+i*1.1),(.02,.85,.5),'6a828a',yuv=.008); K.kut(o,'isik0',(-13.555,2.1,34.95+i*1.1),(.004,.12,.3),'060606'); K.sil(o,'isikA',(-13.55,1.9,34.7+i*1.1),.02,.012,('ff3018','ff3018','ffb020','ff3018')[i],8,R=rot(z=90))
+yer('sigorta_yuva',-13.54,1.25,34.95); yer('kablo',-13.5,1.35,36.6); yer('salter',-13.54,1.35,38.25); K.lamba((-13,1.9,36.4),'ff5030',1.8,'A')
+for x in(-11.2,-9.4): K.kut(o,'metal',(x,1.1,41.2),(.65,1.1,.55),'4a5a50',yuv=.03,carp=True); [K.kut(o,'metal',(x-.5+i*.11,1.1,40.64),(.02,.8,.02),'3a4a42') for i in range(10)]; [K.torna(o,'fayans',(x+s*.3,2.2,41.2),[(0,0),(.08,0),(.05,.05),(.09,.1),(.05,.15),(.08,.2),(.04,.26),(0,.27)],'8a4a30',10) for s in(-1,1)]; borular(o,[(x+.3,2.45,41.2),(x+.3,3.5,41.2)],.03,'303030')
+masa(o,-4.6,41.3,2.2,.8,.86,'5a4632'); yer('kol',-4.8,.98,41.2); K.kut(o,'metal',(-3.8,1.02,41.45),(.2,.12,.12),'b03a2a'); K.kut(o,'ahsap',(-4.8,.93,41.2),(.36,.05,.2),'8a6a42',yuv=.01); floresan(o,-9,3.58,37.6,1.6,'x',12,'B'); floresan(o,-4.6,3.58,39.6,1.2,'x',4,'A','c8ffe8')
+for i in range(17): K.kut(o,'metal',(-10+i*.25,1.8,34.4),(.012,1.8,.012),'8a9090',yuv=.003)
+for y in(.05,1.2,2.4,3.5): K.kut(o,'metal',(-8,y,34.4),(2.05,.03,.03),'8a9090')
+for x in(-10.05,-5.95): [K.kut(o,'metal',(x,1.8,33.1+i*.25),(.012,1.8,.012),'8a9090',yuv=.003) for i in range(6)]; K.carp(x-.08,33,x+.08,34.4,0,3.6)
+K.carp(-10.1,34.3,-5.9,34.5,0,3.6); raf(o,-8,33.35,0,3.6,2,3,'6a7478',False,True); yer('sigorta',-7.9,1.5,33.45); K.lamba((-7.9,2.8,33.7),'ffb040',1.8,'A'); K.torna(o,'isikA',(-7.9,2.95,33.7),[(0,-.08),(.06,-.05),(.07,0),(0,.05)],'ffb040',10)
+rs(o,'mirth',(-2.4,1.8,34.2),BA,1.1,3); rs(o,'goz',(-4,2.1,33),GU,1.4,-3); rs(o,'solace',(-7.4,1.9,42),KU,1.2,2); rs(o,'sic1',(-6.8,0,38.4),Z,1.6); rs(o,'c_' if 0 else 'g_ines',(-2.4,1.7,40.2),BA,1.2,mat='gizli'); kablolar(o,(-13.6,3.5,37),(-9,3.5,41),6,.6); kablolar(o,(-13.6,3.4,35),(-6,3.5,35.2),5,.7); hoparlor(o,(-2.45,3.1,41),(-1,-.3,-.3)); kasa_kutu(o,-3.1,38.4,.55,don=14); kasa_kutu(o,-13.3,41.3,.7,don=5); kasa_kutu(o,-13.35,41.35,.45,don=25,y=.7,carp=False); varil=lambda x,z,c:(K.sil(o,'metal',(x,.44,z),.29,.44,c,16,carp=.3),[K.torna(o,'metal',(x,y,z),[(.29,-.02),(.31,0),(.29,.02)],c,16) for y in(.3,.6)]); varil(-12.2,33.7,'9a4a2a'); varil(-11.4,33.6,'3a6a70'); copler(o,18,-12,-3,35,40)
+# ================ MERROW COURT (AVLU)
+o='avlu'; K.oda(o,-28,28,-32,32,14,'karo','siva',None,dict(g=[(-1.6,1.6,0,2.6)],b=[(15,21,0,3.6),(-.8,2.2,0,2.8),(-19,-14,0,3.6)],d=[(14,20,0,3.6),(-1,3,0,3.2),(-19,-14,0,3.8)],k=[(-3.9,3.9,0,4.6)]),('fayans',1.3,'78b8b8'),rd='c0b4a4',yog=7.5)
+K.esik(o,-1.6,1.6,32,32.4,2.6,'z')
+for x0,x1,z0,z1 in((-28,-9,-32,32),(9,28,-32,32),(-9,9,-32,-14),(-9,9,14,32)): K.tavan(o,'beton',x0,x1,z0,z1,14,'8a8a88')
+for a,b in(((-9,-14),(9,-14)),((9,-14),(9,14)),((9,14),(-9,14)),((-9,14),(-9,-14))): K.duvar(o,'beton',a,b,14,15.4,(),'8a8a88')
+for i in range(8): K.kut(o,'metal',(0,15.3,-14+i*4),(9,.1,.07),'3a4450')
+for i in range(7): K.kut(o,'metal',(-9+i*3,15.3,0),(.06,.09,14),'3a4450')
+for z in(-22,-14.5,14.5,22): K.kut(o,'metal',(0,13.7,z),(28,.28,.14),'4a4e54')
+# asma kat
+def asma(x0,x1,z0,z1): K.kut(o,'beton',((x0+x1)/2,4.8,(z0+z1)/2),((x1-x0)/2,.2,(z1-z0)/2),'a8a49a',yuv=.03)
+def korkuluk(a,b):
+    a,b=np.array(a,float),np.array(b,float);W=np.linalg.norm(b-a);c=(a+b)/2;t=(b-a)/W;h=lambda q,w:(W/2,q,w) if abs(t[0])>.5 else (w,q,W/2); K.kut(o,'metal',(c[0],6.02,c[1]),h(.03,.04),'c8b070'); K.kut(o,'metal',(c[0],5.25,c[1]),h(.015,.015),'c8b070'); n=int(W/2.0); [K.kut(o,'metal',(*(a+(b-a)*i/n)[[0]],5.5,(a+(b-a)*i/n)[1]),(.02,.5,.02),'c8b070') for i in range(n+1)]; K.kut(o,'kadife',(c[0],4.72,c[1]),h(.16,.02),'9a2438')
+for s in(-1,1): asma(*sorted((s*28,s*23)),-32,32); korkuluk((s*23,-27),(s*23,27)); asma(*sorted((s*23,s*9)),-32,-27); korkuluk(*sorted(((s*23,-27),(s*9,-27)))); asma(*sorted((s*23,s*4)),27,32); korkuluk(*sorted(((s*23,27),(s*4,27))))
+korkuluk((-4,27),(4,27)); asma(-4,4,27,32); korkuluk((-9,-32),(-9,-27)); korkuluk((9,-32),(9,-27))
 for s in(-1,1):
-    for i,(z0,z1) in enumerate(((-29.2,-26.2),(-25.2,-22.2))):
-        x0,x1=(5,6.6) if s>0 else (-6.6,-5); ck=('28b0d8','30d0a0','6a60ff','d84a90')[i*2+(s>0)]
-        K.zemin(o,'kum',x0,x1,z0,z1,.9); K.tavan(o,'isikA',x0,x1,z0,z1,3,L(ck)*.45,lm=False); K.duvar(o,'kaya',((x1,z0) if s>0 else (x0,z1)),((x1,z1) if s>0 else (x0,z0)),.9,3); K.duvar(o,'kaya',(x0,z0),(x1,z0),.9,3); K.duvar(o,'kaya',(x1,z1),(x0,z1),.9,3)
-        K.lamba((s*5.8,2.8,(z0+z1)/2),ck,7,'A',.2); K.lamba((s*4.3,1.8,(z0+z1)/2),ck,2.4,'A',.4); [mer(o,s*u(5.4,6.2),.88,u(z0+.4,z1-.4),u(.4,.75)) for _ in range(4)]; kaya(o,s*6.1,.8,(z0+z1)/2+u(-1,1),.4)
-        cerceve(o,'metal',(s*5,z0),(s*5,z1),.9,3,.06,'2a3a44',1); cam(o,(s*5,3,z0 if s>0 else z1),(0,0,(z1-z0)*(1 if s>0 else -1)),(0,-2.1,0),False)
-K.resim(o,'t_akv',(0,3.4,-29.97),(0,0,1),3.4,mat='tabelaA'); K.resim(o,'y_duyar',(4.99,1.9,-21.4),(-1,0,0),1.3); K.resim(o,'ye',(-4.99,2.0,-25.7),(1,0,0),.9); K.resim(o,'iz',(0,0,-22),(0,1,0),1.7); K.resim(o,'iz',(.1,0,-23.7),(0,1,0),1.7,4); K.resim(o,'iz',(0,0,-25.4),(0,1,0),1.7,-3); K.resim(o,'iz',(0,0,-27.2),(0,1,0),1.7); floresan(o,0,4.18,-25,2,'z',6,'B','90d0ff'); bank(o,-3.6,-24,90); cop(o,4.3,-29.4)
-# ---------------- TUNEL ve BUYUK TANK
-o='tunel'; K.odalar[o]=dict(k=(-2,2,-58.6,-30,2.7),yog=12); K.zemin(o,'metal',-2,2,-58,-30,0,'70787c')
-for s in(-1,1): K.duvar(o,'metal',(s*2,-58 if s>0 else -30),(s*2,-30 if s>0 else -58),0,.55,(),'4a5a62'); K.kut(o,'metal',(s*1.97,.58,-44),(.07,.05,14),'8a9296'); K.boru(o,'metal',[(s*1.8,.95,-57.6),(s*1.8,.95,-30.4)],.03,'c8a040',8); K.engel.append([s*2-(.5 if s<0 else 0),-58,s*2+(.5 if s>0 else 0),-30,0,3]); K.kut(o,'isikB',(s*1.9,.08,-44),(.02,.02,14),'50c8ff')
-for i in range(14): K.boru(o,'metal',[(s*1.8,.55,-31+-i*2) for s in(0,)]+[(0,.56,-31-i*2)],.001,'000000',3) if 0 else None
-yay=lambda R_,n,z,cy=.55:[(math.cos(a)*R_,cy+math.sin(a)*R_*1.02,z) for a in np.linspace(0,math.pi,n)]
-for i in range(11): z=-30.15-i*2.77; K.boru(o,'metal',yay(2.03,17,z),.075,'5a6a72',8)
-A=np.linspace(0,math.pi,17)
-for ic in(1,0):
-    V=[];N=[];U=[];I=[]
-    for j,z in enumerate(np.linspace(-30,-58,15)):
-        for a in A: V.append((math.cos(a)*2.0,.55+math.sin(a)*2.04,z));N.append((-math.cos(a),-math.sin(a),0) if ic else (math.cos(a),math.sin(a),0));U.append((a*2,z))
-    for j in range(14):
-        for i in range(16): k=j*17+i;q=[(k,k+1,k+18),(k,k+18,k+17)]; I+=[(b[0],b[2],b[1]) for b in q] if ic else q
-    if ic: K.ag(o,'cam_tunel',V,N,U,I)
-K.lamba((0,2.3,-36),'60d0ff',3,'B',.2);K.lamba((0,2.3,-44),'60d0ff',3,'B',.2);K.lamba((0,2.3,-52),'60d0ff',3,'B',.2)
-K.duvar(o,'beton',(-22,-58),(22,-58),-5,13,[(20,24,-5,2.75)],'3a4a50',lm=True) if 0 else None
-K.resim(o,'el',(1.2,0,-40),(0,1,0),.6,40); K.resim(o,'iz',(0,0,-31.5),(0,1,0),1.6); K.resim(o,'iz',(0,0,-33.3),(0,1,0),1.6,3)
-o='tank'; K.odalar[o]=dict(k=(-24,24,-58,-30,14),yog=3); K.zemin(o,'kum',-24,24,-58,-30,-5,'9ab0a0'); K.duvar(o,'kaya',(-24,-58),(24,-58),-5,14,[(21.4,26.6,0 -5,3.2)],'6a8a90'); K.duvar(o,'kaya',(24,-58),(24,-30),-5,14,(),'6a8a90'); K.duvar(o,'kaya',(24,-30),(-24,-30),-5,14,[(21.4,26.6,-5,3.2)],'6a8a90'); K.duvar(o,'kaya',(-24,-30),(-24,-58),-5,14,(),'6a8a90')
-K.yuzey(o,'su_yuz',(-24,12.4,-30),(48,0,0),(0,0,-28),lm=False,bol=99); K.kut(o,'beton',(0,-.35,-44),(2.3,.33,14),'5a6468'); [K.kut(o,'beton',(0,-2.9,z),(1.2,2.3,.5),'5a6468') for z in(-34,-44,-54)]
-for i in range(46):
-    x=u(3.6,22)*(-1 if i%2 else 1);z=u(-57,-31); (kaya if i%3==0 else mer)(o,x,-5.05,z,u(1.2,3.2) if i%3==0 else u(1.,2.4))
-for x,z,b in((-9,-38,4.),(10,-50,4.6),(-14,-52,5),(13,-35,4)): kaya(o,x,-5.4,z,b); mer(o,x+1,-5+b*.7,z,2.); mer(o,x-1.6,-5+b*.5,z+1,1.6)
-for x,z in((-10,-42),(10,-40),(-9,-54),(12,-55),(0,-37),(0,-50),(17,-46),(-18,-46)): K.lamba((x,11.5,z),'1a90b8',150,'A',1.2)
-for x,z in((-6,-46),(7,-33),(5,-56)): K.lamba((x,-3.6,z),'20c0a0',9,'A',.4)
-# ---------------- IZLEME SALONU
-K.esik('izleme',-2,2,-58.6,-58,2.7,'z','metal','metal'); o='izleme'; K.oda(o,-14,14,-80,-58.6,9,'karo','beton','beton',dict(g=[(-2,2,0,2.7)],k=[(-10,10,.8,7.8)],d=[(-71.5,-68.5,0,3)]),('fayans',1.2,'3a7088'),rz='7aa4b4',rd='7a94a4',rt='4a565e',yog=9); K.carp(-14,-80.5,14,-79.9,0,9)
-cerceve(o,'metal',(-10,-79.95),(10,-79.95),.8,7.8,.16,'4a5a62',4,.22); 
-for i in range(5): x0=-10+i*4; cam(o,(x0,7.8,-80.05),(4,0,0),(0,-7,0),False)
-K.kut(o,'metal',(0,.4,-79.6),(10.2,.4,.4),'3a4a52',yuv=.05)
-for i,z in enumerate((-66,-68.4,-70.8)): 
-    for x in(-5,5): K.kut(o,'ahsap',(x,.24,z),(2.6,.24,.35),'6a4a34',yuv=.03,carp=True)
-K.yer['vanalar']=[[-13.7,1.35,-64],[13.7,1.35,-63],[-13.7,1.35,-76.4]]; 
-for (x,y,z),rr in zip(K.yer['vanalar'],('d8283c','f0b820','2a6ac0')):
-    s=-1 if x<0 else 1; K.sil(o,'metal',(s*13.75,1.35,z),.16,.2,rr,14,R=rot(z=90)); borular(o,[(s*13.8,0,z),(s*13.8,9,z)],.17,rr); K.kut(o,'metal',(s*13.86,2.35,z),(.08,.3,.42),'30383c',yuv=.02); acil(o,(s*13.78,2.95,z),(-s,0,0),rr,2.4)
-def iskelet():
-    p=Parca('i',0,0,.07); a=np.linspace(0,1,15); P=[(0,6.6+.8*math.sin(t*2.6),-62-t*11) for t in a]; p.zin(P,list(np.interp(a,[0,.1,.8,1],[.12,.2,.16,.05])),'d8ccb0',k=.05,mat=DIS)
-    for i in range(1,11):
-        q=np.array(P[i]);w=1.7*math.sin(.35+i*.24)
-        for s in(1,-1): p.zin([q,q+(s*w*.75,-.35,.1),q+(s*w,-1.25,.2),q+(s*w*.55,-2.1,.35)],[.09,.085,.07,.035],'d8ccb0',k=.04,mat=DIS)
-    c=np.array(P[0]); p.el(c+(0,.05,1.0),(.75,.5,1.1),'d8ccb0',k=.2).kap(c+(0,-.05,1.6),c+(0,-.35,3.6),.42,.12,'d8ccb0',k=.3); [p.zin([c+(s*.55,-.4,.7),c+(s*.7,-.8,2.0),c+(s*.12,-.75,3.6)],[.12,.11,.06],'d8ccb0',k=.05) for s in(1,-1)]; [p.el(c+(s*.5,.1,1.5),.2,'201810',op=EKS,k=.05) for s in(1,-1)]; return p
-K.yontu(o,'kaya',iskelet(),9000,(0,0,0)); [K.boru(o,'metal',[(s*.3,9,z),(0,7,z)],.012,'202020',4) for s in(-1,1) for z in(-60.5,-64,-68,-71)]
-for z in(-62,-68,-74): floresan(o,-9,8.98,z,2.4,'x',42,'B','a8d8ff'); floresan(o,9,8.98,z,2.4,'x',42,'B','a8d8ff')
-K.lamba((0,5,-77.6),'2a98c8',60,'A',1.6);K.lamba((-7,4,-77.8),'2a98c8',38,'A',1.2);K.lamba((7,4,-77.8),'2a98c8',38,'A',1.2);K.lamba((0,3.4,-66.5),'3088b0',14,'A',.6)
-K.resim(o,'y_duyar',(-8,3.0,-58.6),(0,0,-1),4.2,1); K.resim(o,'t_derin',(0,8.4,-79.9),(0,0,1),6,mat='tabelaA'); K.resim(o,'g_vana',(8.4,2.3,-58.6),(0,0,-1),2.6,mat='gizli'); K.resim(o,'a_balina',(14,2.3,-60.6),(-1,0,0),1.6); K.resim(o,'balina',(-14,2.2,-70.4),(1,0,0),2.2,3); K.resim(o,'ye',(-14,2.2,-73.4),(1,0,0),2.0,-3); K.resim(o,'gol',(0,0,-74),(0,1,0),3.2); K.resim(o,'sic2',(3,0,-72.6),(0,1,0),2.2); K.resim(o,'iz',(1.4,0,-61),(0,1,0),1.8,10); K.resim(o,'t_bakim',(13.96,3.5,-70),(-1,0,0),2.2,mat='tabelaA'); K.resim(o,'y_kac',(11.6,2.2,-58.6),(0,0,-1),1.8); saksi(o,-12.8,-59.8,1.4); saksi(o,12.6,-79,1.4); cop(o,3.2,-59.3)
-o='derin'; K.odalar[o]=dict(k=(-26,26,-112,-80.4,18),yog=2.5); K.zemin(o,'kum',-26,26,-112,-80.1,-6,'8aa0a0'); K.duvar(o,'kaya',(-26,-112),(26,-112),-6,18,(),'5a7a88'); K.duvar(o,'kaya',(26,-112),(26,-80.1),-6,18,(),'5a7a88'); K.duvar(o,'kaya',(-26,-80.1),(-26,-112),-6,18,(),'5a7a88')
-K.yuzey(o,'su_yuz',(-26,15.5,-80.1),(52,0,0),(0,0,-31.9),lm=False,bol=99)
-for i in range(30): x=u(-24,24);z=u(-111,-84); (kaya if i%3==0 else mer)(o,x,-6.05,z,u(1.5,4) if i%3==0 else u(1.4,3))
-K.sil(o,'metal',(-12,-4.6,-90),1.6,3.2,'8a6a3a',18,R=rot(x=80,z=20)); kablolar(o,(8,16,-92),(12,-5,-96),4,0,.09,.8)
-for x,z in((-14,-90),(14,-90),(0,-100),(0,-86),(-16,-104),(16,-104)): K.lamba((x,15,z),'1468a0',220,'A',1.5)
-# ---------------- BAKIM KORIDORU
-K.esik('bakim',14,14.6,-71.5,-68.5,3,'x','metal','metal'); o='bakim'; K.oda(o,14.6,40,-73,-67,4.6,'metal','beton','beton',dict(b=[(-71.5,-68.5,0,3)],d=[(-71.2,-68.8,0,2.6)]),('panel',1.5,'8a6a4a'),rz='606a6a',rd='6a6a64',yog=11)
-for z,y,q,rr in((-72.6,3.9,.2,'8a3a2a'),(-72.7,3.3,.12,'4a6a70'),(-67.4,4.1,.16,'7a7a40'),(-67.3,3.5,.1,'8a8a86')): borular(o,[(14.7,y,z),(39.9,y,z)],q,rr)
-for x,z0,z1 in((19,-73,-69.6),(24,-70.4,-67),(29.5,-73,-69.8),(34.5,-70,-67)):   # engeller
-    zc=(z0+z1)/2; K.kut(o,'metal',(x,1.0,zc),(.5,1.0,(z1-z0)/2),('5a7a70','7a5a40')[int(x)%2],yuv=.05,carp=True); [K.sil(o,'metal',(x,2.35,zc+s*.8),.35,.35,'9a4a2a',14) for s in(-1,1)]
-for x in(16.5,22,27.5,33,38): floresan(o,x,4.58,-70,1.4,'x',7,'B','d8f0ff'); acil(o,(x+1.5,3.0,-67.02),(0,0,-1),'ff2010',5)
-K.resim(o,'y_kac',(21.5,2.3,-73),(0,0,1),2.4); K.resim(o,'ak1',(27,2.5,-67),(0,0,-1),2.2); K.resim(o,'el',(32,1.8,-73),(0,0,1),.8,-15); K.resim(o,'g_ok',(17,2.2,-73),(0,0,1),1.8,mat='gizli'); K.resim(o,'iz',(20,0,-68.6),(0,1,0),1.7,90); kablolar(o,(26,4.5,-72),(31,4.5,-68),6,1.0)
-for X,ad in((40,'bakim'),(81.4,'depo')):  # asansor kabini
-    x0,x1=(40.4,42.8) if X==40 else (81.2,83.6); q=ad; K.zemin(q,'metal',x0,x1,-71.2+(0 if X==40 else 70),-68.8+(0 if X==40 else 70),0,'909898'); zc=-70 if X==40 else 0; K.tavan(q,'metal',x0,x1,zc-1.2,zc+1.2,2.6,'909898'); K.duvar(q,'panel',(x0,zc-1.2),(x1,zc-1.2),0,2.6,(),'a8b0b0'); K.duvar(q,'panel',(x1,zc+1.2),(x0,zc+1.2),0,2.6,(),'a8b0b0')
-    if X==40: K.duvar(q,'ayna',(x1,zc-1.2),(x1,zc+1.2),0,2.6,(),'b0b8c0',lm=False); K.esik(q,40,40.4,-71.2,-68.8,2.6,'x','metal','metal')
-    else: K.duvar(q,'ayna',(x0,zc+1.2),(x0,zc-1.2),0,2.6,(),'b0b8c0',lm=False); K.esik(q,83.6,84,-1.2,1.2,2.6,'x','metal','metal')
-    floresan(q,(x0+x1)/2,2.58,zc,.9,'x',4,'A','ffe8c8'); K.engel+= [[x0,zc-1.7,x1,zc-1.2,0,3],[x0,zc+1.2,x1,zc+1.7,0,3],[x1,zc-1.2,x1+.5,zc+1.2,0,3] if X==40 else [x0-.5,zc-1.2,x0,zc+1.2,0,3]]; K.resim(q,'y_gul',((x0+x1)/2,1.6,zc-1.2),(0,0,1),1.3)
-# ---------------- KOSTUM DEPOSU
-o='depo'; K.oda(o,84,100,-3,3,3.6,'beton','siva','beton',dict(b=[(-1.2,1.2,0,2.6)],d=[(-1.6,1.6,0,3)]),('panel',1.2,'6a5a70'),rd='8a8490',yog=12)
-for s in(-1,1): K.boru(o,'metal',[(84.2,3.0,s*1.9),(99.8,3.0,s*1.9)],.035,'9aa0a0',8); [K.boru(o,'metal',[(85.4+i*2.4,3.6,s*1.9),(85.4+i*2.4,3.0,s*1.9)],.015,'9aa0a0',5) for i in range(7)]
-for i,x in enumerate((87,92,97)): floresan(o,x,3.58,0,1.2,'x',2.4 if i!=1 else 3.2,'A','c8b0ff' if i!=1 else 'ff6050')
-K.resim(o,'y_bak',(92,1.8,-3),(0,0,1),2.4); K.resim(o,'sayi',(89,1.8,3),(0,0,-1),1.7); K.resim(o,'kardes',(95,1.7,3),(0,0,-1),1.6); K.resim(o,'g_deniz',(97.4,1.8,-3),(0,0,1),1.5,mat='gizli'); K.resim(o,'iz',(91,0,0),(0,1,0),1.7,90); K.resim(o,'iz',(94,0,0),(0,1,0),1.7,88); [kasa_kutu(o,x,z,b,don=d) for x,z,b,d in((85,2.5,.7,8),(98.8,-2.5,.7,-9),(98.9,2.4,.6,15),(93.2,2.6,.5,30))]; kablolar(o,(96,3.5,-1),(99.9,3.5,1),6,.5)
-# ---------------- CEKIRDEK
-o='cekirdek'; CX,RR=115,15; K.odalar[o]=dict(k=(99.6,130.4,-15.4,15.4,14),yog=7); NN=24; pt=lambda R_,a:(CX+math.cos(a)*R_,math.sin(a)*R_)
-K.esik(o,100,CX-14.75,-1.6,1.6,3,'x','metal','metal') 
+    [sutun(o,s*22.8,z,4.65) for z in(-26.8,-11,-3.4,5.4,11.6,26.8)]; [sutun(o,s*x,27,4.65,b=.3) for x in(5.2,14)]
+    for i in range(7):   # ust kat vitrinleri
+        z=-25+i*8.3; K.yuzey(o,'kepenk',(-27.97 if s<0 else 27.97,8.9,z+2.6 if s<0 else z-2.6),(0,0,-5.2 if s<0 else 5.2),(0,-3.8,0),('9aa8a8','a89a9a','a8a890')[i%3]); K.kut(o,'metal',(s*27.9,9.2,z),(.14,.26,2.8),('b03a50','3a8a90','c89030','6a4a90','c86a30','3a7a50','a03a80')[i],yuv=.03); perde(o,(s*27.3,z-2.7),(s*27.3,z+2.7),8.7,9.3,('d84a60','3a9aa0','e0a030')[i%3],6,dal=.05)
+    for i in range(9): floresan(o,s*25.5,4.58,-28+i*7,1.6,'z',7,'B',AK)
+for i in range(3): [floresan(o,s*(12+i*5),4.58,z,1.6,'x',6,'B',AK) for s in(-1,1) for z in(29.5,-29.5)]
+for x in(12.6,15.2):   # yuruyen merdiven, coker
+    an=math.degrees(math.atan2(4.7,8.4)); R=rot(x=an); c=v3(x,2.45,-22.6); K.kut(o,'metal',c-(0,.35,0),(.85,.28,4.95),'6a7074',R=R,yuv=.03); [K.kut(o,'metal',c+v3(s*.72,.32,0),(.05,.36,4.9),'2a2e32',R=R,yuv=.03) for s in(-1,1)]; [K.kut(o,'kepenk',(x,.16+i*.21,-18.6-i*.376),(.62,.1,.2),'9a9ea2',yuv=.006) for i in range(22)]; K.carp(x-.9,-27,x+.9,-18,0,4.7)
+K.kut(o,'kepenk',(13.9,1.0,-17.9),(2.2,.5,.05),'c8a020',R=rot(z=4)); rs(o,'y_cikis',(13.9,1.25,-17.84),GU,1.7,4)
+# cesme: kuzeyde
+CZ=-11; K.torna(o,'fayans',(0,0,CZ),[(4.6,0),(4.6,.42),(4.65,.5),(4.6,.58),(4.0,.58),(3.95,.5),(3.95,.12),(0,.12)],'4a9aa0',40); K.kart.append(('daire',0,CZ,4.65,0,.6)); K.torna(o,'su_kan',(0,.36,CZ),[(3.96,0),(0,.001)],'3a0408',32); K.torna(o,'fayans',(0,.1,CZ),[(1.6,0),(1.5,.7),(1.2,.9),(0,.9)],'c86a5a',24)
+K.yontu(o,'vinil',cesme(),6500,(0,0,CZ),ol=1.15); K.yontu(o,'vinil',yunusb(),2800,(0,.3,CZ),ol=1.1); yer('cesme',0,.6,CZ)
+izler(o,-.3,-16.2,0,-31,2,1.9); rs(o,'gol',(.4,0,-16.4),Z,2.4)
+# atlikarinca kaidesi: guneyde (donen kisim nesne)
+AZ=11; K.torna(o,'ahsap',(0,0,AZ),[(5.0,0),(5.0,.16),(4.9,.22),(0,.22)],'7a1a30',44); K.torna(o,'metal',(0,.1,AZ),[(5.02,-.04),(5.06,0),(5.02,.04)],'d8b050',44); yer('atli',0,.22,AZ); K.kart.append(('daire',0,AZ,1.0,0,4.8)); K.lamba((0,4.0,AZ),'ffcf90',26,'B',1.2); [K.lamba((math.cos(a)*4.2,3.7,AZ+math.sin(a)*4.2),'ffb060',9,'B',.3) for a in np.arange(4)*1.57+.4]
+for a in np.arange(18)*.349: x,z=math.cos(a)*5.9,AZ+math.sin(a)*5.9; abs(math.sin(a+1.57))>.0 and (K.sil(o,'metal',(x,.45,z),.025,.45,'d8b050',8) if not(1.3<a%6.283<1.85) else None)
+# kucuk sahne: HARROWQUIN burada bekler
+K.kut(o,'ahsap',(-15.5,.3,-24.2),(3.6,.3,2.7),'8a3a30',yuv=.03,carp=True); K.kut(o,'metal',(-15.5,.56,-21.48),(3.62,.05,.03),'d8b050'); [K.torna(o,'isikB',(-18.8+i*.6,.42,-21.45),[(0,-.05),(.04,-.03),(.05,0),(.04,.03),(0,.05)],'ffd890',8) for i in range(12)]
+perde(o,(-19.0,-26.8),(-12.0,-26.8),.6,4.4,'9a1428',12); perde(o,(-19.0,-26.4),(-18.1,-21.9),.6,4.4,'9a1428',6); perde(o,(-12.9,-21.9),(-12.0,-26.4),.6,4.4,'9a1428',6); K.kut(o,'ahsap',(-15.5,4.5,-21.7),(3.8,.34,.12),'d8a830',yuv=.03); rs(o,'t_gul',(-15.5,4.5,-21.57),GU,3.8,mat='tabelaB'); yer('sahne',-15.5,.6,-24); K.isik.append([-15.5,4.25,-21.0,.1,*(L('ffe0b0')*90),1,0,-.72,-.69,math.cos(math.radians(32))]); balonlar(o,-18.6,-21.6,7,3.2,.6); balonlar(o,-12.4,-21.6,6,3.0,.6)
+# balina agizli kapi
+K.yontu(o,'vinil',kapi_balina(),11000,(0,0,-31.95),ol=1.3); K.carp(-7.6,-32,-4.15,-29.8,0,8); K.carp(4.15,-32,7.6,-29.8,0,8); rs(o,'t_akv',(0,11.6,-31.9),GU,9,mat='tabelaA'); K.lamba((0,11,-30),'3ab0ff',22,'A',.8); [K.lamba((s*2.8,4.4,-28.6),'ff4048',4,'A',.3) for s in(-1,1)]; [K.torna(o,'isikA',(s*3.9,7.4,-29.15),[(0,-.2),(.2,-.1),(.24,0),(.2,.1),(0,.2)],'ffd070',12) for s in()]
+liste('yuvalar',*[[-7.6+(i%2)*.8-(0 if i<2 else 0),1.75-(i//2)*.72,-29.55] for i in range(4)]); K.kut(o,'metal',(-7.2,1.4,-29.72),(.95,.82,.14),'3a4a52',yuv=.04); K.kut(o,'metal',(-7.2,.3,-29.75),(.12,.32,.1),'3a4a52'); K.carp(-8.2,-30,-6.2,-29.5,0,2.2)
+# dukkan onleri
+def dukkan(z0,z1,s,tab,renk,h=3.6,w=5.2):
+    x=s*28;c=(z0+z1)/2; rs(o,tab,(x-s*.08,h+.55,c),(-s,0,0),w,mat='tabelaB'); K.kut(o,'ahsap',(x-s*.04,h+.55,c),(.03,w*.09,w/2+.1),'15121a'); K.lamba((x-s*1.1,h+.3,c),renk,9,'B',.3)
+    for z in(z0-.14,z1+.14): K.kut(o,'ahsap',(x-s*.06,h/2,z),(.08,h/2,.14),renk,yuv=.02)
+for q in((15,21,-1,'t_fabrika','ffb040'),(-19,-14,-1,'t_poised','ff60b0'),(14,20,1,'t_parti','ff8040'),(-19,-14,1,'t_tiyatro','ff5060')): dukkan(*q)
+dukkan(-.8,2.2,-1,'t_atolye','90ff80',2.8,3.6); dukkan(-1,3,1,'t_atari','50f0dc',3.2,4)
+rs(o,'n' if 0 else 't_avlu',(0,9.6,31.94),KU,8,mat='tabelaB'); saat(o,0,7.4,31.9,180,.95); yer('saat',0,7.4,31.8); K.lamba((0,7.4,29.5),'fff0d0',14,'A',.6)
+for s,z0,z1 in((-1,23.4,29.8),(-1,5.2,10.6),(-1,-12,-4),(-1,-29,-21),(1,22.6,30),(1,5.4,11),(1,-11.4,-4.2),(1,-29.4,-21.4)): # kapali vitrinler
+    x=s*27.96; K.yuzey(o,'kepenk',(x,3.4,z1 if s<0 else z0),(0,0,(z0-z1) if s<0 else (z1-z0)),(0,-3.3,0),('a8a8a0','98a0a8')[s>0]); K.kut(o,'ahsap',(s*27.88,3.75,(z0+z1)/2),(.12,.32,(z1-z0)/2),('6a3a50','3a5a6a')[s>0],yuv=.02); perde(o,(s*27.4,z0),(s*27.4,z1),3.0,3.5,('d84a60','e0a030')[s>0],8,dal=.05)
+for a,p,n,b,d in(('y_mutlu',(-27.93,1.7,-8),DO,3.2,-3),('y_bak',(-27.93,1.7,26.6),DO,3,2),('y_214',(27.93,1.8,-7.8),BA,3,3),('ak1',(27.93,2.2,26),BA,2,0),('ye',(27.93,1.7,8),BA,1.9,2),('ak2',(-27.93,2.2,8),DO,1.9,0),('a_harrow',(6.2,2.0,31.98),KU,1.7,-2),('a_brine',(8.3,2.0,31.98),KU,1.7,1),('a_solace',(10.4,2.0,31.98),KU,1.7,2),('a_gece',(12.5,2.0,31.98),KU,1.7,-1),('a_tallow',(14.6,2.0,31.98),KU,1.7,1),('aile',(-9.4,1.6,31.97),KU,2.0,2),('sayi',(-12,1.6,31.97),KU,1.8,-4),('a_inky',(-6.4,2.0,31.98),KU,1.7,1),('a_mirth',(-4.4,2.0,31.98),KU,1.6,-2),('y_kac',(-22.6,3.1,31.97),KU,2.4,3),('a_poised',(-22.5,1.9,-26.5+.0),GU,.01,0),('el',(2.2,1.2,31.97),KU,.6,10),('ak1',(-24.4,2.1,31.97),KU,2,0),('pasta',(19,1.7,31.97),KU,1.8,3),('a_ay',(21.4,2,31.98),KU,1.6,-2)): b>.1 and rs(o,a,p,n,b,d if isinstance(d,(int,float)) else 0)
+rs(o,'t_cikis',(0,3.05,31.94),KU,2.2,mat='tabelaA'); K.lamba((0,2.9,31),'40ff90',3.2,'A',.2); rs(o,'g_ok',(2.6,2.2,31.96),KU,1.3,180,mat='gizli'); rs(o,'g_soz',(-27.92,2.2,3.7),DO,1.8,mat='gizli')
+# meydan esyalari
+for x,z,d in((-9.5,4,90),(9.5,4,90),(-9.5,-6,90),(9.5,-6,90),(-7,21,0),(7,21,0),(-20,14,90),(20.4,-6,90),(18,24,0)): bank(o,x,z,d,('7a5432','8a3a40','3a6a70')[int(abs(x))%3])
+for x,z in((-7.4,-3),(7.4,-3),(-7.6,19.6),(7.6,19.6),(-21.4,9.4),(21.4,9.4),(-21.4,-9),(21.4,-9.2),(-26.6,31),(26.6,31),(5.6,30.8),(-26.8,-30.8),(26.8,-30.8),(9.8,-29)): saksi(o,x,z,u(1.2,1.7))
+cop(o,-10.4,7.2);cop(o,10.8,-2.2,True);cop(o,21.6,3.8);cop(o,-21.8,-20.4); otomat(o,-18.6,31.4,180); otomat(o,-17.5,31.4,180); liste('otomat',[-18.6,1.2,30.95],[-17.5,1.2,30.95])
+tezgah(o,6.6,25.4,180,3.4,'2a7a80'); K.kut(o,'metal',(6.6,2.0,25.9),(1.5,.85,.05),'2a2e34',yuv=.02); rs(o,'a_harita',(6.6,2.02,25.84),KU,1.55); rs(o,'a_harita',(6.6,2.02,25.96),GU,1.55); monitor(o,(5.6,1.36,25.35),195,.42); K.lamba((6.6,2.4,24.6),'ffe0b0',3,'A',.2)
+bufe(o,-14.6,3.6,70,'d83a50','f0e8d8'); bufe(o,15.4,8.4,-60,'3a6ac0','f0e8d8'); bufe(o,14.8,-12.6,-20,'e0a030','f0e8d8'); [K.torna(o,'pelus',(15.4+u(-.7,.7),1.12,8.4+u(-.4,.4)),[(0,-.1),(.09,-.06),(.11,0),(.09,.07),(0,.12)],RN[i%7],8) for i in range(12)]
+fotokabin(o,-17.4,20.6,140); falci(o,17.6,17.0,-120); yer('falci',17.6,1.4,17.0); telefon(o,-14.0,31.0+.7,180); yer('telefon',-14.0,1.4,31.55); pence(o,20.6,20.6,-90); pence(o,20.6,21.8,-90); yer('pence',20.1,1.1,20.6); [sakizlik(o,21.3,18.9+i*.55,('d83a30','3a6ac0','e0a030')[i]) for i in range(3)]
+serit(o,[(-3.2,-19),(-3.2,-22),(-3.2,-25)]); serit(o,[(3.2,-19),(3.2,-22),(3.2,-25)]); serit(o,[(-19.6,-20.2),(-16,-19.4),(-12,-20.2)],'3a2a6a')
+for q in((-11,-13,30),(12,14,200),(-6,26,80),(16,-3,10)): arabacik(o,*q,('2a4a78','7a2a48','3a5a40','6a5a30')[int(abs(q[0]))%4],q[0]==12)
+for q in((-8.6,-16,20),(8.2,17.4,100),(-22,24,60),(10.6,2,-30),(3.4,29.6,10),(24,-24,75)): valiz(o,*q,('6a3a24','2a4a5a','7a2430','4a4a40')[int(abs(q[1]))%4],u(.9,1.2)); 
+for q in((-6,-20),(6,-18.6),(12.6,5),(-13,12),(2.6,24.6),(-19,-3),(19,13.6),(-24.6,18),(24.4,17),(-24.8,-16.4),(24.8,-16.4)): silgi(o,*q,5,1.1)
+ayaklik(o,-22.4,22.6,60,'a_mirth');ayaklik(o,22.6,12.2,-70,'a_harrow');ayaklik(o,-22.6,-13,60,'a_poised');ayaklik(o,22.2,-20.4,-60,'a_tallow');ayaklik(o,5.6,-26.6,-15,'a_brine')
+[afisli(o,x,9.4,z,d,ad,3.2) for x,z,d,ad in((-14,0,90,'a_harrow'),(14,0,90,'a_brine'),(-14,14,90,'a_inky'),(14,14,90,'a_solace'),(-14,-14,90,'a_poised'),(14,-14,90,'a_tallow'))]
+for a,b in(((-23,8.8,-20),(23,8.8,-12)),((-23,8.8,20),(23,8.6,12)),((-23,8.4,2),(-9,11.5,-14)),((23,8.6,-6),(9,11.4,14)),((-23,8.6,26),(23,8.6,26)),((-23,8.6,-26),(-9,8.6,-30))): flama(o,a,b,30,1.6)
+avize(o,0,9.6,AZ+9.5,14,1.5,70);avize(o,-15,9.4,-8,14,1.3,80);avize(o,15,9.4,-8,14,1.3,80);avize(o,-15,9.4,12,14,1.3,80);avize(o,15,9.4,12,14,1.3,80);avize(o,0,10.4,-22,14,1.5,95)
+for s in(-1,1): hoparlor(o,(s*22.9,5.0,14),(-s,-.4,0)); hoparlor(o,(s*22.9,5.0,-14),(-s,-.4,0))
+K.kut(o,'vinil',(0,9.6,0),(2.9,1.7,.14),'1a1c22',yuv=.05); K.yuzey(o,'ekran_yuz',(2.7,11.13,-.15),(-5.4,0,0),(0,-3.06,0),uv=(0,0,1,1),lm=False); K.yuzey(o,'ekran_yuz',(-2.7,11.13,.15),(5.4,0,0),(0,-3.06,0),uv=(0,0,1,1),lm=False); [K.boru(o,'metal',[(s*2.3,11.2,0),(s*2.3,15.3,0)],.03,'303030',6) for s in(-1,1)]; yer('ekran',0,9.6,0); K.lamba((0,9.2,-2.4),'ff4a60',12,'A',1.2); K.lamba((0,9.2,2.4),'ff4a60',12,'A',1.2)
+balonlar(o,-24.6,13.0,7,2.6); balonlar(o,24.4,12.4,7,2.6); balonlar(o,5.0,24.4,5,2.5); balonlar(o,-22.6,-26,6,2.8); sandalye(o,3.6,22.4,40,dev=True)
+[rs(o,a,p,Z,b,d) for a,p,b,d in(('ayak',(-7.6,0,9.4),1.5,30),('ayak',(-10.6,0,14),1.5,30),('sic2',(8,0,9.3),1.8,0),('gol',(-18,0,-16.6),1.8,60),('sic1',(24.6,0,8.6),1.6,0),('ayak',(-16.4,0,-19.6),1.5,190),('gol',(25.4,0,-16),1.9,20),('sic1',(-25.2,0,17),1.8,0),('sic2',(3,0,-27),2,0))]; izler(o,20,-16.5,27.6,-16.5,90,1.6); izler(o,-17,-18.6,-27.6,-16.4,96,1.6); izler(o,14,20,27,17,80,1.5); konfeti(o,120,0,-19,9); konfeti(o,90,-15,-18,5); copler(o,150,-22,22,-29,29)
+liste('devriye',[-18,18],[18,20],[-19,-8],[19,-10],[0,21],[0,1],[-9,-20],[9,-14],[-24,1],[24,5],[-10,12],[10,12],[-24.5,24],[24.6,-24],[0,-24],[-12,-1],[12,0])
+# ================ ATOLYE (guvenli oda)
+K.esik('atolye',-28.4,-28,-.8,2.2,2.8,'x','ahsap'); o='atolye'; K.oda(o,-44,-28.4,-4,5.6,3.8,'ahsap','siva','tavan',dict(d=[(-.8,2.2,0,2.8)]),('ahsap',.8,'5a8a50'),rd='c8c0a0',yog=12)
+for x,z in((-32.6,-2),(-36,-2.2),(-39.6,-1.8),(-33.4,4.0),(-37.2,3.8)):
+    K.torna(o,'ahsap',(x,0,z),[(.05,0),(.05,.52),(.66,.54),(.66,.58),(0,.58)],'c89858',18,carp=.58); [K.yuzey(o,'vinil',(x+u(-.35,.15),.585+i*.001,z+u(-.35,.1)),v3(math.cos(a),0,math.sin(a))*.21,v3(-math.sin(a),0,math.cos(a))*.28,'f0ece0',lm=False) for i,a in enumerate(r.uniform(-1,1,4))]; [K.boru(o,'vinil',[(x+a,.6,z+b),(x+a+.06,.6,z+b+.05)],.008,RN[i%7],6) for i,(a,b) in enumerate(r.uniform(-.4,.4,(9,2)))]; rs(o,sorted(('kardes','ninni','gunes','balina','pasta'))[int(abs(x))%5],(x+.05,.592,z+.05),Z,.34,u(-40,40))
+    for a in range(3): t=a*2.1+x; K.sil(o,'vinil',(x+math.cos(t)*1.0,.17,z+math.sin(t)*1.0),.16,.17,('d84a60','3a9aa0','f0c040')[a],12)
+for x,z,d,ad in((-29.6,-3.0,-35,'kardes'),(-42.8,-2.8,40,'solace'),(-30,4.6,-145,'zincir')): R=rot(y=d);c=v3(x,0,z); [K.boru(o,'ahsap',[c+R@v3(a,0,b),c+R@v3(a*.2,1.7,0)],.02,'8a6238',6) for a,b in((-.4,.25),(.4,.25),(0,-.5))]; K.kut(o,'vinil',c+R@v3(0,1.2,.1),(.36,.42,.012),'f0ece0',R=R@rot(x=-8)); rs(o,ad,c+R@v3(0,1.2,.115),R@v3(0,.14,1),.66); K.carp(x-.35,z-.35,x+.35,z+.35,0,1.6)
+K.kut(o,'kadife',(-42.6,.32,2.6),(.6,.18,1.3),'5a3a6a',yuv=.09,carp=True); K.kut(o,'kadife',(-43.2,.7,2.6),(.16,.34,1.3),'5a3a6a',yuv=.09); [K.kut(o,'kadife',(-42.6,.55,2.6+s*.95),(.2,.12,.2),c,R=rot(x=20*s,y=20),yuv=.09) for s,c in((1,'f0c040'),(-1,'d84a60'))]; K.torna(o,'hali',(-39.6,.006,2.4),[(1.7,0),(0,.001)],'c86a5a',30)
+raf(o,-38,-3.7,0,5,1.6,3,'c89858',True,True); K.boru(o,'metal',[(-43.3,0,.7),(-43.3,1.6,.7)],.02,'303030',8); K.torna(o,'isikA',(-43.3,1.6,.7),[(.22,0),(.14,.27),(0,.27)],'ffcf80',16); K.lamba((-43,1.85,.8),'ffc070',11,'A',.18); K.lamba((-36,2.6,.8),'ffc070',5,'A',.4); floresan(o,-33.4,3.78,1,1.6,'x',9,'B'); floresan(o,-39,3.78,1,1.6,'x',9,'B')
+ds=('kardes','aile','goz','gunes','balina','harrow','saklan','ye','tallow','ninni','mirth','pasta','poised','zincir','solace','kod')
+[rs(o,ds[i],(-42.8+i*1.62,2.05+(.25 if i%2 else -.1),5.6),KU,1.2,u(-7,7)) for i in range(8)]; [rs(o,ds[(i+8)%16],(-44,2.1+(.2 if i%2 else -.15),-3+i*1.5),DO,1.2,u(-7,7)) for i in range(5)]; [rs(o,ds[(i+13)%16],(-33.6+i*1.4,2.6,-4),GU,1.15,u(-7,7)) for i in range(3)]
+rs(o,'g_deniz',(-37.4,2.75,-3.98),GU,1.35,mat='gizli'); rs(o,'a_kayip',(-28.4,2.0,4.2),BA,.95,3); yer('radyo',-40.0,.72,-1.6); hoparlor(o,(-28.5,3.4,-3.4),(-1,-.4,.4)); yer('odile',-43.7,1.55,-.7); K.kut(o,'ahsap',(-43.92,1.6,-.7),(.03,.34,.3),'c89858',yuv=.02); flama(o,(-44,3.5,-3.6),(-28.6,3.5,-1),18,.4); flama(o,(-44,3.5,5.2),(-28.6,3.5,2.6),18,.4); silgi(o,-39.6,2.4,7,1.2); yer('atolye',-39.6,0,1); sandalye(o,-41,-.2,70,'f0c040')
+# ================ MIRTH & CO. OYUNCAK FABRIKASI
+K.esik('fabrika',-28.4,-28,15,21,3.6,'x','ahsap'); o='fabrika'; K.oda(o,-56,-28.4,6,30,6.4,'beton','siva','metal',dict(d=[(15,21,0,3.6)]),('panel',1.6,'e8a030'),rz='b0a8b0',rd='c86a8a',rt='6a7078',yog=9)
+K.zemin(o,'hali',-40,-28.4,12.4,30,.006,'d87a9a'); K.kut(o,'metal',(-40,.01,21.2),(.05,.01,8.8),'d8b050',yuv=.004)
+[raf(o,x,z,0,4.2,1.6,3,c) for x,z,c in((-33.4,24.4,'8a4aa0'),(-33.4,27.2,'3a9aa0'),(-34.4,14.3,'e0a030'))]; [raf(o,*q,tek=True) for q in((-32.4,29.7,180,6,2.3,4,'d84a60'),(-37.6,29.7,180,3.6,2.3,4,'e0a030'),(-32.8,6.35,0,7.4,2.3,4,'3a9aa0'))]
+tezgah(o,-30.4,11.2,-90,3,'d84a60'); K.kut(o,'metal',(-30.4,1.2,10.6),(.16,.12,.2),'e0e0d8',yuv=.02); K.yontu(o,'pelus',ayi(),5000,(-39,0,28.3),rot(y=140),1.9,vurgu=.9); K.carp(-40.2,27.2,-37.9,29.4,0,2.4)
+AYI=K.yontul(ayi(),420); [K.yontu(o,'pelus',None,0,(u(-37.6,-30),0,u(16.4,22.6)),rot(y=u(0,360),x=-8),u(.25,.5),once=AYI) for _ in range(6)]
+# uretim bandi
+BZ=10.6; bant_govde(o,-54.6,-35.6,BZ); [istasyon(o,x,BZ,c,s) for x,c,s in((-50,'e85a90','boya'),(-45.4,'3ac0a0','goz'),(-40.8,'f0b820','tepe'))]; liste('kollar',[-50,1.15,BZ+1.35],[-45.4,1.15,BZ+1.35],[-40.8,1.15,BZ+1.35]); [K.kut(o,'metal',(x,.52,BZ+1.35),(.16,.52,.14),'c8a020',yuv=.03,carp=True) for x in(-50,-45.4,-40.8)]; [K.kut(o,'metal',(x,1.62,BZ+1.42),(.52,.34,.05),'2a2e34',yuv=.02) for x in(-50,-45.4,-40.8)]; [K.sil(o,'metal',(x+s*.42,.7,BZ+1.42),.03,.7,'4a5058',8) for x in(-50,-45.4,-40.8) for s in(-1,1)]; liste('gosterge',*[[x,1.62,BZ+1.48] for x in(-50,-45.4,-40.8)])
+K.kut(o,'metal',(-54.7,1.7,BZ),(.9,1.7,1.1),'8a4aa0',yuv=.06,carp=True); K.torna(o,'metal',(-54.7,3.4,BZ),[(.5,0),(1.1,1.2),(1.1,1.4),(1.0,1.4),(.45,.1)],'c8a020',18); K.kut(o,'isik0',(-53.79,1.15,BZ),(.01,.45,.5),'050505'); yer('bant',-53.7,.98,BZ); yer('bant_son',-35.9,.98,BZ)
+K.kut(o,'metal',(-52.2,.55,BZ+1.5),(.22,.55,.2),'c8a020',yuv=.03,carp=True); yer('baslat',-52.2,1.12,BZ+1.5); K.kut(o,'vinil',(-47.7,4.9,BZ-2.5),(2.2,1.0,.1),'1a1c22',yuv=.04); [K.boru(o,'metal',[(-47.7+s*1.7,5.8,BZ-2.5),(-47.7+s*1.7,6.4,BZ-2.5)],.03,'303030',6) for s in(-1,1)]; yer('siparis',-47.7,4.9,BZ-2.38)
+K.kut(o,'metal',(-35.2,1.5,BZ),(.5,1.5,1.0),'3ac0a0',yuv=.06,carp=True); K.kut(o,'isik0',(-35.71,1.2,BZ),(.01,.42,.45),'050505'); K.lamba((-36.6,2.4,BZ),'70ffd0',3.6,'A')
+# paketleme, bobinler, kutular
+for i in range(9): x,z=-55.0+(i%3)*1.05,27.2+(i//3)*1.0-(i%2)*.1; kasa_kutu(o,x,z,.9,('8a6a42','7a5a38')[i%2],don=u(-6,6)); i%2 and kasa_kutu(o,x,z,.7,y=.9,don=u(-20,20),carp=False)
+for i,(x,z) in enumerate(((-55.1,14.6),(-55.1,16.2),(-55.1,17.8))): K.sil(o,'pelus',(x,.75,z),.62,.6,('e85a90','f0b820','3a9ad0')[i],18,R=rot(x=90),carp=.7); K.sil(o,'ahsap',(x,.75,z),.14,.78,'8a6238',12,R=rot(x=90))
+for x,z,c in((-49,28.7,'3a6a70'),(-46.2,28.8,'8a3a30'),(-43.4,28.7,'4a5a50')): K.kut(o,'metal',(x,.9,z),(1.0,.9,.7),c,yuv=.05,carp=True); K.torna(o,'metal',(x-.4,1.8,z),[(.4,0),(.4,.5),(.25,.8),(.25,1.1)],c,16); K.sil(o,'metal',(x+.5,2.1,z),.24,.3,'c8a020',14); K.kut(o,'isikA',(x+.4,1.3,z-.71),(.12,.07,.005),('ff3018','30ff80','ffb020')[int(abs(x))%3])
+# gosteri kursusu: JOY maskesi ve kurma koro
+K.torna(o,'ahsap',(-47.5,0,20.4),[(2.4,0),(2.4,.22),(2.3,.28),(0,.28)],'d84a60',32); K.torna(o,'ahsap',(-47.5,.28,20.4),[(1.3,0),(1.3,.3),(1.2,.36),(0,.36)],'f0c040',26); K.kart.append(('daire',-47.5,20.4,1.6,0,.7)); K.torna(o,'metal',(-47.5,.64,20.4),[(.2,0),(.06,.05),(.06,.7),(.16,.8),(.16,.84),(0,.84)],'d8b050',16); yer('joy',-47.5,1.62,20.4); spot(o,-47.5,6.0,20.4,40,'fff0c8',14,kat=0)
+liste('sur',*[[-47.5+math.cos(a)*q,20.4+math.sin(a)*q] for a,q in((0,7),(.7,7),(1.5,6.5),(2.2,7),(3.1,6.5),(3.8,7),(4.6,7.5),(5.4,7.5))])
+for i,(h_,c) in enumerate((('d8283c',(-41.6,25.6)),('f0b820',(-42.3,25.0)),('2a9ab0',(-41.8,25.2)))): K.kut(o,'ahsap',(c[0],.35+(.7 if i==2 else 0),c[1]),(.35,.35,.35),h_,R=rot(y=14*i),yuv=.03,carp=i<2)
+for z,y,q,rr in((7.0,5.7,.16,'e85a90'),(7.4,5.5,.1,'3ac0a0'),(29.5,5.8,.18,'f0b820')): borular(o,[(-55.8,y,z),(-28.6,y,z)],q,rr)
+for x in(-52,-44): K.boru(o,'metal',[(x,6.2,8),(x,5.4,14),(x+1,5.6,22),(x,6.2,28)],.3,('e85a90','3ac0a0')[x==-44],12,6)
+for x,z in((-32,17),(-36.5,21),(-31.6,25.8),(-37,26),(-34,10)): sarkit(o,x,4.4,z,6.4,13,'ffc890')
+for x,z in((-52,15.5),(-46,15.5),(-42.6,21),(-51,25),(-45,26),(-52,8),(-43,8.4)): floresan(o,x,6.38,z,2,'x',19,'B')
+K.lamba((-47.5,3.6,16),'b050ff',9,'A',.4); K.lamba((-41,3.4,24),'ff50a0',6,'A',.4); [neon(o,(-55.96,4.6,z),(.02,.04,2.2),c,5) for z,c in((13,'b040ff'),(20,'ff4090'),(26,'40d0ff'))]
+flama(o,(-40,5.9,13),(-28.6,5.9,18),16,.5); flama(o,(-40,5.9,29),(-28.6,5.9,22),16,.5)
+for a,p,n,b,d in(('mirth',(-56,2.6,23.6),DO,2.2,3),('gunes',(-56,2.6,9.0),DO,.01,0),('a_mirth',(-28.4,2.2,24.2),BA,1.8,0),('y_sus',(-28.4,2.3,10.0),BA,2.4,0),('a_kural',(-43.2,2.2,30),KU,.01,0),('y_duyar',(-49.2,3.6,30),KU,4.4,-2),('aile',(-28.4,2.1,12.6),BA,1.5,3),('goz',(-41.6,2.3,6),GU,1.7,-2),('balina',(-39,2.3,6),GU,1.6,3),('el',(-52,1.6,30),KU,.7,10)): b>.1 and rs(o,a,p,n,b,d)
+rs(o,'g_ok',(-28.4,2.7,14.0),BA,1.2,180,mat='gizli'); [rs(o,a,p,Z,b,d) for a,p,b,d in(('sic1',(-44,0,16.6),2,0),('gol',(-50.6,0,17),1.7,0),('sic2',(-36.6,0,13.2),1.6,0),('ayak',(-41.4,0,18),1.5,90))]; izler(o,-42.6,18.6,-46,14,120); copler(o,60,-55,-41,12.6,29); silgi(o,-36.8,17.6,6,1); silgi(o,-31,22.6,5,1); hoparlor(o,(-55.8,5.4,28),(1,-.5,-.6)); hoparlor(o,(-28.6,5.4,7),(-1,-.5,.6)); balonlar(o,-30,22.4,6,2.6); konfeti(o,90,-47.5,20.4,5)
+# ================ POISE BUTIK
+K.esik('poised',-28.4,-28,-19,-14,3.6,'x','ahsap'); o='poised'; K.oda(o,-54,-28.4,-30,-4.4,5,'ahsap','siva','tavan',dict(d=[(-19,-14,0,3.6)]),('ahsap',.95,'3a2230'),rz='b8a6a0',rd='c08aa4',rt='b0a8b4',yog=9)
+K.torna(o,'hali',(-34,.005,-16.5),[(3.2,0),(0,.001)],'a83a60',36)
+for x,z,d in((-33,-22.6,0),(-34.4,-8.2,0),(-41.4,-22.8,90),(-41.6,-13.4,0),(-50.2,-13.6,90),(-49.6,-7.2,0),(-42,-7.4,0),(-34.2,-28.6,0),(-42.2,-28.6,0),(-50.4,-27.4,90)): aski(o,x,z,d)
+liste('pozler',[-31,-7.2],[-35.4,-12.4],[-42.4,-17.4],[-50.6,-23.2],[-49.4,-16.6],[-34.6,-24.9],[-42.4,-24.6],[-52.4,-6.4]); [K.torna(o,'ahsap',(x,0,z),[(.75,0),(.75,.2),(.7,.24),(0,.24)],'1c1418',26) for x,z in Y['pozler']]
+# isin: kaynak ve aynalar
+yer('isin',-30.2,1.3,-26); K.kut(o,'metal',(-29.7,.55,-26),(.3,.55,.3),'2a2026',yuv=.04,carp=True); K.torna(o,'metal',(-30.2,1.3,-26),[(.0,-.5),(.2,-.5),(.22,-.1),(.26,.05),(.2,.05),(.12,-.05)],'c8a040',18,rot(z=90)); liste('aynalar',[-38,-26],[-38,-10.4],[-46,-10.4],[-46,-20],[-46,-26],[-32.4,-10.4]); yer('alici',-52.6,1.3,-20); K.torna(o,'ahsap',(-52.8,0,-20),[(.55,0),(.55,.12),(.4,.2),(.3,.85),(.42,.95),(.42,1.0),(0,1.0)],'d8b050',24,carp=.5); yer('grace',-52.8,1.42,-20); spot(o,-52.2,4.9,-20,12,'fff0e0',15,kat=0)
+# soyunma kabinleri, aynali duvar
+for i in range(5): z=-9.4+i*0; x=-52.6; 
+for i in range(5): x=-41.6-i*2.05; perde(o,(x-.75,-5.55),(x+.75,-5.55),.12,2.5,'5a1030',5,dal=.05); K.kut(o,'ahsap',(x+1.02,1.35,-5.0),(.05,1.35,.6),'4a2a38'); i==4 and K.kut(o,'ahsap',(x-1.02,1.35,-5.0),(.05,1.35,.6),'4a2a38'); K.kut(o,'ahsap',(x,2.72,-5.5),(1.05,.08,.06),'d8b050'); K.kart.append(('kabin',x,-4.95,x,-6.3,'n.kabin'))
+K.carp(-50.9,-5.6,-40.5,-4.4,0,2.8)
+for z in(-28,-25.6,-23.2,-11.6,-8.6): K.kut(o,'metal',(-28.52,1.85,z),(.05,1.25,.72),'c8a040',yuv=.02); K.yuzey(o,'ayna',(-28.58,3.0,z-.62),(0,0,1.24),(0,-2.3,0),'d0d8e0',lm=False)
+for z in(-28.4,-25,-15,-11.6,-8.4): K.kut(o,'metal',(-53.9,1.85,z),(.05,1.25,.72),'c8a040',yuv=.02); K.yuzey(o,'ayna',(-53.84,3.0,z+.62),(0,0,-1.24),(0,-2.3,0),'d0d8e0',lm=False)
+tezgah(o,-31.0,-12.0,-90,2.2,'2a1a24','d8b050'); K.kut(o,'metal',(-31.0,1.2,-11.7),(.18,.12,.2),'c8a040',yuv=.02); [K.kut(o,'kadife',(x,.24,z),(.7,.24,.7),'8a2a50',yuv=.12,carp=True) for x,z in((-34,-16.5),(-44.4,-16.8))]; [ayakkabi(o,-36.2+i*.5,-29.4,u(-20,20),RN[i]) for i in range(5)]; raf(o,-38.4,-29.7,0,3.2,1.6,3,'3a2230',False,True); [valiz(o,-39.6+i*.8,-29.7,90,('7a2430','2a4a5a','c8a050')[i%3],.55) for i in range(0)]
+for x,z in((-33,-18),(-33,-9),(-39.6,-22),(-39.8,-12),(-48,-22.6),(-48,-12.6),(-51,-17.4),(-37,-27)): spot(o,x,4.92,z,110,'ffe8e0',50)
+K.lamba((-49,3.2,-16),'ff3a90',13,'A',.3); K.lamba((-35,3.4,-23),'ff4a98',9,'A',.3); K.lamba((-34,3.6,-8),'ff4a98',5,'A',.3); [K.lamba((x,3.8,z),'ffd8c8',12,'B',.3) for x,z in((-34,-14),(-42,-20),(-48,-10))]; neon(o,(-41,4.9,-29.9),(11,.02,.03),'ff2a80',10); neon(o,(-53.9,4.9,-17),(.03,.02,11),'ff2a80',8)
+for a,p,n,b,d in(('y_bak',(-44.6,3.4,-30),GU,3.8,2),('goz',(-33,2.2,-4.4),KU,1.8,-2),('ak2',(-52.6,2.4,-30),GU,2,0),('a_poised',(-37.4,2.2,-4.4),KU,1.8,0),('poised',(-35,2.0,-4.4),KU,.01,0),('el',(-54,1.4,-22.4),DO,.7,0),('poised',(-28.4,2.1,-20.8),BA,1.6,3)): b>.1 and rs(o,a,p,n,b,d)
+rs(o,'g_yuz',(-32.4,2.3,-30),GU,2.0,mat='gizli'); [rs(o,a,p,Z,b,d) for a,p,b,d in(('gol',(-41.6,0,-19.4),1.7,0),('ayak',(-33,0,-17),1.5,85),('sic1',(-49.2,0,-19.8),1.8,0),('sic2',(-36.2,0,-10.2),1.6,0))]; izler(o,-36,-16.5,-44,-16.5,90); copler(o,40,-52,-30,-28,-6); silgi(o,-40,-9,5,1)
+# ================ PARTI SARAYI
+K.esik('parti',28,28.4,14,20,3.6,'x','ahsap'); o='parti'; K.oda(o,28.4,56,6,28,5,'karo','siva','tavan',dict(b=[(14,20,0,3.6)]),('ahsap',1.0,'c84a60'),rz='e0b0c0',rd='c8a860',rt='b8b0a0',yog=9)
+def uzun_masa(x,z,w=3.6):
+    K.kut(o,'ahsap',(x,.74,z),(w,.03,.62),'e8e0d0'); perde(o,(x-w-.02,z-.64),(x+w+.02,z-.64),.12,.76,'e8d8e0',18,'kadife',.03); perde(o,(x+w+.02,z+.64),(x-w-.02,z+.64),.12,.76,'e8d8e0',18,'kadife',.03); K.carp(x-w,z-.6,x+w,z+.6,.7,1.0); K.kart.append(('masaalti',x-w+.1,z-.6,x+w-.1,z+.6)); n=int(w*2/1.1)
+    for i in range(n): q=x-w+.6+i*1.1; sandalye(o,q,z-1.2,0,('d84a60','3a9aa0','f0c040')[i%3],r.random()<.2); sandalye(o,q,z+1.2,180,('3a9aa0','f0c040','d84a60')[i%3],r.random()<.2)
+    for i in range(int(w*2.4)): a=x-w+.4+i*.82;b=z+(-1)**i*.38; K.torna(o,'vinil',(a,.77,b),[(0,.0),(.09,.0),(.12,.015),(.11,.018),(0,.01)],'f0ece0',12); K.torna(o,'vinil',(a+.17,.77,b),[(.03,0),(.036,.1),(.03,.1),(.026,.01),(0,.01)],('d84a60','3a9aa0','f0c040')[i%3],8); (i%2) and K.torna(o,'kadife',(a,.78,b),[(.07,0),(0,.2)],('d8283c','2a9ab0')[i//2%2],10)
+    rs(o,'gol',(x-1.2,.772,z),Z,.8); rs(o,'sic1',(x+1.6,.772,z),Z,.9)
+uzun_masa(39.4,12.2); uzun_masa(39.4,21.4)
+# pasta arabasi
+c=v3(46.2,.0,16.8); K.kut(o,'metal',c+v3(0,.42,0),(.7,.02,.45),'d8b050',yuv=.01); K.kut(o,'metal',c+v3(0,.80,0),(.75,.03,.5),'d8b050',yuv=.01,carp=True); [K.sil(o,'metal',c+v3(a*.68,.4,b*.42),.018,.4,'d8b050',8) for a in(-1,1) for b in(-1,1)]; c=c+v3(0,.83,0); 
+K.torna(o,'vinil',c,[(.42,0),(.42,.02),(0,.02)],'d8d8d8',22); K.torna(o,'vinil',c,[(.38,.02),(.39,.04),(.38,.26),(.35,.29),(0,.29)],'e88aa0',24); K.torna(o,'vinil',c,[(.26,.29),(.27,.31),(.26,.5),(.23,.53),(0,.53)],'f4e8d0',22); K.torna(o,'vinil',c,[(.15,.53),(.16,.55),(.15,.7),(.12,.73),(0,.73)],'8a5ac0',18); [K.torna(o,'vinil',c+v3(math.cos(a)*.37,.29,math.sin(a)*.37),[(0,0),(.035,.0),(.03,.03),(0,.05)],'d8283c',8) for a in np.arange(0,6.28,.52)]; yer('pasta',46.2,1.6,16.8); liste('mumlar',*[[46.2+math.cos(a)*.08,1.56,16.8+math.sin(a)*.08] for a in np.arange(5)*1.2566])
+# sayma sahnesi
+K.kut(o,'ahsap',(53.6,.2,17),(2.4,.2,4.4),'8a3a30',yuv=.03,carp=True); perde(o,(55.6,21.4),(55.6,12.6),.4,4.6,'6a2a90',12); perde(o,(51.4,12.6),(55.6,12.6),.4,4.6,'f0c040',7); perde(o,(55.6,21.4),(51.4,21.4),.4,4.6,'f0c040',7); K.kut(o,'ahsap',(51.3,4.6,17),(.14,.3,4.6),'d8a830',yuv=.03); yer('sayma',53.4,.4,17); yer('surprise',46.2,2.3,16.8); spot(o,51.0,4.8,17,60,'ffe0b0',42,(.85,-.8,0)); [K.torna(o,'isikB',(51.15,.46,12.9+i*.68),[(0,-.05),(.04,-.03),(.05,0),(.04,.03),(0,.05)],'ffd890',8) for i in range(13)]
+# top havuzu ve yumusak oyun kulesi
+K.kut(o,'vinil',(49.9,.36,10.1),(4.2,.36,.1),'f0c040',yuv=.06); K.kut(o,'vinil',(45.7,.36,8.1),(.1,.36,2.1),'d84a60',yuv=.06); K.carp(47.7,10,54.1,10.2,0,.72); K.carp(45.6,6,45.8,10.2,0,.72); K.kart.append(('havuz',45.8,6,54,10)); K.carp(54,6,54.2,10.2,0,.72); K.kut(o,'vinil',(54.1,.36,8.1),(.1,.36,2.1),'3a9aa0',yuv=.06)
+TOP=[(0,-1)]+[(math.sin(a),-math.cos(a)) for a in np.linspace(.6,2.54,3)]+[(0,1)]
+def topN(K,o):   # toplar duz yuzlu gorunmesin
+    for a in K.G.values():
+        if a['p'] and len(a['p'][-1])==32: p=a['p'][-1]; c=(p.min(0)+p.max(0))/2; c[[0,2]]=p[:,[0,2]].mean(0); d=p-c; m=np.linalg.norm(d,axis=1)
+        else: continue
+        if abs(m.max()-.11)<.012: a['n'][-1]=(d/np.maximum(m,1e-6)[:,None]).astype(a['n'][-1].dtype)
+for i in range(520): s=.11; x,z=u(45.95,53.85),u(6.15,9.85); K.torna(o,'vinil',(x,.40+u(-.05,.09),z),[(a*s,b*s) for a,b in TOP],('d8283c','f0b820','2a9ab0','58a848','e85a90')[i%5],7); topN(K,o)
+K.zemin(o,'vinil',45.8,54,6,10,.38,'604858',lm=False); [K.boru(o,'vinil',[(47,1.9,6.6),(49,2.6,7.4),(51.5,2.6,7.2),(53.4,1.4,8.2)],.62,'d84a60',16,5)]; K.boru(o,'vinil',[(47,1.9,6.6),(46.2,1.2,8),(46.6,.7,9.2)],.6,'3a9aa0',16,5); [K.sil(o,'metal',(x,1.3,z),.05,1.3,'f0c040',8) for x,z in((48.4,6.4),(52,6.5),(50,8.6))]
+# saklanma yerleri
+sanduka(o,31.2,25.8,14,'d8283c','f0e0c0',1.7); sanduka(o,33.2,26.8,-20,'2a9ab0','f0e0c0',1.0); sanduka(o,30.2,23.6,30,'f0b820','8a3aa0',.9); sanduka(o,31.4,25.7,40,'8a3aa0','f0c040',.7,y=1.7); K.kart.append(('kabin',31.2,25.8,32.6,24.6,'n.kutu'))
+dolap(o,43.6,27.7,180,3,'6a4a90'); K.kart.append(('kabin',43.6,27.6,43.6,26.6,'n.dolap')); fotokabin(o,30.0,8.0,45,'foto2'); K.kart.append(('kabin',30.0,8.0,31.2,9.2,'n.foto'))
+perde(o,(48.2,27.5),(50.6,27.5),.05,3.0,'2a4a90',7,dal=.14); K.kut(o,'metal',(49.4,3.05,27.5),(1.3,.03,.03),'d8b050'); K.kart.append(('kabin',49.4,27.75,49.4,26.4,'n.perde')); K.torna(o,'vinil',(36.2,.8,7.2),[(.78,-1.4),(.8,-1.4),(.8,1.4),(.78,1.4)],'58a848',22,rot(z=90)); K.torna(o,'vinil',(36.2,.8,7.2),[(.77,1.4),(.77,-1.4)],'3a7a30',22,rot(z=90)); K.carp(34.8,6.3,37.6,8.0,0,1.6); K.kart.append(('kabin',36.2,7.2,38.4,7.4,'n.tunel'))
+K.kart.append(('kabin',-17.4,20.6,-16.4,19.4,'n.foto'))
+bufe(o,33.6,16.2,30,'d83a50','f0c040'); 
+for x,z in((33,10),(33,20),(40,8.6),(40,16.8),(40,25),(47.6,22),(48,12.6)): sarkit(o,x,3.9,z,5,14,'ffd0a0')
+K.lamba((50,3.0,8.4),'ff4a90',7,'A',.3); K.lamba((46.2,2.7,16.8),'ffb070',5,'A',.2); K.lamba((33,3,24),'8a60ff',5,'A',.3); neon(o,(55.96,3.9,9),(.02,.03,2.6),'ff3a80',5); neon(o,(42,4.9,27.96),(12,.03,.02),'ffa030',6)
+for a,b in(((28.6,4.6,8),(55.8,4.6,14)),((28.6,4.6,26),(55.8,4.6,20)),((36,4.8,6.2),(36,4.8,27.8)),((46,4.8,6.2),(46,4.8,27.8))): flama(o,a,b,24,.6)
+[balonlar(o,*q) for q in((30.6,12,8,2.7),(43.4,10.6,6,2.4),(44.2,23.4,6,2.5),(51.2,23.4,8,2.7),(36.8,18.4,5,2.3))]
+for a,p,n,b,d in(('saklan',(28.4,2.0,11.2),DO,2.0,-2),('harrow',(37.6,2.6,28),KU,2.4,2),('y_mutlu',(35,2.6,6),GU,3.8,-2),('aile',(56,2.4,24.4),BA,2.0,3),('gunes',(41.6,2.3,6),GU,1.8,-4),('a_harrow',(28.4,2.1,22.8),DO,1.8,2),('ak2',(47,2.2,28),KU,.01,0),('pasta',(40.2,2.2,28),KU,.01,0),('pasta',(44,2.4,6),GU,1.7,3)): b>.1 and rs(o,a,p,n,b,d)
+izler(o,31,17,45,17,92); [rs(o,a,p,Z,b,d) for a,p,b,d in(('gol',(43.6,0,14.6),1.8,0),('sic2',(35,0,16.8),1.8,0),('ayak',(49.4,0,20),1.5,40))]; konfeti(o,140,45,17,8); copler(o,40,30,54,11,27); silgi(o,34,24,5,1); silgi(o,44,25,5,1); hoparlor(o,(55.7,4.4,26.8),(-1,-.5,-.6))
+# ================ NEON TIDE ATARI SALONU
+K.esik('atari',28,28.4,-1,3,3.2,'x','ahsap'); o='atari'; K.oda(o,28.4,46,-3.6,5.6,4,'hali','siva','beton',dict(b=[(-1,3,0,3.2)]),('panel',.9,'2a2060'),rz='5a4a9a',rd='4a4a7a',rt='303048',yog=10)
+CK=('c02a48','2a6ac0','d89020','6a2a90','2a9a6a'); [atari(o,31.4+i*1.0,-3.1,0,CK[i%5],i) for i in range(4)]; [atari(o,38.4+i*1.0,-3.1,0,CK[(i+2)%5],i) for i in range(6)]; [atari(o,33+i*1.0,5.1,180,CK[(i+1)%5],i) for i in range(5)]; [atari(o,45.5,-1.4+i*1.0,-90,CK[i%5],i+1) for i in range(3)]
+atari(o,36.4,-3.0,0,'20b0a0',1); yer('dolap',36.4,1.35,-2.75); K.lamba((36.4,2.4,-2.0),'40ffe0',2.6,'A'); pence(o,39.6,5.05,180); pence(o,40.8,5.05,180); pence(o,42.0,5.05,180); liste('pence2',[40.8,1.1,4.5])
+K.kut(o,'ahsap',(34.6,.42,1.0),(1.25,.38,.7),'e8e8f0',yuv=.05,carp=True); K.kut(o,'vinil',(34.6,.83,1.0),(1.2,.02,.66),'a0e8ff',yuv=.01); [K.kut(o,'vinil',(34.6+s*1.26,.88,1.0),(.04,.06,.72),'d83a50') for s in(-1,1)]; [K.kut(o,'vinil',(34.6,.88,1.0+s*.71),(1.26,.06,.04),'2a6ac0') for s in(-1,1)]; [K.torna(o,'vinil',(34.6+s*.7,.85,1.1),[(.06,0),(.06,.02),(.02,.03),(.02,.07),(0,.07)],'f0c040',12) for s in(-1,1)]
+tezgah(o,42.8,1.4,-90,3.4,'8a2a90','20c0d0'); raf(o,44.9,3.9,-90,1.6,2,3,'6a2a90',True,True); [K.kut(o,'metal',(29.0+i*0,1.0,4.6-i*.0),(.3,1.0,.35),'d8a830',yuv=.03,carp=True)for i in(0,)]; rs(o,'t_bilet',(29.34,1.6,4.6),DO,.66,mat='tabelaA'); yer('bozuk',29.36,1.2,4.6); [K.sil(o,'vinil',(x,.35,z),.17,.35,('d83a50','2a6ac0','f0c040')[i%3],12) for i,(x,z) in enumerate(((36.4,-1.9),(32.4,-2.0),(40.4,-2.0),(35,3.9)))]
+neon(o,(37,3.9,-3.54),(8.4,.03,.02),'ff30c0',9); neon(o,(37,3.9,5.54),(8.4,.03,.02),'30d0ff',9); neon(o,(45.94,3.0,1),(.02,.03,3.6),'8040ff',5); [neon(o,(31+i*3.4,.05,-3.5),(1.4,.02,.02),('30ffb0','ff3080')[i%2],1.6) for i in range(0)]
+[K.kut(o,'isikB',(31+i*3.3,3.97,1),(.05,.015,3.2),('ff40a0','40e0ff','ffb040','a060ff')[i%4]) for i in range(5)]; [K.lamba((31+i*3.3,3.7,1),('ff40a0','40e0ff','ffb040','a060ff')[i%4],8,'B',.4) for i in range(5)]
+rs(o,'a_gece',(28.4,1.9,-2.4),DO,1.5,0); rs(o,'a_brine',(28.44,2,4.9),DO,.01,0); rs(o,'y_mutlu',(46,3.3,4.3),BA,.01,0); rs(o,'balina',(46,2.6,3.6),BA,1.6,-3); rs(o,'sic1',(38,0,2),Z,1.4); silgi(o,38,3,5,1); copler(o,30,29.4,45,-2,4.6); sandalye(o,38.6,1.6,130,dev=True)
+# ================ PALACE THEATRE
+K.esik('tiyatro',28,28.4,-19,-14,3.8,'x','ahsap'); o='tiyatro'; K.oda(o,28.4,62,-30,-4,10,'hali','siva','beton',dict(b=[(-19,-14,0,3.8)]),('ahsap',1.3,'5a1a24'),rz='8a1a2a',rd='7a3040',rt='4a3438',yog=8)
+for i in range(9):
+    x=34.2+i*1.42; koltuklar(o,x,-28.0,-18.9,bos=tuple(r.integers(0,14,2))); koltuklar(o,x,-14.1,-5.9,bos=tuple(r.integers(0,13,2)))
+K.kut(o,'ahsap',(56.2,.5,-17),(5.8,.5,10.4),'6a3a22',yuv=.04,carp=True); K.kut(o,'ahsap',(50.45,.52,-17),(.08,.5,10.5),'d8a830',yuv=.02); [K.torna(o,'isikB',(50.5,1.06,-26.6+i*1.2),[(0,-.06),(.08,-.03),(.09,.02),(0,.08)],'ffd890',8) for i in range(17)]
+for z0,z1,q in((-27.4,-23.4,7),(-10.6,-6.6,7)): perde(o,(51.0,z0),(51.0,z1),1.0,8.6,'9a1428',q,dal=.2)
+perde(o,(61.6,-27),(61.6,-7),1.0,8.8,'5a1030',18,dal=.2); perde(o,(50.9,-27.6),(50.9,-6.4),7.2,8.8,'c02038',20,dal=.12); K.kut(o,'ahsap',(50.7,9.1,-17),(.4,.7,12.8),'d8a830',yuv=.08); [K.kut(o,'ahsap',(50.7,5.0,s),(.45,5.0,1.2),'d8a830',yuv=.08) for s in(-28.7,-5.3)]; [K.torna(o,'siva',(50.2,1.2+i*1.9,s),[(0,-.3),(.3,-.2),(.36,0),(.3,.2),(0,.3)],'f0d890',12) for s in(-28.7,-5.3) for i in range(4)]
+rs(o,'t_tiyatro',(50.28,9.1,-17),BA,7,mat='tabelaB'); yer('sahne_t',55.0,1.0,-17); yer('sorrow',49.2,1.7,-17); K.torna(o,'metal',(49.2,0,-17),[(.4,0),(.4,.05),(.06,.1),(.06,1.4),(.2,1.5),(.2,1.54),(0,1.54)],'d8b050',18)
+# orkestra cukuru: piyano, notalar
+K.kut(o,'ahsap',(48.6,.62,-11.2),(.5,.62,.9),'141014',yuv=.03,carp=True); K.kut(o,'vinil',(48.05,.78,-11.2),(.12,.03,.75),'f0ead8'); K.kut(o,'ahsap',(48.7,1.35,-11.2),(.12,.2,.8),'141014'); [K.kut(o,'metal',(48.4,1.12,z),(.2,.012,.16),'303030',R=rot(z=40)) or K.sil(o,'metal',(48.5,.55,z),.012,.55,'303030',6) for z in(-20,-21.4,-22.8,-24.2)]
+liste('ipler',[37.0,1.25,-29.62],[45.6,1.25,-4.38],[47.6,1.25,-29.62])
+for x,y,z in Y['ipler']: s=-1 if z<-20 else 1; K.kut(o,'ahsap',(x,1.2,z+s*.2),(.4,.7,.1),'3a2016',yuv=.03); [K.boru(o,'kadife',[(x+q*.16,1.8,z),(x+q*.16,9.8,z)],.022,'d8c088',6) for q in(-1,1)]; K.lamba((x,2.6,z-s*.6),'ff6040',2.6,'A',.1); K.torna(o,'isikA',(x,2.25,z+s*.06),[(0,-.07),(.05,-.04),(.06,0),(0,.06)],'ff5030',10)
+# localar, avize
+for s,z in((-1,-29.3),(1,-4.7)):
+    for x in(35,40.6,46.2): K.torna(o,'siva',(x,4.4,z+s*.6),[(.2,-.9),(1.1,-.5),(1.5,-.1),(1.55,.0),(1.55,.9),(1.42,.9),(1.42,.05),(0,.05)],'d8b070',24); perde(o,(x-1.3,z+s*.1),(x+1.3,z+s*.1),4.4,7.2,'9a1428',6,dal=.08); K.lamba((x,4.0,z-s*.9),'ffb070',5,'B',.2)
+avize(o,41,7.4,-17,10,2.0,130); avize(o,33,7.6,-17,10,1.1,50); [spot(o,48.5,9.7,z,260,'ffe0b0',26,(.62,-.8,0)) for z in(-20,-14)]; spot(o,49.0,9.6,-17,150,'ffb0a0',13,(.55,-.85,0),0); K.lamba((57,6,-17),'ff3040',30,'A',.8); K.lamba((40,3.4,-17),'ff6a50',7,'A',.5); K.lamba((31,3,-16.5),'ffb080',7,'A',.4); [floresan(o,x,9.96,z,1.6,'x',34,'B','ffd8b0') for x in(35,44) for z in(-25,-9)]
+kaset2=[masa(o,30.2,-7,1.6,.7,1.0,'3a2016'),raf(o,29.0,-26,90,3,2,3,'5a1a24',False,True)]; serit(o,[(31.6,-19.6),(31.6,-22),(31.6,-24.4)]); serit(o,[(31.6,-13.4),(31.6,-11),(31.6,-8.6)]); saksi(o,29.4,-20.4,1.3); saksi(o,29.4,-12.6,1.3)
+for a,p,n,b,d in(('a_tallow',(28.42,2.4,-11.0),DO,.01,0),('tallow',(33,2.3,-30),GU,1.8,2),('a_tallow',(33,2.4,-4),KU,1.9,0),('ninni',(41,2.6,-4),KU,1.7,-3),('y_sus',(42.4,2.4,-30),GU,3,0),('el',(62,1.4,-17),BA,.01,0),('y_sus',(28.4,2.3,-22.6),DO,.01,0)): b>.1 and rs(o,a,p,n,b,d)
+rs(o,'g_soz',(28.44,2.6,-7.2),DO,1.7,mat='gizli'); izler(o,30,-16.5,48,-16.8,90,1.9); rs(o,'gol',(47.6,0,-15),Z,1.9); rs(o,'sic2',(44.6,0,-17.6),Z,1.8); copler(o,60,30,49,-28,-6); silgi(o,31,-11,4,.8); silgi(o,48,-26,4,.8); hoparlor(o,(50.0,8.6,-27),(-1,-.5,.4)); hoparlor(o,(50.0,8.6,-7),(-1,-.5,-.4))
+# ================ AKVARYUM LOBISI
+K.esik('akvaryum',-3.9,3.9,-32.6,-32,4.6,'z'); o='akvaryum'; K.oda(o,-14,14,-58,-32.6,7,'karo','beton','beton',dict(g=[(-3.9,3.9,0,4.6)],k=[(-2.4,2.4,0,3.0)],b=[(-56.4,-50,.9,4.6),(-47.4,-41,.9,4.6)],d=[(-56.4,-50,.9,4.6),(-47.4,-41,.9,4.6)]),('fayans',.9,'3a7a90'),rz='6a90a8',rd='4a6a7a',rt='303a44',yog=10)
+for s in(-1,1):
+    for i,(z0,z1) in enumerate(((-56.4,-50),(-47.4,-41))):
+        x0,x1=(14,16.6) if s>0 else (-16.6,-14); ck=('28b0d8','30d0a0','6a60ff','d84a90')[i*2+(s>0)]
+        K.zemin(o,'kum',x0,x1,z0,z1,.9); K.tavan(o,'isikA',x0,x1,z0,z1,4.6,L(ck)*.45,lm=False); K.duvar(o,'kaya',((x1,z0) if s>0 else (x0,z1)),((x1,z1) if s>0 else (x0,z0)),.9,4.6); K.duvar(o,'kaya',(x0,z0),(x1,z0),.9,4.6); K.duvar(o,'kaya',(x1,z1),(x0,z1),.9,4.6)
+        for q in(-1.6,1.6): K.lamba((s*15.3,4.2,(z0+z1)/2+q),ck,13,'A',.2); K.lamba((s*12.6,2.4,(z0+z1)/2+q),ck,4,'A',.4)
+        [mer(o,s*u(14.5,16.2),.88,u(z0+.5,z1-.5),u(.6,1.2)) for _ in range(8)]; [kaya(o,s*15.8,.8,(z0+z1)/2+u(-2,2),.7) for _ in(0,1)]
+        cerceve(o,'metal',(s*14,z0),(s*14,z1),.9,4.6,.07,'2a3a44',2); cam(o,(s*14,4.6,z0 if s>0 else z1),(0,0,(z1-z0)*(1 if s>0 else -1)),(0,-3.7,0),False)
+[kutup(o,s*7.4,z,1.5,6.4) for s in(-1,1) for z in(-38.4,-47)]
+def deniz_anasi(x,y,z,c):
+    K.torna(o,'isikA',(x,y,z),[(.62,-.1),(.6,.1),(.42,.34),(0,.46)],L(c)*.7,18); [K.boru(o,'isikA',[(x+math.cos(a)*.5,y-.1,z+math.sin(a)*.5),(x+math.cos(a+.4)*.42,y-.7,z+math.sin(a+.4)*.42),(x+math.cos(a)*.5,y-1.3,z+math.sin(a)*.5)],.012,L(c)*.5,4,3) for a in np.arange(8)*.785]; K.boru(o,'metal',[(x,y+.4,z),(x,7,z)],.01,'202020',4); K.lamba((x,y-.5,z),c,11,'A',.4)
+[deniz_anasi(*q) for q in((0,5.4,-36.4,'40a0ff'),(-3.4,4.9,-42.6,'c060ff'),(3.6,5.2,-43.4,'40e0d0'),(-2.8,5.1,-50.6,'40a0ff'),(3.2,4.8,-51.8,'ff60a0'))]
+tezgah(o,-10.2,-34.6,0,5.4,'2a6a80','e0e8e8'); monitor(o,(-11.4,1.36,-34.6),180,.44); rs(o,'t_bilet',(-10.2,2.9,-32.62),KU,3.2,mat='tabelaB'); raf(o,10.6,-33.0,180,5.6,2.2,4,'2a6a80',True,True); raf(o,11.4,-36.2,0,3.4,1.5,3,'e0a030'); [K.sil(o,'metal',(x,.5,-36.2),.09,.5,'9aa4a8',12,carp=.12) for x in(-3.4,-1.1,1.1,3.4)]; [K.boru(o,'metal',[(x,.85,-36.2),(x+.6,.85,-36.0)],.02,'d8b050',6) for x in(-3.4,1.1)]
+# kim kimi yer: kaideler
+liste('plaklar',*[[math.sin(a)*6.2,1.05,-51.6-math.cos(a)*3.4+1.2,a] for a in(-1.15,-.72,-.40,.40,.72,1.15)]); [K.torna(o,'fayans',(x,0,z),[(.42,0),(.42,.08),(.3,.16),(.26,.86),(.36,.95),(.36,.98),(0,.98)],'2a6a80',18,carp=.36) for x,_,z,_a in Y['plaklar']]
+K.kut(o,'metal',(0,3.5,-57.6),(3.3,.5,.4),'3a4a52',yuv=.06); rs(o,'t_derin',(0,3.5,-57.18),GU,4.6,mat='tabelaA'); yer('cene',0,0,-57.6)
+rs(o,'t_akv',(0,5.6,-57.95),GU,8,mat='tabelaA'); 
+for x,z,d in((-3.4,-39.4,90),(3.4,-39.4,90),(-11.6,-49,90),(11.6,-49,90)): bank(o,x,z,d,'3a6a80')
+saksi(o,-12.8,-39,1.4);saksi(o,12.8,-39,1.4);saksi(o,-4.6,-56.8,1.2);saksi(o,4.6,-56.8,1.2);cop(o,5.4,-34.2);arabacik(o,-5,-42.6,40);arabacik(o,8.8,-52,200,'7a2a48',True);valiz(o,1.8,-46.6,30);ayaklik(o,-5.4,-35.4,30,'a_brine');ayaklik(o,5.6,-37.4,-40,'a_kural')
+floresan(o,0,6.98,-39,2.4,'z',26,'B','90d0ff');floresan(o,0,6.98,-48,2.4,'z',26,'B','90d0ff');[floresan(o,s*10.6,6.98,z,2,'z',16,'B','90d0ff') for s in(-1,1) for z in(-37,-54)]
+for a,p,n,b,d in(('y_duyar',(13.99,2.4,-36),BA,3.6,0),('zincir',(-13.99,2.3,-37.4),DO,2.0,2),('ye',(13.99,2.3,-49.2-.0),BA,.01,0),('balina',(-8.6,2.4,-57.98),GU,2.2,-3),('ye',(8.6,2.4,-57.98),GU,2.2,3),('a_brine',(-13.99,2.4,-35),DO,1.7,0),('y_kac',(11.8,4.6,-57.98),GU,.01,0)): b>.1 and rs(o,a,p,n,b,d)
+izler(o,0,-33.4,.1,-57,2,1.9); rs(o,'gol',(1.4,0,-44),Z,2); rs(o,'g_yuz',(-13.98,2.5,-39.6),DO,.01) if 0 else rs(o,'g_ok',(-12.4,3.0,-57.97),GU,1.4,0,mat='gizli'); copler(o,50,-12,12,-56,-34); silgi(o,3,-49.6,6,1.2); silgi(o,-9.4,-43,5,1); konfeti(o,50,0,-37,4)
+# ================ TUNEL ve BUYUK TANK
+TK0,TK1=-98,-58; o='tunel'; K.odalar[o]=dict(k=(-2.4,2.4,-98.6,-58,3.2),yog=10); K.zemin(o,'metal',-2.4,2.4,TK0-.6,TK1,0,'70787c'); TM=(TK0+TK1)/2;TL=(TK1-TK0)/2
+for s in(-1,1): K.duvar(o,'metal',(s*2.4,TK0 if s>0 else TK1),(s*2.4,TK1 if s>0 else TK0),0,.55,(),'4a5a62'); K.kut(o,'metal',(s*2.37,.58,TM),(.07,.05,TL),'8a9296'); K.boru(o,'metal',[(s*2.18,.95,TK0+.4),(s*2.18,.95,TK1-.4)],.03,'c8a040',8); K.engel.append([s*2.4-(.5 if s<0 else 0),TK0-.6,s*2.4+(.5 if s>0 else 0),TK1,0,3.4]); K.kut(o,'isikB',(s*2.28,.08,TM),(.02,.02,TL),'50c8ff')
+R_=2.4;yay=lambda R_,n,z,cy=.55:[(math.cos(a)*R_,cy+math.sin(a)*R_*1.02,z) for a in np.linspace(0,math.pi,n)]
+for i in range(15): z=TK1-.15-i*(2*TL-.3)/14; K.boru(o,'metal',yay(2.44,17,z),.08,'5a6a72',8)
+A=np.linspace(0,math.pi,17); V=[];N=[];U=[];I=[]
+for j,z in enumerate(np.linspace(TK1,TK0,19)):
+    for a in A: V.append((math.cos(a)*2.4,.55+math.sin(a)*2.45,z));N.append((-math.cos(a),-math.sin(a),0));U.append((a*2,z))
+for j in range(18):
+    for i in range(16): k=j*17+i;q=[(k,k+1,k+18),(k,k+18,k+17)]; I+=[(b[0],b[2],b[1]) for b in q]
+K.ag(o,'cam_tunel',V,N,U,I); [K.lamba((0,2.6,z),'60d0ff',3.4,'B',.2) for z in(-64,-73,-83,-92)]
+rs(o,'el',(1.2,0,-72),Z,.6,40); izler(o,0,-59,0,-68,2,1.8); bank(o,-1.9,-70,90,'3a4a52'); bank(o,1.9,-84,90,'3a4a52'); arabacik(o,1.4,-79,20,'2a4a78',True); valiz(o,-1.6,-88.4,80); silgi(o,1.0,-65.6,3,.4); silgi(o,-1.0,-93,3,.4); copler(o,16,-1.6,1.6,-96,-60)
+o='tank'; K.odalar[o]=dict(k=(-30,30,-98,-58,16),yog=2.5); K.zemin(o,'kum',-30,30,-98,-58,-5.5,'9ab0a0'); K.duvar(o,'kaya',(-30,-98),(30,-98),-5.5,16,[(27.6,32.4,-1,3.6)],'6a8a90'); K.duvar(o,'kaya',(30,-98),(30,-58),-5.5,16,(),'6a8a90'); K.duvar(o,'kaya',(30,-58),(-30,-58),-5.5,16,[(27.6,32.4,-1,3.6)],'6a8a90'); K.duvar(o,'kaya',(-30,-58),(-30,-98),-5.5,16,(),'6a8a90')
+K.yuzey(o,'su_yuz',(-30,14.2,-58),(60,0,0),(0,0,-40),lm=False,bol=99); K.kut(o,'beton',(0,-.35,TM),(2.7,.33,TL),'5a6468'); [K.kut(o,'beton',(0,-3.2,z),(1.3,2.6,.6),'5a6468') for z in(-62,-71,-80,-89,-95)]
+for i in range(64): x=u(4.2,28)*(-1 if i%2 else 1);z=u(-97,-59.5); (kaya if i%3==0 else mer)(o,x,-5.55,z,u(1.4,3.6) if i%3==0 else u(1.,2.6))
+for x,z,b in((-11,-68,4.4),(12,-88,5),(-17,-90,5.6),(16,-66,4.6),(9,-76,3.4)): kaya(o,x,-5.9,z,b); mer(o,x+1,-5.5+b*.7,z,2.2); mer(o,x-1.6,-5.5+b*.5,z+1,1.8)
+# batik carsi parcalari: tankta eski atlikarinca ati, levha
+K.sil(o,'metal',(-15,-4.6,-75),1.7,3.4,'8a6a3a',18,R=rot(x=80,z=20)); K.kut(o,'ahsap',(14,-4.8,-80),(2.6,.12,1.2),'6a4a30',R=rot(x=10,z=24,y=30)); K.kut(o,'metal',(-8,-4.7,-84),(.5,1.2,.5),'c84a60',R=rot(z=60,y=20),yuv=.1)
+for x,z in((-12,-64),(12,-66),(-12,-78),(13,-80),(-12,-92),(13,-93),(0,-61),(0,-72),(0,-84),(0,-95),(23,-74),(-23,-84)): K.lamba((x,13.2,z),'1a90b8',210,'A',1.2)
+for x,z in((-7,-74),(8,-62),(6,-92),(-8,-90)): K.lamba((x,-4,z),'20c0a0',10,'A',.4)
+# ================ DERIN SALON
+K.esik('izleme',-2.4,2.4,-98.6,-98,3.0,'z','metal','metal'); o='izleme'; K.oda(o,-20,20,-126,-98.6,11,'karo','beton','beton',dict(g=[(-2.4,2.4,0,3.0)],k=[(-14,14,.8,9.6)],d=[(-114,-111,0,3)]),('fayans',1.2,'3a7088'),rz='7aa4b4',rd='7a94a4',rt='4a565e',yog=7.5); K.carp(-20,-126.5,20,-125.9,0,11)
+cerceve(o,'metal',(-14,-125.95),(14,-125.95),.8,9.6,.2,'4a5a62',5,.24)
+for i in range(6): x0=-14+i*14/3; cam(o,(x0,9.6,-126.05),(14/3,0,0),(0,-8.8,0),False)
+K.kut(o,'metal',(0,.4,-125.6),(14.2,.4,.4),'3a4a52',yuv=.05)
+for i,z in enumerate((-107,-109.8,-112.6)):
+    for x in(-7.6,7.6): K.kut(o,'ahsap',(x,.24+i*0,z),(3.6,.24,.38),'6a4a34',yuv=.03,carp=True)
+liste('vanalar',[-19.7,1.35,-105],[19.7,1.35,-104],[-19.7,1.35,-121.4])
+for (x,y,z),rr in zip(Y['vanalar'],('d8283c','f0b820','2a6ac0')):
+    s=-1 if x<0 else 1; K.sil(o,'metal',(s*19.75,1.35,z),.16,.2,rr,14,R=rot(z=90)); borular(o,[(s*19.8,0,z),(s*19.8,11,z)],.2,rr); K.kut(o,'metal',(s*19.86,2.45,z),(.08,.36,.5),'30383c',yuv=.02); acil(o,(s*19.78,3.15,z),(-s,0,0),rr,3)
+liste('manometre',*[[(-1 if x<0 else 1)*19.76,2.45,z] for x,y,z in Y['vanalar']])
+K.yontu(o,'kaya',iskelet(),8000,(0,1.2,0)); [K.boru(o,'metal',[(s*.3,11,z),(0,8.2,z)],.012,'202020',4) for s in(-1,1) for z in(-103,-107,-111,-115)]
+for z in(-102,-110,-118): floresan(o,-13,10.98,z,2.8,'x',70,'B','a8d8ff'); floresan(o,13,10.98,z,2.8,'x',70,'B','a8d8ff')
+K.lamba((0,6,-123),'2a98c8',90,'A',1.6);K.lamba((-10,5,-123.4),'2a98c8',60,'A',1.2);K.lamba((10,5,-123.4),'2a98c8',60,'A',1.2);K.lamba((0,4.4,-108),'3088b0',26,'A',.6);K.lamba((-16,3,-112),'3088b0',10,'A',.5);K.lamba((16,3,-118),'3088b0',10,'A',.5)
+for a,p,n,b,d in(('y_duyar',(-10,3.6,-98.6),KU,5.2,1),('balina',(-20,2.5,-111.4),DO,2.6,3),('ye',(-20,2.5,-115),DO,2.4,-3),('a_brine',(20,2.5,-101.6),BA,1.9,0),('y_kac',(16,2.6,-98.6),KU,2.6,0),('zincir',(20,2.4,-119),BA,2.2,2)): rs(o,a,p,n,b,d)
+rs(o,'t_derin',(0,10.3,-125.9),GU,7,mat='tabelaA'); rs(o,'g_vana',(10.4,2.6,-98.63),KU,3,mat='gizli'); rs(o,'t_bakim',(19.94,3.6,-112.5),BA,2.6,mat='tabelaA'); [rs(o,a,p,Z,b,d) for a,p,b,d in(('gol',(0,0,-119),3.6,0),('sic2',(4,0,-116),2.4,0))]; izler(o,1.6,-100,1,-116,6); saksi(o,-18.4,-100,1.6);saksi(o,18.4,-124.4,1.6);cop(o,4.2,-99.5); masa(o,-16,-99.7,2.4,.8,.8,'6a5a48'); masa(o,13,-124.4,2.0,.8,.8,'6a5a48') ; K.sil(o,'metal',(8.6,1.0,-124.2),.3,1.0,'c8a040',16,carp=.34); K.torna(o,'vinil',(8.6,2.0,-124.2),[(.3,0),(.36,.1),(.3,.4),(0,.5)],'c8a040',18); arabacik(o,-10,-117,70);arabacik(o,12,-114.6,220,'3a5a40',True);silgi(o,-4,-104,6,1.2);silgi(o,12,-120,5,1);valiz(o,-13,-103,20);copler(o,50,-18,18,-124,-100)
+o='derin'; K.odalar[o]=dict(k=(-34,34,-164,-126.4,20),yog=2.2); K.zemin(o,'kum',-34,34,-164,-126.1,-7,'8aa0a0'); K.duvar(o,'kaya',(-34,-164),(34,-164),-7,20,(),'5a7a88'); K.duvar(o,'kaya',(34,-164),(34,-126.1),-7,20,(),'5a7a88'); K.duvar(o,'kaya',(-34,-126.1),(-34,-164),-7,20,(),'5a7a88')
+K.yuzey(o,'su_yuz',(-34,17.6,-126.1),(68,0,0),(0,0,-37.9),lm=False,bol=99)
+for i in range(40): x=u(-32,32);z=u(-163,-131); (kaya if i%3==0 else mer)(o,x,-7.05,z,u(1.8,5) if i%3==0 else u(1.5,3.4))
+K.sil(o,'metal',(-15,-5.4,-138),1.9,3.8,'8a6a3a',18,R=rot(x=80,z=20)); kablolar(o,(10,18,-140),(15,-6,-146),4,0,.09,.8)
+for x,z in((-18,-138),(18,-138),(0,-150),(0,-133),(-21,-156),(21,-156)): K.lamba((x,17,z),'1468a0',310,'A',1.5)
+# ================ BAKIM KORIDORU
+K.esik('bakim',20,20.4,-114,-111,3,'x','metal','metal'); o='bakim'; K.oda(o,20.4,62,-118,-106,5,'metal','beton','beton',dict(b=[(-114,-111,0,3)],d=[(-113.2,-110.8,0,2.6)]),('panel',1.5,'8a6a4a'),rz='606a6a',rd='6a6a64',yog=8)
+for z,y,q,rr in((-117.5,4.3,.24,'8a3a2a'),(-117.6,3.6,.14,'4a6a70'),(-106.5,4.5,.2,'7a7a40'),(-106.4,3.8,.12,'8a8a86')): borular(o,[(20.5,y,z),(61.9,y,z)],q,rr)
+for x,z0,z1 in((26,-118,-111.6),(31.4,-113,-106),(37,-118,-112.4),(37,-109.2,-106),(42.6,-115,-108.6),(48.4,-118,-114.4),(48.4,-111.6,-106),(54,-116,-109)):
+    zc=(z0+z1)/2;n=max(1,int((z1-z0)/1.7)); K.kut(o,'metal',(x,1.1,zc),(.55,1.1,(z1-z0)/2),('5a7a70','7a5a40','4a5a6a')[int(x)%3],yuv=.05,carp=True); [K.sil(o,'metal',(x,2.6,z0+(i+.5)*(z1-z0)/n),.42,.4,'9a4a2a',14) for i in range(n)]; borular(o,[(x,3.0,zc),(x,5,zc)],.12,'8a8a86')
+for x in(23,29,34.4,40,45.6,51.4,57,60.6): floresan(o,x,4.98,-112,1.4,'x',10,'B','d8f0ff'); acil(o,(x+1.2,3.2,-106.02),KU,'ff2010',6); acil(o,(x-.6,3.2,-117.98),GU,'ff2010',4)
+rs(o,'y_kac',(29,2.6,-118),GU,3.2,0); rs(o,'ak1',(40,2.5,-106),KU,2.2); rs(o,'el',(45.4,1.8,-118),GU,.8,-15); rs(o,'g_ok',(23,2.4,-118),GU,1.8,mat='gizli'); rs(o,'y_cikis',(57.6,2.6,-118),GU,3); kablolar(o,(34,4.9,-116),(41,4.9,-108),7,1.0); kablolar(o,(50,4.9,-108),(58,4.9,-116),6,1.0); varil(22.6,-117,'9a4a2a'); varil(33.6,-107,'3a6a70'); varil(60.6,-107,'c8a020'); varil(60.4,-117.2,'9a4a2a')
+for ad in('bakim','depo'):   # asansor
+    x0,x1=(62.4,65.2) if ad=='bakim' else (100.8,103.6); zc=-112 if ad=='bakim' else 0; K.zemin(ad,'metal',x0,x1,zc-1.2,zc+1.2,0,'909898'); K.tavan(ad,'metal',x0,x1,zc-1.2,zc+1.2,2.6,'909898'); K.duvar(ad,'panel',(x0,zc-1.2),(x1,zc-1.2),0,2.6,(),'a8b0b0'); K.duvar(ad,'panel',(x1,zc+1.2),(x0,zc+1.2),0,2.6,(),'a8b0b0'); b_=ad=='bakim'
+    if b_: K.duvar(ad,'ayna',(x1,zc-1.2),(x1,zc+1.2),0,2.6,(),'b0b8c0',lm=False); K.esik(ad,62,62.4,zc-1.2,zc+1.2,2.6,'x','metal','metal')
+    else: K.duvar(ad,'ayna',(x0,zc+1.2),(x0,zc-1.2),0,2.6,(),'b0b8c0',lm=False); K.esik(ad,103.6,104,-1.2,1.2,2.6,'x','metal','metal')
+    floresan(ad,(x0+x1)/2,2.58,zc,.9,'x',5,'A','ffe8c8'); K.engel+= [[x0,zc-1.7,x1,zc-1.2,0,3],[x0,zc+1.2,x1,zc+1.7,0,3],[x1,zc-1.2,x1+.5,zc+1.2,0,3] if b_ else [x0-.5,zc-1.2,x0,zc+1.2,0,3]]; rs(ad,'y_gul',((x0+x1)/2,1.6,zc-1.2),GU,1.4)
+# ================ KOSTUM KASASI
+o='depo'; K.oda(o,104,132,-12,12,6,'beton','siva','beton',dict(b=[(-1.2,1.2,0,2.6)],d=[(-1.6,1.6,0,3)]),('panel',1.2,'6a5a70'),rd='8a8490',yog=8)
+for zz in(-9.4,-6,-2.8,2.8,6,9.4):
+    K.boru(o,'metal',[(106,2.25,zz),(129.6,2.25,zz)],.035,'9aa0a0',8); [K.boru(o,'metal',[(106+i*3.93,6,zz),(106+i*3.93,2.25,zz)],.015,'9aa0a0',5) for i in range(7)]
+    for i in range(16):
+        x=106.7+i*1.48
+        if abs(zz)<3 and i in(5,10): continue
+        if zz==9.4 and i==12: yer('ines',x,2.0,zz); continue
+        if abs(zz)<3 and i in(2,8,13): liste('oynak',[x,zz,i]); continue
+        askili(o,x+u(-.12,.12),zz,(0 if zz<0 else 180)+u(-25,25),2.25,i+int(abs(zz)))
+K.carp(106,-9.7,129.6,-9.1,.3,2.2);K.carp(106,9.1,129.6,9.7,.3,2.2)
+for i,x in enumerate((108,113,118,123,128.4)): [floresan(o,x,5.98,z,1.4,'x',(6,9)[i%2],'A','c8b0ff' if (i+(z>0))%3 else 'ff6050') for z in(-5,5)]
+yer('ayna_d',131.7,0,8.2); K.kut(o,'metal',(131.9,1.7,8.2),(.05,1.4,1.0),'c8a040',yuv=.02); spot(o,Y['ines'][0],5.8,8.6,34,'d0b0ff',18,(0,-1,.12),0)
+[kasa_kutu(o,*q[:2],q[2],don=q[3]) for q in((105,10.8,1.1,8),(105,-10.8,1.0,-9),(130.8,-10.6,1.2,15),(130.6,4.4,.8,30),(105.2,4.6,.7,12))]; [sanduka(o,*q) for q in((105.4,-4.6,20,'6a2a90','f0c040',.8),(130.8,-4.6,-14,'d8283c','f0e0c0',.8))]; kablolar(o,(124,5.9,-1),(131.9,4.6,1),6,.5)
+for a,p,n,b,d in(('y_bak',(118,3.4,-12),GU,4.6,0),('sayi',(110,2.0,12),KU,2.2,2),('kardes',(126,2.4,12),KU,2,-3),('y_214',(118,3.6,12),KU,4.4,0),('goz',(132,2.4,-6),BA,2.4,3)): rs(o,a,p,n,b,d)
+rs(o,'g_ines',(121.6,2.2,11.97),KU,1.8,mat='gizli'); izler(o,105,0,131,0,90,2.0); rs(o,'t_arsiv',(131.95,3.5,0),BA,3.2,mat='tabelaA'); copler(o,40,106,130,-11,11); silgi(o,112,1,5,1); silgi(o,124,-1,5,1)
+# ================ ARSIV
+K.esik('arsiv',132,132.4,-1.6,1.6,3,'x','metal','metal'); o='arsiv'; K.oda(o,132.4,152,-9,9,4.6,'ahsap','siva','beton',dict(b=[(-1.6,1.6,0,3)],d=[(-1.6,1.6,0,3)]),('ahsap',1.3,'3a3430'),rz='9a8a7a',rd='8a8274',rt='5a544e',yog=9)
+[dosya(o,134+i*1.62,8.6,180,3,('6a7468','5a5a50')[i%2],(1,2) if i==4 else None) for i in range(9)]; [dosya(o,133.0,-7.6+i*1.6,90,3) for i in range(3)]; [dosya(o,151.4,3.2+i*1.7,-90,3,'5a5a50') for i in range(3)]
+K.kut(o,'ahsap',(141,1.75,-8.92),(4.4,1.1,.05),'6a4a30',yuv=.03); K.kut(o,'kadife',(141,1.75,-8.86),(4.2,.95,.02),'7a5a3a',yuv=.02); liste('fotolar',*[[137.8+i*1.6,1.85,-8.82] for i in range(5)]); spot(o,141,4.5,-6.8,34,'ffd8a0',44,(0,-.75,-.66),0); masa(o,141,-6.2,4.2,.9,.8,'6a4a30')
+K.kut(o,'metal',(144.6,1.18,3.4),(.32,.18,.22),'4a4e54',yuv=.03); masa(o,144.6,3.4,1.1,.8,1.0,'5a4a3a'); [K.torna(o,'metal',(144.6+s*.28,1.62,3.4),[(.24,-.02),(.24,.02),(.03,.02),(.03,-.02),(.24,-.02)],'a0a4a8',18,rot(x=90)) for s in(-1,1)]; yer('projektor',144.6,1.25,3.4); K.kut(o,'vinil',(134.3,2.3,4.6),(.03,1.2,1.8),'f0ece0',yuv=.01) if 0 else None; K.yuzey(o,'vinil',(134.0,3.6,6.4),(0,0,-3.6),(0,-2.4,0),'f0ece0',lm=False); K.kut(o,'metal',(133.97,3.66,4.6),(.05,.05,1.9),'303030'); K.kut(o,'metal',(133.97,1.16,4.6),(.05,.03,1.9),'303030'); yer('film',134.04,2.4,4.6)
+masa(o,148.6,-5.6,1.8,.9,.78,'5a3a26',don=0); monitor(o,(148.6,1.04,-5.8),0,.46); K.torna(o,'isikA',(149.3,1.2,-5.5),[(.13,0),(.09,.14),(0,.14)],'60ff90',14); K.sil(o,'metal',(149.3,.98,-5.5),.012,.2,'c8a040',8); K.lamba((149.1,1.3,-5.1),'a0ffb0',4.6,'A'); K.lamba((144,2.6,0),'ffc080',7,'A',.4); [sarkit(o,x,3.2,z,4.6,7,'ffb060','A',.16) for x,z in((137,1),(146,-1))]; K.lamba((151,3.6,0),'ff3020',5,'A',.2)
+yer('sabine',148.2,.8,-5.4); [kasa_kutu(o,*q[:2],q[2],don=q[3]) for q in((133.6,-8,.0+.7,10),(151,-8.2,.8,-12),(147,7.2,.0+.5,20))]; [K.kut(o,'kadife',(u(134,150),.02+i*.0004,u(-5,7)),(.15,.004,.11),('e0d0a0','d8c890','c8b880')[i%3],R=rot(y=u(0,180)),yuv=.002) for i in range(44)]
+for a,p,n,b,d in(('ninni',(152,2.4,-4.4),BA,1.9,3),('solace',(136,2.3,-9),GU,.01,0),('kardes',(135,2.2,-9),GU,1.5,-3),('a_ay',(147.6,2.4,-9),GU,1.5,0)): b>.1 and rs(o,a,p,n,b,d)
+rs(o,'g_deniz',(152,2.5,7.9-.6),BA,.01,mat='gizli') if 0 else None; rs(o,'t_gul',(151.94,3.6,0),BA,3,mat='tabelaA'); silgi(o,138,2.6,5,1)
+# ================ BESIK (SOLACE)
+o='besik'; CX,RR=172,18; K.odalar[o]=dict(k=(153.6,190.4,-18.4,18.4,18),yog=5.5); NN=24; pt=lambda R_,a:(CX+math.cos(a)*R_,math.sin(a)*R_)
+K.esik(o,152,CX-17.7,-1.6,1.6,3,'x','metal','metal')
 def halka(m,r0,r1,y,yon,renk,lm=True):
     V=[];U=[];I=[]
     for i in range(NN*2+1):
         a=i/NN/2*6.28319
-        for q in np.linspace(r0,r1,7): x,z=pt(q,a);V.append((x,y,z));U.append((x/OLC[m],z/OLC[m]))
+        for q in np.linspace(r0,r1,9): x,z=pt(q,a);V.append((x,y,z));U.append((x/OLC[m],z/OLC[m]))
     for i in range(NN*2):
-        for j in range(6): k=i*7+j;q=[(k,k+7,k+8),(k,k+8,k+1)];I+=q if yon<0 else [(b[0],b[2],b[1]) for b in q]
+        for j in range(8): k=i*9+j;q=[(k,k+9,k+10),(k,k+10,k+1)];I+=q if yon<0 else [(b[0],b[2],b[1]) for b in q]
     K.ag(o,m,V,np.tile((0,yon,0),(len(V),1)),U,I,renk)
-halka('metal',4.6,15,0,1,'8a90a0'); halka('beton',0.1,15,14,-1,'50505c'); K.torna(o,'metal',(CX,0,0),[(4.6,-.25),(4.75,0),(4.75,.06),(4.6,.06)],'c8a040',48); K.torna(o,'kablo',(CX,-9,0),[(4.6,9),(4.6,0),(0,0)][::-1],'8a8a90',40,R=None) if 0 else None
+CU=5.4; halka('metal',CU,RR,0,1,'8a90a0'); halka('beton',0.1,RR,18,-1,'50505c'); K.torna(o,'metal',(CX,0,0),[(CU,-.25),(CU+.16,0),(CU+.16,.06),(CU,.06)],'c8a040',48)
 for i in range(NN):
-    a0,a1=(i-.5)/NN*6.28319+math.pi,(i+.5)/NN*6.28319+math.pi; A0,A1=pt(RR,a0),pt(RR,a1); W=math.dist(A0,A1); dl=[(W/2-1.6,W/2+1.6,0,3)] if i==0 else []; K.duvar(o,'panel',A0,A1,0,4.5,dl,'9a9ab0'); K.duvar(o,'kablo' if i%2 else 'panel',A0,A1,4.5,14,(),'b0b0c0' if i%2 else '8a8a9c')
+    a0,a1=(i-.5)/NN*6.28319+math.pi,(i+.5)/NN*6.28319+math.pi; A0,A1=pt(RR,a0),pt(RR,a1); W=math.dist(A0,A1); dl=[(W/2-1.6,W/2+1.6,0,3)] if i==0 else []; K.duvar(o,'beton',A0,A1,0,5,dl,'7a7696'); K.duvar(o,'kablo' if i%2 else 'beton',A0,A1,5,18,(),'b0b0c0' if i%2 else '8a8a9c')
     m=pt(RR,(a0+a1)/2); am=(a0+a1)/2
-    if i: K.engel.append([m[0]+math.cos(am)*.3,m[1]+math.sin(am)*.3,.3,W/2+.05,-am,0,14])
-    if i%2==0 and i: R=rot(y=-math.degrees(am)-90); monitor(o,(CX+math.cos(am)*14.4,6.2+(i%4)*.6,math.sin(am)*14.4),-math.degrees(am)-90,2.6,'ekran_yuz',(0,0,1,1),12)
-    K.kut(o,'metal',(CX+math.cos(a0)*14.9,7,math.sin(a0)*14.9),(.16,7,.2),'30303a',R=rot(y=-math.degrees(a0)))
-for i in range(3): q=pt(RR-.4,(i+.5)*2.0944+math.pi/3+.3)
-for i in range(30):   # orta kablo gövdesi
-    a=i/30*6.28;R0=u(1.2,3.4);P=[(CX+math.cos(a+k*.25)*R0*f,y,math.sin(a+k*.25)*R0*f) for k,(y,f) in enumerate(((-9,1.),(-3,.8),(1.5,.55),(5.5,.5),(9.5,.8),(14,1.6)))]; K.boru(o,'kablo' if i%3 else 'vinil',P,u(.1,.32),('5a5a60','3a1418','1a2a3a')[i%3],8,5)
-K.torna(o,'isikA',(CX,-6,0),[(4.4,0),(0,.001)],'5a0408',24); K.lamba((CX,-3.5,0),'ff1c0c',130,'A',1.5); [K.lamba((CX+math.cos(a)*5.6,1.2,math.sin(a)*5.6),'ff2814',5,'A',.4) for a in np.arange(6)*1.047]; K.torna(o,'beton',(CX,-6,0),[(4.6,6),(4.6,0)],'50505a',30)
-K.kart.append(('daire',CX,0,4.8,0,1))
-GA=[math.radians(q) for q in(-105,0,105)]; K.yer['guc']=[]
-for a in GA:
-    x,z=pt(12.6,a); K.yer['guc'].append([x,1.5,z,a]); K.torna(o,'metal',(x,0,z),[(.9,0),(.9,.3),(.6,.5),(.6,.8),(.75,.9),(.75,1.0),(0,1.0)],'50565e',20,carp=.85); K.torna(o,'metal',(x,2.1,z),[(0,0),(.75,0),(.75,.12),(.55,.3),(.3,3),(.3,11.9)],'50565e',20); K.lamba((x,1.6,z),'40d0ff',22,'A',.4); kablolar(o,(x,3,z),(CX+math.cos(a)*3,9,math.sin(a)*3),4,1.5,.05)
-for i,q in enumerate((-150,-62,-35,35,62,150,-128,128)):   # siper: sunucu dolaplari
-    a=math.radians(q);R_=9.2 if i<6 else 8.2;x,z=pt(R_,a);R=rot(y=-q); K.kut(o,'metal',(x,1.25,z),(.42,1.25,.95),'22242a',R=R,yuv=.03); K.engel.append([x,z,.46,1.0,-a,0,2.5])
+    if i: K.engel.append([m[0]+math.cos(am)*.3,m[1]+math.sin(am)*.3,.3,W/2+.05,-am,0,18])
+    else: [K.engel.append([*pt(RR+.3,am+s*(1.6+(W/2-1.6)/2+.02)/RR),.3,(W/2-1.6)/2+.02,-am,0,18]) for s in(-1,1)]
+    if i%2==0 and i: monitor(o,(CX+math.cos(am)*17.3,7.4+(i%4)*.9,math.sin(am)*17.3),-math.degrees(am)-90,3.2,'ekran_yuz',(0,0,1,1),12)
+    K.kut(o,'metal',(CX+math.cos(a0)*17.9,9,math.sin(a0)*17.9),(.18,9,.22),'30303a',R=rot(y=-math.degrees(a0)))
+for i in range(34):
+    a=i/34*6.28;R0=u(1.4,4.0);P=[(CX+math.cos(a+k*.25)*R0*f,y,math.sin(a+k*.25)*R0*f) for k,(y,f) in enumerate(((-11,1.),(-7,.8),(-4.2,.55),(-2.4,.3)))]; K.boru(o,'kablo' if i%3 else 'vinil',P,u(.1,.34),('5a5a60','3a1418','1a2a3a')[i%3],8,5)
+    P=[(CX+math.cos(a+k*.25)*R0*f,y,math.sin(a+k*.25)*R0*f) for k,(y,f) in enumerate(((11.6,.35),(13.4,.6),(15.4,1.2),(18,2.2)))]; K.boru(o,'kablo' if i%3 else 'vinil',P,u(.08,.24),('5a5a60','3a1418','1a2a3a')[i%3],7,4)
+K.torna(o,'isikA',(CX,-7,0),[(CU-.2,0),(0,.001)],'5a0408',24); K.lamba((CX,-4,0),'ff1c0c',170,'A',1.5); [K.lamba((CX+math.cos(a)*6.6,1.2,math.sin(a)*6.6),'ff2814',7,'A',.4) for a in np.arange(6)*1.047]; K.torna(o,'beton',(CX,-7,0),[(CU,7),(CU,0)],'50505a',30); K.kart.append(('daire',CX,0,CU+.25,0,1)); yer('merkez',CX,0,0)
+for q in(-105,0,105):
+    a=math.radians(q); x,z=pt(15.2,a); liste('guc',[x,1.5,z,a]); K.torna(o,'metal',(x,0,z),[(.9,0),(.9,.3),(.6,.5),(.6,.8),(.75,.9),(.75,1.0),(0,1.0)],'50565e',20,carp=.85); K.torna(o,'metal',(x,2.1,z),[(0,0),(.75,0),(.75,.12),(.55,.3),(.3,3),(.3,15.9)],'50565e',20); K.lamba((x,1.6,z),'40d0ff',26,'A',.4); kablolar(o,(x,3,z),(CX+math.cos(a)*3,13,math.sin(a)*3),4,1.5,.05)
+for i,q in enumerate((-152,-128,-70,-38,38,70,128,152,-14,14)):
+    a=math.radians(q);R_=(11.2,9.4)[i%2] if i<8 else 11.0;x,z=pt(R_,a);R=rot(y=-q); K.kut(o,'metal',(x,1.35,z),(.46,1.35,1.1),'22242a',R=R,yuv=.03); K.engel.append([x,z,.5,1.15,-a,0,2.7])
     for s in(1,-1):
-        for j in range(9): K.kut(o,'isik0',v3(x,.35+j*.24,z)+R@v3(s*.425,0,0),(.004,.08,.82),'0a0a0c',R=R,yuv=.002); [K.kut(o,'isikA',v3(x,.35+j*.24,z)+R@v3(s*.43,.03,u(-.7,.7)),(.004,.012,.016),('30ff70','ff3020','30a0ff')[r.integers(3)],R=R,yuv=.002) for _ in range(3)]
-for a in np.arange(8)*.785+.4: x,z=pt(13.8,a);acil(o,(x,4.4,z),(-math.cos(a),0,-math.sin(a)),'ff2414',26)
-for i in range(8): a=i*.785;K.lamba((CX+math.cos(a)*9,12.5,math.sin(a)*9),'9aa0ff',95,'B',.5)
-for i in range(9): a=u(0,6.28);b=a+u(.6,1.8);kablolar(o,(CX+math.cos(a)*14,u(9,13),math.sin(a)*14),(CX+math.cos(b)*u(2,14),13.5,math.sin(b)*8),3,2.5,.06)
-K.resim(o,'y_gul',(CX+7,0,.0),(0,1,0),3.6,90); K.resim(o,'gol',(CX-8,0,3),(0,1,0),3); K.resim(o,'sic2',(CX+2,0,8.5),(0,1,0),2.4); K.resim(o,'sic1',(CX-1,0,-8.5),(0,1,0),2.4)
-K.torna(o,'metal',(CX,11.4,0),[(7.0,0),(7.3,0),(7.3,.2),(7.0,.2),(7.0,0)],'6a7078',48)
-# ---------------- NESNELER (hareketli)
+        for j in range(9): K.kut(o,'isik0',v3(x,.38+j*.26,z)+R@v3(s*.465,0,0),(.004,.08,.95),'0a0a0c',R=R,yuv=.002); [K.kut(o,'isikA',v3(x,.38+j*.26,z)+R@v3(s*.47,.03,u(-.85,.85)),(.004,.012,.016),('30ff70','ff3020','30a0ff')[r.integers(3)],R=R,yuv=.002) for _ in range(3)]
+for a in np.arange(8)*.785+.4: x,z=pt(16.8,a);acil(o,(x,4.9,z),(-math.cos(a),0,-math.sin(a)),'ff2414',36)
+for i in range(8): a=i*.785;K.lamba((CX+math.cos(a)*11,16,math.sin(a)*11),'9aa0ff',150,'B',.5)
+for i in range(10): a=u(0,6.28);b=a+u(.6,1.8);kablolar(o,(CX+math.cos(a)*17,u(11,17),math.sin(a)*17),(CX+math.cos(b)*u(4,16),17.6,math.sin(b)*10),3,2.5,.06)
+[rs(o,a,p,Z,b,d) for a,p,b,d in(('y_gul',(CX-10,0,0),4.2,90),('gol',(CX-8,0,5),3,0),('sic2',(CX+2,0,10.5),2.6,0),('sic1',(CX-1,0,-10.5),2.6,0),('gol',(CX+10,0,-4),2.4,0))]; K.torna(o,'metal',(CX,15.0,0),[(9.0,0),(9.3,0),(9.3,.24),(9.0,.24),(9.0,0)],'6a7078',48)
+# ================ TOPLANACAKLAR
+liste('kaset',['k2',-30.35,1.12,11.9,2],['k3',-31.05,1.12,-11.3,2],['k4',36.6,.80,21.4,2],['k5',29.7,1.04,-6.9,2],['k6',-12.0,1.12,-34.4,3],['k7',-15.2,.84,-99.6,3],['k8',142.6,.84,-6.1,5])
+liste('ani',[-4.5,.56,50.4],[-13.35,1.19,41.35],[-4.3,.62,-11],[7.9,1.12,25.4],[-39.5,.62,-2.0],[-30.4,1.12,12.4],[-31.0,1.12,-12.7],[33.2,1.04,26.8],[30.8,1.04,-7.0],[-8.4,1.12,-34.6],[13.6,.84,-124.4],[147.9,.82,-5.6])
+liste('gazoz',[-14.4,1.08,3.3],[15.1,1.08,8.9],[41.6,.79,12.0],[-51.4,.02,24.4],[9.4,.02,-34.4],[-16.8,.84,-99.6],[105.2,.72,4.6])
+liste('sargi',[5.35,.8,44.75],[-35.8,.62,-2.3],[45.4,.02,-27],[-36.6,.02,-28.6],[11.2,.02,-56.6],[14.2,.84,-124.5],[133.6,.72,-8.0])
+liste('kurmali',[-37.0,.62,4.0],[-33.4,1.0,14.4],[32.5,1.09,16.4],[44.8,.92,1.0]); liste('flas',[5.3,1.12,25.3],[-46.0,.02,-27.6],[43.4,1.1,.4])
+liste('jeton',[-17.9,.02,30.7],[8.8,.02,12.8],[-10.2,.47,4.6],[20.0,.02,19.4],[29.6,.02,3.6],[-24.2,.02,-2.6],[40.4,.79,21.7],[-34.2,.02,21.2],[6.9,.47,21.1],[16.2,.02,-10.4],[-40.6,.02,-18.6],[43.2,1.1,2.6])
+liste('kamera',[-5.7,2.95,43],[5.7,2.95,50.4],[1.8,2.75,32.9],[-13.6,3.2,33.4],[-22.6,4.4,17.6],[22.6,4.4,17],[-22.6,4.4,-16.4],[22.6,4.4,-16.4],[-4.6,4.4,26.9],[4.8,4.4,26.9],[-22.6,4.4,1],[22.6,4.4,1],[-28.8,5.4,29.4],[-28.8,4.4,-29.6],[28.8,4.4,27.6],[28.8,3.6,5.2],[28.9,7,-29.6],[13.6,5.6,-33],[-13.6,5.6,-57.4],[-19.6,7,-99],[19.6,7,-125],[61.4,4.4,-106.4],[131.4,5.2,11.4],[151.4,4.1,8.4])
+liste('pusu',[-25.4,6.4,18],[25.4,6.4,17],[-25.2,6.4,-6],[25.2,6.4,-9],[0,6.4,29.4],[-16,6.4,-29.4],[17,6.4,-29.4],[0,12.4,-19],[-8,12.4,8],[8,12.6,-4],[-50,4.6,27],[-46,3.9,-9],[51,3.6,24.6],[33.6,7.4,-8],[44,3.1,4.6],[0,2.3,32.8],[-11.4,2.7,38],[-11,5.6,-46],[11,5.4,-37],[-16,8.4,-122],[16,8.2,-101],[58.6,3.8,-108],[128,4.6,-8],[108,4.6,8],[136,3.6,-7])
+# ================ HAREKETLI NESNELER
 def nes(ad): K.hedef='n:'+ad
-nes('kapi'); K.kut('','metal',(.65,1.08,0),(.65,1.08,.03),'4a7a80',yuv=.012); [K.kut('','metal',(.65,y,s*.034),(.5,.36,.006),'5a8a90',yuv=.005) for y in(.6,1.6) for s in(1,-1)]; [K.boru('','metal',[(1.18,1.02,s*.03),(1.18,1.02,s*.08),(1.05,1.02,s*.08)],.012,'d0d0c8',6) for s in(1,-1)]; K.resim('','t_personel',(.65,1.9,.03),(0,0,1),.8)
+nes('kapi'); K.kut('','metal',(.65,1.08,0),(.65,1.08,.03),'4a7a80',yuv=.012); [K.kut('','metal',(.65,y,s*.034),(.5,.36,.006),'5a8a90',yuv=.005) for y in(.6,1.6) for s in(1,-1)]; [K.boru('','metal',[(1.18,1.02,s*.03),(1.18,1.02,s*.08),(1.05,1.02,s*.08)],.012,'d0d0c8',6) for s in(1,-1)]; rs('','t_personel',(.65,1.9,.03),GU,.9)
 nes('kepenk'); K.yuzey('','kepenk',(-1.6,3,.02),(3.2,0,0),(0,-3,0)); K.yuzey('','kepenk',(1.6,3,-.02),(-3.2,0,0),(0,-3,0)); K.kut('','metal',(0,.05,0),(1.6,.05,.04),'c8a020')
 nes('salter'); K.sil('','metal',(0,0,0),.05,.05,'70757a',12,R=rot(z=90)); K.kut('','metal',(.03,.16,0),(.012,.16,.02),'c0c4c4'); K.boru('','vinil',[(.03,.32,-.09),(.03,.32,.09)],.024,'d02a20',10)
 nes('sigorta'); K.sil('','vinil',(0,0,0),.045,.09,'f0e8d0',14); [K.sil('','metal',(0,s*.1,0),.05,.02,'c88a30',14) for s in(1,-1)]; K.sil('','isikA',(0,0,0),.047,.02,'40ffb0',14)
-nes('gulucuk'); K.torna('','metal',(0,0,0),[(0,-.025),(.15,-.025),(.17,-.012),(.17,.012),(.15,.025),(.135,.018),(0,.018)],'f0b820',28,R=rot(x=90)); [K.sil('','metal',(s*.05,.04,.02),.02,.008,'201008',12,R=rot(x=90)) for s in(1,-1)]; K.boru('','metal',[(math.cos(a)*.09,.01-math.sin(a)*.09,.022) for a in np.linspace(.25,2.9,12)],.011,'201008',6)
+# dort yari maske: ayri ayri duygu
+def mask(ad):
+    p=Parca('ms',0,0,.0085,((-.24,-.27,-.12),(.24,.27,.2))); C=dict(joy='f4b428',grace='e8e4f0',surprise='f0ece2',sorrow='6a9ac8')[ad]; C2=dict(joy='c02a30',grace='c8a040',surprise='7a3ab0',sorrow='1a2a5a')[ad]
+    p.el((0,.02,-.02),(.175,.225,.13),C,k=.02,mat=0); p.el((0,.02,-.075),(.165,.215,.13),C,op=EKS,k=.01); p.kut((0,0,-.2),(.4,.4,.16),C) if 0 else p.duz((0,0,-.05),(0,0,-1),op=KES,k=.004)
+    p.zin([(0,.09,.10),(0,.01,.135),(0,-.03,.115)],[.018,.024,.012],C,k=.03)
+    for s in(1,-1):
+        p.el((s*.066,.06,.09),dict(joy=(.036,.022,.07),grace=(.034,.013,.07),surprise=(.036,.046,.07),sorrow=(.036,.02,.07))[ad],C2,op=EKS,k=.012); p.zin([(s*.03,.115 if ad!='sorrow' else .14,.10),(s*.075,.135,.09),(s*.125,.115 if ad!='sorrow' else .085,.05)],[.006,.012,.005],C2,k=.012)
+        ad in('joy','surprise') and p.el((s*.10,-.02,.085),(.03,.03,.02),C2,op=BOYA,k=.006)
+        ad=='sorrow' and p.zin([(s*.07,.03,.105),(s*.076,-.05,.10),(s*.072,-.12,.07)],[.006,.011,.016],'d8ecff',k=.006); ad=='grace' and p.zin([(s*.10,.06,.075),(s*.15,.11,.03),(s*.17,.17,-.0)],[.004,.008,.003],C2,k=.006)
+    if ad=='surprise': p.el((0,-.105,.09),(.035,.05,.07),C2,op=EKS,k=.012)
+    else: q={'joy':.055,'grace':.018,'sorrow':-.045}[ad]; p.zin([(t*.085,-.105+q*t*t-(q*.4),.105-.03*t*t) for t in np.linspace(-1,1,9)],[.004]+[.013 if ad=='joy' else .008]*7+[.004],'3a0610',op=EKS,k=.01)
+    if ad=='grace': p.el((0,.155,.075),(.02,.026,.014),'c01838',k=.006)
+    if ad=='joy': [p.el((math.cos(a)*.175,.02+math.sin(a)*.225,-.02),(.026,.026,.016),C2,k=.012) for a in np.arange(12)*.5236]
+    return p
+for ad in('joy','grace','surprise','sorrow'): nes('m_'+ad); K.yontu('','fayans' if 0 else 'vinil',mask(ad),2600,(0,0,0))
+nes('odile'); K.torna('','kadife',(0,0,-.02),[(0,.05),(.12,.035),(.2,0)],'f4ecd8',24,rot(x=90)); [K.torna('','isik0',(s*.07,.03,.022),[(.035,0),(0,.002)],'100808',14,rot(x=90)) for s in(1,-1)]; K.boru('','vinil',[(math.cos(a)*.1,-.02-math.sin(a)*.08,.02) for a in np.linspace(.2,2.94,12)],.007,'c02a40',6); [K.torna('','kadife',(s*.11,-.03,.018),[(.025,0),(0,.004)],'e85a90',10,rot(x=90)) for s in(1,-1)]; [K.boru('','kadife',[(s*.19,.02,-.01),(s*.24,.06,-.06)],.006,'c8a050',5) for s in(1,-1)]
 nes('disust'); [K.kut('','vinil',(-2.6+i*.65,-.62+.1*abs(i-4),0),(.31,.68-.07*abs(i-4),.16),'e8dcb8',yuv=.12) for i in range(9)]
 nes('disalt'); [K.kut('','vinil',(-2.6+i*.65,.62-.1*abs(i-4),0),(.31,.68-.07*abs(i-4),.16),'dccfa4',yuv=.12) for i in range(9)]
 nes('dugme'); K.torna('','vinil',(0,0,0),[(.21,0),(.21,.05),(.17,.11),(.09,.14),(0,.15)],'ffffff',20)
 nes('vana'); K.boru('','metal',[(math.cos(a)*.24,math.sin(a)*.24,0) for a in np.linspace(0,6.28319,25)],.026,'ffffff',8); [K.boru('','metal',[(0,0,-.03),(math.cos(a)*.24,math.sin(a)*.24,0)],.018,'ffffff',6) for a in np.arange(5)*1.2566]; K.sil('','metal',(0,0,-.03),.055,.05,'909090',12,R=rot(x=90))
-nes('askapi'); K.kut('','metal',(.6,1.3,0),(.6,1.3,.03),'8a9498',yuv=.01); K.resim('','a_teb',(.6,1.5,.03),(0,0,1),.7)
+nes('ibre'); K.torna('','vinil',(0,0,0),[(.3,0),(.3,.03),(.27,.03),(.27,.012),(0,.012)],'f0ece0',28,rot(x=90)); [K.kut('','kadife',(math.sin(a)*.22,math.cos(a)*.22,.016),(.024,.03,.002),'30b050' if -.25<=a<=.45 else 'd03028' if a>1.2 else 'e0a020',R=rot(z=-math.degrees(a)),yuv=.0005) for a in np.linspace(-2.2,2.2,23)]
+nes('ibre_ok'); K.kut('','vinil',(0,.09,.026),(.009,.12,.004),'c01818',yuv=.001); K.sil('','metal',(0,0,.024),.024,.012,'303030',12,R=rot(x=90))
+nes('askapi'); K.kut('','metal',(.6,1.3,0),(.6,1.3,.03),'8a9498',yuv=.01); rs('','a_solace',(.6,1.5,.03),GU,.7)
 nes('guc'); K.sil('','isikA',(0,0,0),.26,.42,'50d8ff',18); [K.torna('','metal',(0,y,0),[(.27,-.05),(.33,-.05),(.33,.05),(.27,.05)],'c8a040',18) for y in(-.42,0,.42)]; [K.kut('','metal',(math.cos(a)*.31,0,math.sin(a)*.31),(.025,.42,.025),'707880') for a in np.arange(4)*1.5708]; K.boru('','metal',[(-.14,.47,0),(-.14,.6,0),(.14,.6,0),(.14,.47,0)],.025,'e0e0e0',8)
-nes('kaset'); K.kut('','vinil',(0,0,0),(.055,.035,.008),'d8b040',yuv=.004); [K.sil('','vinil',(s*.022,0,.008),.012,.003,'ffffff',10,R=rot(x=90)) for s in(1,-1)]; K.kut('','isikA',(0,.02,.0085),(.04,.008,.001),'ffe090',yuv=.0005)
-nes('fener'); K.torna('','metal',(0,0,0),[(0,-.1),(.02,-.1),(.02,.03),(.034,.06),(.034,.1),(.028,.1),(0,.085)],'d0a020',14,R=rot(x=90)); K.torna('','isikA',(0,0,.092),[(.027,0),(0,.001)],'fff0c0',12,R=rot(x=90))
+nes('kaset'); K.kut('','vinil',(0,0,0),(.075,.048,.010),'d8b040',yuv=.004); [K.sil('','vinil',(s*.03,0,.010),.016,.003,'ffffff',10,R=rot(x=90)) for s in(1,-1)]; K.kut('','isikA',(0,.028,.0105),(.055,.010,.001),'ffe090',yuv=.0005)
 nes('kamera'); K.kut('','vinil',(0,0,.06),(.07,.06,.16),'d8d4c8',yuv=.02); K.sil('','vinil',(0,0,.24),.045,.03,'14141a',12,R=rot(x=90)); K.torna('','isikA',(0,0,.272),[(.022,0),(0,.004)],'ff1408',10,R=rot(x=90)); K.torna('','isikA',(.045,.045,.222),[(.008,0),(0,.004)],'ff1408',6,R=rot(x=90))
-nes('sandik'); 
+nes('gazoz'); K.torna('','metal',(0,0,0),[(0,.003),(.028,.0),(.034,.012),(.034,.118),(.028,.13),(.024,.13),(0,.126)],'e84a70',18); K.torna('','vinil',(0,0,0),[(.0345,.04),(.0345,.09)],'f8f0d8',18); K.torna('','isikA',(0,.065,0),[(.0350,-.006),(.0350,.006)],'60ffd0',18)
+nes('sargi'); K.kut('','vinil',(0,.045,0),(.11,.045,.075),'f0ece0',yuv=.015); K.kut('','kadife',(0,.091,0),(.05,.002,.014),'d02030',yuv=.001); K.kut('','kadife',(0,.091,0),(.014,.0025,.05),'d02030',yuv=.001); K.boru('','vinil',[(-.04,.09,0),(-.035,.12,0),(.035,.12,0),(.04,.09,0)],.007,'d02030',6)
+nes('kurmali')   # kurmali balina oyuncak
+K.torna('','metal',(0,.07,0),[(0,-.12),(.035,-.11),(.06,-.05),(.066,.02),(.05,.09),(0,.12)],'3a8ac8',16,rot(x=90)); [K.kut('','metal',(s*.035,.085,-.13),(.035,.006,.022),'3a8ac8',R=rot(y=s*25),yuv=.004) for s in(1,-1)]; [K.torna('','vinil',(s*.05,.085,.06),[(.013,0),(0,.007)],'f8f0e0',10,rot(z=-s*70)) for s in(1,-1)]; K.sil('','metal',(.0,.14,-.01),.005,.03,'d8b050',8); [K.torna('','metal',(s*.022,.172,-.01),[(.018,-.004),(.024,0),(.018,.004),(.012,0),(.018,-.004)],'d8b050',14,rot(x=90)) for s in(1,-1)]; [K.sil('','vinil',(s*.045,.016,z),.016,.007,'201820',10,R=rot(z=90)) for s in(1,-1) for z in(-.05,.05)]
+nes('flas'); K.kut('','vinil',(0,.05,0),(.075,.05,.03),'2a2a32',yuv=.01); K.sil('','vinil',(0,.045,.045),.03,.02,'101014',16,R=rot(x=90)); K.torna('','isikA',(0,.045,.066),[(.02,0),(0,.003)],'60a0ff',12,rot(x=90)); K.kut('','isikA',(.045,.085,.031),(.02,.01,.002),'fff8e0',yuv=.001); K.kut('','vinil',(0,.052,.031),(.076,.006,.001),'e84a70',yuv=.0005)
+nes('jeton'); K.torna('','metal',(0,0,0),[(0,-.005),(.034,-.005),(.04,-.002),(.04,.002),(.034,.005),(0,.005)],'f0c040',20,rot(x=90)); K.torna('','isikA',(0,0,.0055),[(.018,0),(.012,.0004)],'ffe080',12,rot(x=90))
+nes('ani')   # kar kuresi: bir ani
+K.torna('','ahsap',(0,0,0),[(.085,0),(.085,.02),(.065,.045),(.06,.06),(0,.06)],'6a2a3a',18); K.torna('','metal',(0,.05,0),[(.066,0),(.07,.008),(.066,.016)],'d8b050',18); K.torna('','isikA',(0,.12,0),[(0,-.03),(.02,-.02),(.028,0),(.012,.024),(0,.045)],'ffd080',8); K.torna('','isikA',(0,.075,0),[(.055,0),(0,.004)],'403018',14); K.torna('','cam',(0,.125,0),[(math.sin(a)*.078,-math.cos(a)*.078) for a in np.linspace(.5,3.14,9)],BEY,18)
+nes('ayna_n'); K.torna('','metal',(0,0,0),[(.5,0),(.5,.05),(.42,.09),(.06,.12),(.05,.55),(.0,.55)],'c8a040',24); [K.torna('','metal',(0,1.35,s*.006),[(.0,.0),(.56,.0)][::s] if 0 else [(.60,-.03),(.66,0),(.60,.03)],'d8b050',30,rot(x=90)) for s in(1,)]; K.kut('','metal',(0,.62,0),(.05,.12,.04),'c8a040'); K.torna('','ayna',(0,1.35,.012),[(.60,0),(0,.001)],'d8e0e8',30,rot(x=90)); K.torna('','ahsap',(0,1.35,-.012),[(.60,0),(0,.001)],'2a1a20',30,rot(x=-90)); [K.torna('','metal',(s*.0,1.35+.70,0),[(.0,-.04),(.05,0),(.0,.09)],'d8b050',10) for s in(1,)]
+nes('kol_l'); K.sil('','metal',(0,0,0),.07,.06,'707880',14,R=rot(z=90)); K.sil('','metal',(0,.19,0),.017,.19,'d0d4d4',10); K.torna('','vinil',(0,.41,0),[(0,-.055),(.045,-.03),(.055,0),(.045,.03),(0,.055)],'d8283c',14)
+nes('o_govde'); K.torna('','pelus',(0,.24,0),[(math.sin(a)*.22*(1.05 if i%2 else 1),-math.cos(a)*.21) for i,a in enumerate(np.linspace(0,3.1416,15))],'ffffff',26); [K.torna('','vinil',(s*.09,.02,.03),[(0,-.02),(.055,-.02),(.06,.01),(0,.04)],'f0c040',12) for s in(1,-1)]; K.kut('','vinil',(0,.17,.185),(.10,.012,.03),'200810',R=rot(x=18),yuv=.01)
+nes('o_goz'); K.torna('','vinil',(0,0,0),[(.115,-.02),(.115,.0),(.10,.045),(.06,.07),(0,.08)],'f8f4e8',20,rot(x=90)); K.torna('','isik0',(0,0,.072),[(.035,0),(0,.012)],'080808',14,rot(x=90))
+nes('o_iris'); K.torna('','vinil',(0,0,.058),[(.066,0),(.05,.013),(0,.016)],'ffffff',18,rot(x=90))
+nes('o_anten'); [K.boru('','metal',[(s*.05,0,0),(s*.08,.1,0),(s*.13,.2,0)],.008,'303038',6,3) for s in(1,-1)]; [K.torna('','isikA',(s*.13,.22,0),[(0,-.035),(.035,0),(0,.035)],'ffe060',10) for s in(1,-1)]
+nes('o_boynuz'); [K.boru('','vinil',[(s*.06,-.02,0),(s*.13,.07,0),(s*.12,.18,.02)],[.045,.03,.008],'e8402c',10,4) for s in(1,-1)]
+nes('o_sapka'); K.torna('','kadife',(0,-.02,0),[(.17,0),(.17,.015),(.105,.02),(.115,.2),(0,.2)],'2a2a3a',20); K.torna('','kadife',(0,-.02,0),[(.108,.03),(.112,.07)],'e84a70',20)
+nes('levha'); K.kut('','vinil',(0,0,0),(.30,.30,.025),'f8f0e0',yuv=.02); K.kut('','metal',(0,0,-.012),(.33,.33,.02),'d8b050',yuv=.015)
+nes('ip'); K.boru('','kadife',[(0,.9,0),(0,-.25,0)],.028,'d8c088',8); K.torna('','kadife',(0,-.3,0),[(0,-.1),(.05,-.08),(.06,0),(.03,.07)],'c02a40',12); K.torna('','metal',(0,.1,0),[(.035,-.04),(.05,0),(.035,.04)],'d8b050',12)
+nes('kostum'); K.yontu('','pelus',None,0,(0,-2.0,0),None,1.,once=esya._KS[1]); K.boru('','metal',[(0,-.24,0),(0,.02,0)],.012,'9aa0a0',4)
+nes('foto'); K.kut('','ahsap',(0,0,0),(.52,.40,.02),'8a5a30',yuv=.012); K.kut('','vinil',(0,0,.016),(.47,.35,.008),'f4ecd8',yuv=.003)
+nes('kutu'); K.kut('','ahsap',(0,.25,0),(.25,.25,.25),'8a6a42',yuv=.01)
+nes('merdane'); K.kut('','vinil',(0,0,0),(.03,.012,.46),'3a3a40',yuv=.006)
+# atlikarinca (donen kisim): denizati, balina ve ahtapot binekler
+nes('atli'); K.torna('','ahsap',(0,.02,0),[(4.75,0),(4.75,.12),(0,.12)],'c8923a',40); K.torna('','ayna',(0,.1,0),[(.9,0),(.9,3.6)],'d0d8e0',12); [K.boru('','metal',[(math.cos(a)*.93,.1,math.sin(a)*.93),(math.cos(a)*.93,3.7,math.sin(a)*.93)],.03,'d8b050',6) for a in np.arange(12)*.5236]
+for i in range(16):
+    a=i*.3927; K.torna('','kadife',(0,3.7,0),[(4.95,.0),(2.4,.9),(0,1.35)],('d83a50','f4e8d0')[i%2],3,a0=a,a1=a+.3927); K.torna('','kadife',(0,3.7,0),[(4.95,-.34),(4.95,0)],('f4e8d0','d83a50')[i%2],3,a0=a,a1=a+.3927); K.torna('','isikB',(math.cos(a)*4.98,3.36,math.sin(a)*4.98),[(0,-.07),(.055,-.02),(.055,.03),(0,.07)],'ffd890',7)
+K.torna('','ahsap',(0,3.66,0),[(0,.0),(4.9,.02)],'e0b060',32); K.torna('','metal',(0,5.05,0),[(.25,0),(.3,.15),(.1,.3),(.06,.7),(0,.75)],'d8b050',14)
+def binek(t):
+    p=Parca('bn',0,0,.035); 
+    if t==0: p.zin([(0,.9,.35),(0,1.02,.08),(0,.8,-.12),(0,.45,-.06),(0,.15,.08),(0,.02,.0),(0,.12,-.14)],[.17,.17,.2,.17,.1,.07,.05],'f0a030',k=.06).kap((0,.92,.35),(0,.84,.72),.09,.05,'f0a030',k=.05); [p.el((s*.12,.98,.4),.05,'101014',k=.01) for s in(1,-1)]; [p.el((0,1.15-.09*i,-.02-.07*i),(.03,.09,.07),'d83a50',k=.03) for i in range(4)]
+    elif t==1: p.el((0,.55,0),(.34,.32,.62),'2f7ab0',k=.1).el((0,.42,.12),(.28,.2,.5),'e8ecec',op=BOYA,k=.05).zin([(0,.55,-.5),(0,.7,-.85),(0,.95,-1.0)],[.2,.12,.06],'2f7ab0',k=.1); [p.el((s*.22,1.0,-1.02),(.2,.05,.13),'2f7ab0',k=.05,R=rot(y=s*25)) for s in(1,-1)]; [p.el((s*.27,.62,.38),.05,'101014',k=.01) for s in(1,-1)]
+    else: p.el((0,.72,0),(.34,.36,.34),'7a40b0',k=.08); [p.zin([(math.cos(a)*.2,.5,math.sin(a)*.2),(math.cos(a)*.42,.25,math.sin(a)*.42),(math.cos(a)*.5,.1,math.sin(a)*.5),(math.cos(a)*.62,.22,math.sin(a)*.62)],[.1,.08,.06,.03],'7a40b0',k=.06) for a in np.arange(7)*.8976]; [p.el((s*.13,.78,.29),(.08,.1,.05),'f8f0e0',k=.01) for s in(1,-1)]; [p.el((s*.13,.77,.33),(.035,.045,.03),'101014',k=.005) for s in(1,-1)]
+    return p
+_B=[K.yontul(binek(t),1100) for t in(0,1,2)]
+for i in range(10): a=i*.6283; q=(3.9,2.5)[i%2]; x,z=math.cos(a)*q,math.sin(a)*q; K.boru('','metal',[(x,.1,z),(x,3.9,z)],.024,'d8b050',7); K.yontu('','vinil',None,0,(x,.55+(i%3)*.16,z),rot(y=-math.degrees(a)),1.05,once=_B[i%3])
 K.hedef=None
 import kaydet; kaydet.yaz(K,D,T)

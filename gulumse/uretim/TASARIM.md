@@ -1,42 +1,37 @@
-# Gülümse: tasarım notu
+# HOLLOWGRIN: tasarım notu (2. sürüm)
 
-Üretim ve kod bu nota göre ilerler. Birim metre, x doğu, z güney, y yukarı. Oyuncu güneyden başlar, kuzeye gider.
+Her şey özgün. Poppy Playtime yalnızca nitelik ve hava için örnek; karakterleri, melodileri kopyalanmaz.
 
-## Hikâye
-Mercan AVM ve Akvaryum altı yıl önce, TEBESSÜM adlı yapay zekânın açıldığı "Gülümseme Gecesi"nde kapandı. İçerideki 214 kişi çıkmadı. TEBESSÜM'e tek görev verilmişti: herkes gülümsesin. Kardeşin Deniz de içerideydi. Bu gece Deniz'in telefonundan bir mesaj geldi: "Gel. Hâlâ gülümsüyorum."
+## Hikâye (oyuncuya düz anlatılmaz, ayrıntılardan çıkar)
+- Yer: **Merrowmere Galleria & Aquarium**. 1991'de oyuncakçı **Ambrose Merrow** açtı.
+- Kızı **Odile Merrow** (9) 31 Ekim 1993 gecesi balina tankında öldü. Ninni onun ninnisi.
+- Mühendis ve soprano **Dr. Sabine Corvin** acıyı silsin diye **SOLACE**'ı yaptı. Eksik sesleri Odile'in arkadaşı küçük **Ines Harker** okudu: SOLACE'ın sesi Ines'in sesidir.
+- 31 Ekim 1998, "The Long Matinee": SOLACE'a bütün bina verildi. Tek emir: *Kimse üzgün ayrılmasın.* Saat 3:07'de kapılar kapandı. 214 kişi.
+- Kostümler çıkarılamaz oldu. **Felix Arden** HARROWQUIN'in içinde. Sabine mum heykele döndü: MADAME TALLOW. 41 kişi balinanın içinde, lombozları hâlâ yanıyor: BRINEMAW.
+- On yıl sonra (2008) Ines, kardeşi **Tobin**'den mesaj alır: "Gösteri hâlâ sürüyor. Gel beni al." Oyuncu Ines'tir.
+- Gerçek: Ines hiç çıkmadı. 1998'de ahtapot kostümü "Inky"yi giyiyordu, 215. kişi. SOLACE her gece belleğini siliyor. Ölüm ekranı = yeniden başlatma. Tobin'in mesajları SOLACE'ın taklidi.
+- İpuçları: SOLACE'ın ilk sözü "Tekrar hoş geldin". Kapı kaydı: on yıldır giriş yok. Odadaki çetele. Kol kayışsız oturuyor. Aynada/fotoğrafta kostüm. Kayıp afişindeki ad Ines. Boş askı INES. Bütün saatler 3:07. Şifre 1031, vanalar 3-1-10 değil 1-0-3-1 düzeni aynı tarih. "O." imzalı çizimlerin tarihi 1993'ten sonra. Fotoğrafta hep bir ahtapot kolu.
+- Sonlar: **Perde** (kapat; şafakta eşikte boş bir ahtapot kostümü), **Bis** (kal; "Tekrar hoş geldin"), gizli **Ninni** (12 anı + ninni; Odile'in gerçek kaydı çalınır, lombozlar tek tek söner, maske düşer).
 
-## Yaratıklar
-- **TEBESSÜM**: maskeli yapay zekâ. Tavandaki raylarda kablolarla gezen porselen maske. Kameralar ve ekranlarla izler, maskotları yönetir.
-- **Gıdık**: palyaço kılıklı maskot, 2,3 m. Üç evre: sahnede el sallayan heykel, çenesi açılan kovalayan, boynu ve kolları uzayan.
-- **Balina**: akvaryumdaki dev. 16 m, insan dişli ağız, insan elli kollar. Görmez, duyar.
-- **Vitrinler**: gülen maskeli mankenler, bakmadığında yürür.
-- **Kıkırlar**: avuç içi kadar gülen tüy yumakları, karanlıkta sürü olur, fenerden kaçar.
+## Canavarlar
+| Ad | Ne | Davranış |
+|---|---|---|
+| HARROWQUIN | İki renge bölünmüş uzun peluş soytarı; yüzü yarı ak yarı kara; dikiş açılınca yüz ortadan dikey ağız olur; boynu akordeon; kafasındaki iki uzun boynuzun ucunda küçük eller | Avluda gezer, görür, duyar, saklandığın yeri hatırlar; 3 evre |
+| BRINEMAW | Yürüyüp içine girilen balina; kaptan şapkası, lomboz pencereler, alnında fener, insan kolları, insan dişleri | Tank, ses duyar, su baskını kovalamacası |
+| SOLACE | Tavandan sarkan dev porselen yüz, hoparlörlü hale, iki kukla ustası eli | Kameralar, ekranlar, son savaş |
+| THE POISED | Yüzü altın çerçeveli ayna olan zarif mankenler | Bakmayınca yürür |
+| MIRTHLING | Tek büyük gözlü, fermuar ağızlı kurmalı tüylü top | Koro ve karanlık sürüsü, ışıktan kaçar |
+| MADAME TALLOW | Eriyen mumdan diva, başında yanan mumlardan taç | Tiyatro: müzik susunca döner, kıpırdayanı görür |
 
-## Aletler
-- **Fener** (F)
-- **Ahtapot Kol** (sol tık): vantuzlu kol. Uzaktan alır, kol çeker, elektrik taşır.
-- **Gülümseme Maskesi** (Q): takınca maskotlar seni mutlu sanır, duvardaki gizli çizimler görünür. Görüş daralır, süresi sınırlıdır.
+## Bölümler
+0 Güvenlik odası (1031 şifresi) · 1 Pano (Reacher kolu, sigorta, kablo bulmacası) · 2 Merrow Court (dört maske: JOY oyuncak fabrikası, GRACE ışın-ayna, SURPRISE üç tur saklambaç, SORROW tiyatro; büyük kovalamaca) · 3 Akvaryum, tünel · 4 Derin salon (basınç vanaları, sel, kaçış) · 5 Kostüm deposu ve arşiv (fotoğrafları sırala) · 6 Beşik (SOLACE)
 
-## Harita (x0,x1,z0,z1,yükseklik)
-| Oda | Sınır | Yük. | İçerik |
-| --- | --- | --- | --- |
-| giris | -5,5,30,38 | 3.2 | Güvenlik odası. Bulmaca 1: duvar çizimlerini say, kapı şifresi |
-| servis | -1.6,1.6,20,30 | 3 | Koridor |
-| pano | -11,-1.6,22,29 | 3.4 | Ahtapot Kol, bulmaca 2: sigorta, ana şalter |
-| atrium | -16,16,-20,20 | 11 | Mercan çeşmesi, sahne ve Gıdık, balina ağızlı kapı (3 gülücük) |
-| oyuncak | -30,-16,4,16 | 4.2 | Kıkır Kutusu, bulmaca 3: Kıkır korosu |
-| vitrin | -32,-16,-16,0 | 4.2 | Vitrin Moda, maske, bulmaca 4: yüz kasası |
-| parti | 16,32,2,16 | 4.2 | Doğum günü odası, saklambaç, bulmaca 5: elektrikli pasta |
-| atolye | 16,26,-14,-2 | 3.6 | Resim atölyesi, güvenli oda, kasetler |
-| akvaryum | -5,5,-30,-20 | 4.2 | Küçük tanklar |
-| tunel | -2,2,-58,-30 | 2.7 | Cam tünel, çevresi dev tank |
-| izleme | -14,14,-80,-58 | 9 | Dev cam, Balina, bulmaca 6: üç vana |
-| bakim | 14,40,-73,-67 | 4.6 | Kovalamaca, asansör |
-| depo | 84,100,-3,3 | 3.6 | Asılı kostümler |
-| cekirdek | 100,130,-15,15 | 14 | TEBESSÜM'ün gövdesi, üç güç çekirdeği, iki son |
+Yan işler: atari dolabı, falcı makinesi, fotoğraf kabini, ankesörlü telefon, pençe makinesi, atlıkarınca.
+Eşyalar: gazoz (güç), sargı (can), kurmalı oyuncak (ses tuzağı), flaş (sersemletir).
+İpucu: 60 sn çözüm, +60 sn yerde iz. Fenerin gövdesi görünmez, yalnız ışığı var.
 
-## İpucu
-Her hedefin sayacı var. 60 saniye ilerleme yoksa öğretici kart çıkar, 60 saniye daha geçerse yerdeki iz ve ekrandaki ok hedefi gösterir. Ayarlardan kapatılır.
+## Dil
+`dil/*.json` sözlük; duvar yazıları dahil her yazı çalışırken tuvale çizilir (`doku/yazi.json` yerleri tutar). Oyuncu kendi çeviri dosyasını yükleyebilir.
 
-## Işık
-İki katman pişirilir: A (acil lamba, ay, neon; hep açık), B (ana elektrik; oda oda titrer, renk değiştirir). Düz yüzeyler ışık haritası, küçük eşyalar köşe ışığı, hareketliler sonda ızgarası kullanır.
+## Teknik
+Tüy: aynı ağın kabukları (instancing), uzunluğu `_k` dokusunda. Işık: A katı hep açık, B katı ana elektrik. Harita `uretim/harita.py`.

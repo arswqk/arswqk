@@ -18,12 +18,12 @@ long hu(V p){long a=(long)floorf(p.x/H)+512,b=(long)floorf(p.y/H)+64,c=(long)flo
 bool golge(V o,V d,F t){RTCRay r;r.org_x=o.x;r.org_y=o.y;r.org_z=o.z;r.dir_x=d.x;r.dir_y=d.y;r.dir_z=d.z;r.tnear=1e-3f;r.tfar=t;r.mask=-1;r.flags=0;r.time=0;rtcOccluded1(sc,&r);return r.tfar<0;}
 V katki(const Isik&l,V p,V n,V q,F&t,V&d){d=q-p;F d2=max(dot(d,d),.0025f);t=sqrtf(d2);d=d*(1/t);F c=dot(n,d);if(c<=0)return{0,0,0};F s=1;if(l.cs>-1.5f){F k=-dot(l.d,d);s=(k-l.cs)/(1-l.cs)*2.2f;if(s<=0)return{0,0,0};s=min(s,1.f);s*=s;}return l.c*(c*s/d2);}
 const V AYD=nrm({.30f,1.f,.22f});const V AYC={2.6f,3.5f,5.6f};
-V gok(V o,V d){if(d.y<.05f)return{0,0,0};if(o.z<-29)return V{.010f,.075f,.10f}*(d.y*1.6f);return V{.035f,.05f,.09f};}
+V gok(V o,V d){if(d.y<.05f)return{0,0,0};if(o.z<-57)return V{.010f,.075f,.10f}*(d.y*1.6f);return V{.035f,.05f,.09f};}
 void dogrudan(V p,V n,R&g,V&A,V&B,const vector<int>&I){
   F wt=0;int sec=-1;F ws=0;V cs{0,0,0};F u=g.f();V d;F t;
   for(int i:I){V c=katki(L[i],p,n,L[i].p,t,d);F w=lum(c);if(w<=0)continue;wt+=w;if(u*wt<w){sec=i;ws=w;u=u*wt/w;}else u=(u*wt-w)/(wt-w);}
   if(sec>=0){const Isik&l=L[sec];F z=1-2*g.f(),f=6.2831853f*g.f(),s=sqrtf(max(0.f,1-z*z))*l.r;V q=l.p+V{cosf(f)*s,z*l.r,sinf(f)*s};V c=katki(l,p,n,q,t,d);if(lum(c)>0&&!golge(p,d,t-.01f)){c=c*(wt/ws);if(l.kat<.5f)A=A+c;else B=B+c;}}
-  F c=dot(n,AYD);if(c>0&&p.z>-22&&p.z<22&&fabsf(p.x)<16.2f){V j={AYD.x+(g.f()-.5f)*.03f,AYD.y,AYD.z+(g.f()-.5f)*.03f};if(!golge(p,j,60))A=A+AYC*c;}
+  F c=dot(n,AYD);if(c>0&&p.z>-32.2f&&p.z<32.2f&&fabsf(p.x)<28.2f){V j={AYD.x+(g.f()-.5f)*.03f,AYD.y,AYD.z+(g.f()-.5f)*.03f};if(!golge(p,j,60))A=A+AYC*c;}
 }
 int main(int ac,char**av){FILE*f=fopen(av[1],"rb");int h[3];if(!fread(h,4,3,f))return 1;nT=h[0];nL=h[1];nS=h[2];int spp=atoi(av[3]),sek=atoi(av[4]);vector<F>b(nT*12);if(!fread(b.data(),4,b.size(),f))return 1;tv.resize(nT*3);ta.resize(nT);tn.resize(nT);
  for(int i=0;i<nT;i++){for(int k=0;k<3;k++)tv[i*3+k]={b[i*12+k*3],b[i*12+k*3+1],b[i*12+k*3+2]};ta[i]={b[i*12+9],b[i*12+10],b[i*12+11]};V c=crs(tv[i*3+1]-tv[i*3],tv[i*3+2]-tv[i*3]);F l=len(c);tn[i]=l>0?c*(1/l):V{0,1,0};}
