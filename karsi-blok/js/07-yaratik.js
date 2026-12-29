@@ -79,7 +79,7 @@ function endVisit() { const v = SG.v; SG.v = null; if (v) { hideNPC(v.d.id); NPC
 function updVisit(dt) {
   const v = SG.v; if (!v) return; v.t += dt; v.q -= dt; if (v.q <= 0) { v.q = MR(7, 11); S.play('knock', { x: 2.7, y: Y7 + 1.2, z: 5.5, v: v.d.rl ? .7 : .9 }); HM.front.shake = .25; const l = v.d.l[v.n++ % v.d.l.length]; setTimeout(() => { if (SG.v === v) { sub(v.d.nm + ': ' + ses1('kapi_' + v.k, l, { x: 2.4, y: Y7 + 1.5, z: 5.5, ref: 5, lp: 1500, v: 1 }), 4600); } }, 1300); }
   if (P.peep) { v.seen = (v.seen || 0) + dt; if (v.seen > 1.5 && !v.hint) { v.hint = 1; const n = NPC[v.d.id]; if (!v.d.rl) n.pose = 'mim'; } }
-  if (HM.front.open) { const d = v.d; if (d.rl) { endVisit(); HM.front.set(false); HM.front.locked = true; for (const g in d.give) P.inv[g] = (P.inv[g] || 0) + d.give[g]; W.flags['v_' + v.k] = 1; panel(d.nm.split('’')[0].replace(' Teyze', ' Teyze'), esc(d.ok)); } else { endVisit(); W.flags.opened = true; die('Kapıyı açtın. Merdivende kimse yoktu. Sonra kapı arkandan kapandı.'); } return; }
+  if (HM.front.open) { const d = v.d; if (d.rl) { endVisit(); HM.front.set(false); HM.front.locked = true; for (const g in d.give) P.inv[g] = (P.inv[g] || 0) + d.give[g]; W.flags['v_' + v.k] = 1; panel(d.nm.split('’')[0].replace(' Teyze', ' Teyze'), esc(d.ok)); } else { W._son = v.k; endVisit(); W.flags.opened = true; die('Kapıyı açtın. Merdivende kimse yoktu. Sonra kapı arkandan kapandı.'); } return; }
   if (v.t > (v.d.rl ? 34 : 26) && !P.peep) { if (v.d.rl) W.flags['r_' + v.k] = 1; S.play('conc', { x: .6, y: Y7, z: 4 }); endVisit(); }
 }
 /* gece olayları: sırayı karışık ver, aynısını üst üste verme */
@@ -92,7 +92,9 @@ const NEV = {
   bebek: () => { S.play('scream', { x: 14.5, y: Y7 + 1, z: 4, f: 480, d: 1.1, v: .16 }); setTimeout(() => SG.on && S.play('scream', { x: 14.5, y: Y7 + 1, z: 4, f: 480, d: 1.1, v: .16 }), 1500); setTimeout(() => SG.on && inApt(P.room) && sub('Yan dairede bir bebek ağlıyor. O daire boş.', 3600), 3000); },
   tel: () => { if (!ui.phone) notify(CT.bilinmeyen[0], pick(['pencereden çekil', 'işığı gördüm', 'kapının önünde duran ben değilim', 'üşümüyor musun']), () => Phone.open('msgs')); }
 };
-function siegeStart(o) { Object.assign(SG, { on: true, t: 0, next: 5, dur: 170, max: 1, h0: 22, h1: 30, vis: [], evs: ['boru', 'cam', 'ust', 'kol', 'asansor', 'cam', 'bebek', 'cam', 'tel'], i: 0, done: false }, o); openings.forEach(q => { q.busy = null; q.rest = 0; }); }
+/* kuşatmanın yazılıp geri açılması: ölünce birkaç saniye öncesine dönülür, kapıyı açtığın ziyaretçi bir daha çalar */
+function siegeYaz(olum) { const v = SG.vis.map(q => q[2] && !(olum && SG.v && SG.v.k === q[1]) && !(olum && W._son === q[1]) ? 1 : 0); return { t: Math.max(0, SG.t - (olum ? 6 : 0)), v, i: SG.i, k: SG.vis.map(q => q[1]), a: SG.vis.map(q => q[0]), d: SG.dur, m: SG.max }; }
+function siegeStart(o) { const k = W.sgk; W.sgk = null; W._son = null; if (k && k.k) o = { ...o, dur: k.d, max: k.m, vis: k.k.map((q, i) => [k.a[i], q, k.v[i]]) }; Object.assign(SG, { on: true, t: 0, next: 5, dur: 170, max: 1, h0: 22, h1: 30, vis: [], evs: ['boru', 'cam', 'ust', 'kol', 'asansor', 'cam', 'bebek', 'cam', 'tel'], i: 0, done: false, op: 0 }, o); if (k) { SG.t = k.t; SG.i = k.i; SG.next = 7; } openings.forEach(q => { q.busy = null; q.rest = 0; }); }
 function siegeStop() { SG.on = false; endVisit(); mobs.forEach(m => m.on && m.st === 'win' && killMob(m)); }
 function updateSiege(dt) {
   updVisit(dt); if (!SG.on) return; SG.t += dt; const k = SG.t / SG.dur; W.h = SG.h0 + (SG.h1 - SG.h0) * k; if (k >= 1) { siegeStop(); SG.done = true; return; } for (const o of openings) if (o.rest > 0) o.rest -= dt; if (HM.front.open && !SG.v && SG.t > 6) { SG.op = (SG.op || 0) + dt; if (SG.op > 7) { SG.op = 0; die('Kapı açık kaldı. Uyandığında yatağın buz gibiydi ve yanında biri yatıyordu.'); return; } } else SG.op = 0;
