@@ -1,0 +1,9 @@
+Karşı Blok ses kayıtları
+
+Bütün konuşmalar bu oyun için yazıldı ve bilgisayarda üretildi; gerçek bir kişinin sesi taklit edilmedi.
+Türkçe konuşmalar: eSpeak NG (sesbilgisi) ve MBROLA tr1, tr2 veritabanları (Faculté Polytechnique de Mons).
+  MBROLA veritabanları ticari olmayan kullanım içindir.
+Rusça otobüs anonsları: RHVoice.
+Müzik: bu oyun için yazıldı, FluidSynth ve serbest bir ses bankasıyla çalındı.
+Bazı kısa efektler (kedi, köpek, karga, bardak): Tux Paint damga sesleri, GPL-2.
+Diğer efektler (motor, tren, kapı, rüzgâr, vuruş): program ile sıfırdan üretildi.

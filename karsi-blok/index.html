@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Karşı Blok</title>
-<meta name="claude:search" content="Sibirya'da bir Sovyet blokunda, 2011 Aralık'ında geçen birinci şahıs 3D psikolojik korku oyunu. Oyuncu kazan dairesinde çalışır, marketten alışveriş yapar, otobüse biner, evinde yemek yapıp televizyon izler; karşı blokta, asansörde ve durakta açıklanamayan şeyler görür. Gerçekçi insanlar, akşam ve gündüz, kapatılabilir kan. Telefonda yatay ekranda ve bilgisayarda oynanır. Siberian Soviet apartment psychological horror game set in 2011.">
+<meta name="claude:search" content="Sibirya'da bir Sovyet blokunda, 2011 Aralık'ında geçen birinci şahıs 3D psikolojik korku oyunu. Kazan dairesinde çalış, markete git, televizyonun sesli kanallarını ve Akış videolarını izle; salı ve çarşamba Hat 9 otobüsüyle uzun gece yolculuklarına çık. Karşı blokta, asansörde ve otobüste açıklanamayan şeyler olur. Türkçe seslendirme, kapatılabilir kan, kaldığın yerden süren kayıt. Telefonda yatay ekranda ve bilgisayarda oynanır. Siberian Soviet apartment and night bus horror game set in 2011.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
@@ -38,7 +38,7 @@ window.HD = {}; window.HTX = {};
 (() => {
   const $ = i => document.getElementById(i);
   const DATA = ['t_skin_ym', 't_skin_mm', 't_skin_om', 't_skin_yf', 't_skin_mf', 't_skin_of', 't_dead', 't_cloth', 't_misc', 't_hair', 'h_el', 'h_galina', 'h_boris', 'h_vera', 'h_sergey', 'h_oleg', 'h_p1', 'h_p2', 'h_p3', 'h_katil', 'h_kurban', 'h_kasiyer', 'h_m1', 'h_m2', 'h_m3', 'h_sofor', 'h_taklit', 'h_uzun', 'h_surunen'];
-  const GAME = ['01-cekirdek', '02-dunya', '02a-esya', '02b-ev', '02c-kasaba', '03a-insan', '03b-poz', '03-karakter', '04-ses', '05-arayuz', '06-oynanis', '07-yaratik', '08a-sahne', '08-hikaye', '09-grafik', '10-dongu'];
+  const GAME = ['01-cekirdek', '02-dunya', '02a-esya', '02b-ev', '02c-kasaba', '03a-insan', '03b-poz', '03-karakter', '03z-kayit', '04-ses', '05-arayuz', '05a-studyo', '05b-kanallar', '05c-tv', '05d-akis', '06-oynanis', '07-yaratik', '08a-sahne', '08b-yolculuk', '08-hikaye', '09-grafik', '10-dongu'];
   const one = (src, async) => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.async = async; s.onload = ok; s.onerror = () => { s.remove(); no(new Error(src)); }; document.head.append(s); });
   const load = (src, async, n = 3) => one(src, async).catch(e => n > 1 ? new Promise(r => setTimeout(r, 700)).then(() => load(src, async, n - 1)) : Promise.reject(e));
   const say = t => $('lt').textContent = t;
