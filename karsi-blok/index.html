@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Karşı Blok</title>
+<meta name="claude:search" content="Sibirya'da bir Sovyet blokunda, 2011 Aralık'ında geçen birinci şahıs 3D psikolojik korku oyunu. Oyuncu kazan dairesinde çalışır, marketten alışveriş yapar, otobüse biner, evinde yemek yapıp televizyon izler; karşı blokta, asansörde ve durakta açıklanamayan şeyler görür. Gerçekçi insanlar, akşam ve gündüz, kapatılabilir kan. Telefonda yatay ekranda ve bilgisayarda oynanır. Siberian Soviet apartment psychological horror game set in 2011.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/oyun.css">
+</head>
+<body class="noitem">
+<div id="root">
+<canvas id="c" aria-label="Oyun görüntüsü"></canvas>
+<div class="fx" id="fxCold"></div><div class="fx" id="fxHurt"></div><div class="fx" id="fxBino"></div><div class="fx" id="fxPeep"></div>
+<div id="hud" hidden>
+  <button id="obj" hidden><small id="objd"></small><b id="objt"></b><div class="dist" id="objm"></div></button>
+  <div id="top"><div id="clock"></div><button class="rb" id="bPhone" aria-label="Telefon"></button><button class="rb" id="bPause" aria-label="Duraklat"></button></div>
+  <div id="res"></div>
+  <div id="mk" hidden><i></i><span></span></div><div id="cross"></div><div id="hint" hidden></div><div id="holdbar" hidden><b></b></div><div id="cook" hidden></div>
+  <div id="toast" aria-live="polite"></div><div id="sub" aria-live="polite"></div>
+  <div id="stats"></div><div id="bar"></div>
+</div>
+<div id="touch" hidden><div id="joy"><b></b></div><div id="tb"><button id="bAct" aria-label="Etkileşim" disabled></button><button id="bUse" aria-label="Elindekini kullan"></button><button id="bBag" aria-label="Eşyalar"></button><button id="bFlash" aria-label="Fener"></button><button id="bDuck" aria-label="Çömel"></button><button id="bZoom" aria-label="Yakınlaştır"></button></div></div>
+<div id="bctl" hidden></div><div id="remote" hidden></div>
+<div id="cam" hidden><div><button class="z" id="camz">1×</button><button class="sh" id="camsh" aria-label="Fotoğraf çek"></button><button class="z" id="camx">Kapat</button></div></div>
+<button id="ntf" hidden></button>
+<div id="phone" hidden><button id="phx" aria-label="Telefonu kapat"></button><div id="scr"><div id="pst"><span id="ptm"></span><span id="pbt"></span></div><div id="pbd"></div><button id="phm" aria-label="Ana ekran"><i></i></button></div></div>
+<div id="dlg" hidden></div>
+<div class="panel" id="panel" hidden></div>
+<div class="fx" id="fade" style="opacity:0"></div>
+<div id="menu" hidden></div>
+<div id="load"><h1>Karşı<br>Blok</h1><i><b id="lb"></b></i><p id="lt">Severnaya-9 hazırlanıyor</p></div>
+</div>
+<script>
+window.HD = {}; window.HTX = {};
+/* yükleyici: önce motor, sonra modeller (paralel), en son oyunun kendisi (sırayla) */
+(() => {
+  const $ = i => document.getElementById(i);
+  const DATA = ['t_skin_ym', 't_skin_mm', 't_skin_om', 't_skin_yf', 't_skin_mf', 't_skin_of', 't_dead', 't_cloth', 't_misc', 't_hair', 'h_el', 'h_galina', 'h_boris', 'h_vera', 'h_sergey', 'h_oleg', 'h_p1', 'h_p2', 'h_p3', 'h_katil', 'h_kurban', 'h_kasiyer', 'h_m1', 'h_m2', 'h_m3', 'h_sofor', 'h_taklit', 'h_uzun', 'h_surunen'];
+  const GAME = ['01-cekirdek', '02-dunya', '02a-esya', '02b-ev', '02c-kasaba', '03a-insan', '03b-poz', '03-karakter', '04-ses', '05-arayuz', '06-oynanis', '07-yaratik', '08a-sahne', '08-hikaye', '09-grafik', '10-dongu'];
+  const one = (src, async) => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.async = async; s.onload = ok; s.onerror = () => { s.remove(); no(new Error(src)); }; document.head.append(s); });
+  const load = (src, async, n = 3) => one(src, async).catch(e => n > 1 ? new Promise(r => setTimeout(r, 700)).then(() => load(src, async, n - 1)) : Promise.reject(e));
+  const say = t => $('lt').textContent = t;
+  (async () => {
+    if (!window.THREE) await load(window.KB_THREE || 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js', true, 2).catch(() => load('https://unpkg.com/three@0.160.0/build/three.min.js', true, 2));
+    let n = 0, q = DATA.slice(); say('Kasabalılar geliyor');
+    const w = async () => { while (q.length) { await load('m/' + q.shift() + '.js', true); $('lb').style.width = 55 * ++n / DATA.length + '%'; } };
+    await Promise.all([w(), w(), w(), w(), w(), w()]);
+    for (const g of GAME) await load('js/' + g + '.js', false);
+  })().catch(e => { console.error(e); say('Yüklenemedi: ' + e.message.split('/').pop().split('?')[0] + '. İnternetini kontrol edip sayfayı yenile.'); });
+})();
+</script>
+</body>
+</html>
