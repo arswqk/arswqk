@@ -87,13 +87,14 @@ function yolTick(dt) {
 }
 /* ayakta: koridorda dolaş */
 function busYuru(dt, mx, mz) {
-  const r = W.ride; if (!r.yuru) { P.moving = false; return; } const s = Math.sin(P.yaw), c = Math.cos(P.yaw), sp = P.crouch ? .9 : 1.65, wx = (mx * c - mz * s) * sp, wz = (-mx * s - mz * c) * sp, S0 = Math.sin(BUS.ry), C0 = Math.cos(BUS.ry); r.vx = damp(r.vx || 0, wx * C0 - wz * S0, 10, dt); r.vz = damp(r.vz || 0, wx * S0 + wz * C0, 10, dt); if (r.tx === undefined) { let z = clamp(r.z + r.vz * dt, -2.7, 3.05), x = r.x + r.vx * dt; for (const q of BUS.pas || []) if (q.st && !NPC[q.id].say && Math.abs(q.x - x) < .5 && Math.abs(z - q.z) < .46 && Math.abs(z - q.z) < Math.abs(r.z - q.z)) z = r.z; const k = clamp((z - 1.85) / .45); r.z = z; r.x = clamp(x, lerp(-.17, -.94, k), lerp(.17, -.04, k)); }
+  const r = W.ride; if (!r.yuru) { P.moving = false; return; } const s = Math.sin(P.yaw), c = Math.cos(P.yaw), sp = P.crouch ? .9 : 1.65, wx = (mx * c - mz * s) * sp, wz = (-mx * s - mz * c) * sp, S0 = Math.sin(BUS.ry), C0 = Math.cos(BUS.ry); r.vx = damp(r.vx || 0, wx * C0 - wz * S0, 10, dt); r.vz = damp(r.vz || 0, wx * S0 + wz * C0, 10, dt); if (r.tx === undefined) { const z = clamp(r.z + r.vz * dt, -2.7, 3.05); let x = r.x + r.vx * dt; /* koridorda duran kenara çekilir, sen öbür yandan geçersin */ for (const q of BUS.pas || []) if (q.k > .15 && Math.abs(q.z - z) < .7 && (Math.abs(r.vz) > .25 || q.hed && !BUS.yat)) x = damp(x, -q.kd * .17, 9, dt); const k = clamp((z - 1.85) / .45); r.z = z; r.x = clamp(x, lerp(-.17, -.94, k), lerp(.17, -.04, k)); }
   r.hy = P.crouch ? .6 : 1.6; const v = Math.hypot(r.vx, r.vz); P.moving = v > .4; P.run = false; if (P.moving) { P.step += v * dt; P.bob += v * dt * 2.6; if (P.step > .7) { P.step = 0; S.play('conc', { v: P.crouch ? .08 : .2 }); } }
 }
 function busKalk() { if (!W.ride || !P.sit) return; P.sit = null; const r = W.ride; r.tx = 0; r.tz = r.z; r.hy = 1.6; r.kt = .5; }
 function busOtur(b) { const r = W.ride; r.tx = b.px; r.tz = b.z; r.hy = 1.12; r.kt = .6; r.vx = r.vz = 0; P.crouch = false; P.sit = { kind: 'bus', fix: 1, x: P.x, z: P.z, eye: 1.12, t: 0, b }; YOL.kol = b; S.play('creak', { v: .3 }); W.flags.otur = 1; }
 const BANK = []; for (const [s, Z] of [[1, [1.35, .5, -.35, -1.2, -2.05]], [-1, [1.5, .5, -.35, -1.2, -2.05]]]) for (const z of Z) BANK.push({ s, z, x: s * .66, px: s * .84 });
-const bankBos = b => !(BUS.pas || []).some(q => Math.abs(q.x - b.x) < .5 && Math.abs(q.z - b.z) < .3) && !(YOL.bos && Math.abs(YOL.bos[0] - b.x) < .5 && Math.abs(YOL.bos[1] - b.z) < .3);
+/* koltuk boş mu: yalnızca oturanlar sayılır; görünmeyen yolcu koridor tarafında oturur, cam kenarı sana kalır */
+const bankBos = b => !(BUS.pas || []).some(q => (!q.st || Math.abs(q.x) > .3) && Math.abs(q.x - b.x) < .5 && Math.abs(q.z - b.z) < .3);
 function busInt() { if (BUS.ints) return; BUS.ints = 1; for (const b of BANK) { const i = addInt({ p: V3(), r: .36, range: 1.7, label: 'Otur', act: () => busOtur(b), cond: () => W.ride && W.ride.yuru && !P.sit && bankBos(b) }), q = (k => busP(b.x, 1.15, b.z)[k]); i.p = { get x() { return q(0); }, get y() { return 1.15; }, get z() { return q(2); } }; } }
 /* küçük tek kullanımlık etkileşim */
 function gecici(o) { const i = addInt({ r: .4, range: 2, pri: 1, ...o }); return () => { const k = interacts.indexOf(i); if (k >= 0) interacts.splice(k, 1); }; }
