@@ -69,7 +69,7 @@ function tvKam(ch) {
   if (ch === 11) {
     _tc.position.set(YX - .1, 2.5, 2.35); _tc.lookAt(YX + .12, 1.05, -2.3); if (W.ride) { you.g.visible = true; you.setIn(1); you.g.position.set(P.x, .6, P.z); you.g.rotation.set(0, P.sit ? 0 : P.yaw + Math.PI, 0); P.sit ? you.sit(t) : you.idle(t); you.update(.12); gor.push(you); }
     if (Y.bos) { oturt(h, YX + Y.bos[0], .5, Y.bos[1], 0, t); h.rot[2].y = clamp((TV.iz11 - 3) * .3, 0, 1) * (Y.bos[0] < 0 ? -1.1 : 1.1); h.update(.12); gor.push(h); W.flags.kam11 = 1; }
-    /* çarşamba: otobüs boş, kamerada dün geceki yolcular oturuyor */ if (Y.dolu) for (const [id, s] of Y.dolu) { const n = NPC[id]; if (n.on || TV.iz11 < 1.5) continue; const q = BUS.seats[s]; oturt(n.rig, YX + q[0], .6, q[1], 0, t + s); n.rig.update(.12); n.rig.syncAtt(); gor.push(n.rig); }
+    /* çarşamba: otobüs boş, kamerada dün geceki yolcular oturuyor */ if (Y.dolu) for (const [id, s] of Y.dolu) { const n = NPC[id]; if (n.on || TV.iz11 < 1.5) continue; const q = BUS.seats[s]; if (sirada(sira(), q[0], q[1])) continue; oturt(n.rig, YX + q[0], .6, q[1], 0, t + s); n.rig.update(.12); n.rig.syncAtt(); gor.push(n.rig); }
   } else {
     _tc.position.set(YX + 3.3, 3.2, -12.5); _tc.lookAt(YX + .3, 1.2, 1.5); Y.pes = Math.max(4.4, (Y.pes ?? 26) - .12 * .9); if (Y.pes < 24 && !Y.pesK) { const z = -Y.pes; h.g.visible = true; h.setIn(0); h.g.position.set(YX + .7, 0, z); h.g.rotation.set(0, 0, 0); h.ph = (h.ph || 0) + .12 * BUS.v * .55; BUS.v > .5 ? h.walk(h.ph, 1.25) : h.mstand(t, 2); h.update(.12); gor.push(h); }
   }
